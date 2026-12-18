@@ -1,0 +1,29 @@
+name: Conectar con MercadoLibre (una sola vez)
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Pegá la dirección completa a la que te mandó MercadoLibre (la que tiene ?code=...)"
+        required: true
+
+jobs:
+  conectar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cambiar el código por un token
+        env:
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          ML_REDIRECT_URI: ${{ secrets.ML_REDIRECT_URI }}
+          ML_CODE: ${{ inputs.code }}
+        run: python autorizar.py
+      - name: Guardar token en el caché privado
+        uses: actions/cache/save@v4
+        with:
+          path: data/refresh_token.txt
+          key: ml-token-${{ github.run_id }}
