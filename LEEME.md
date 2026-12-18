@@ -1,0 +1,85 @@
+# Radar Inmobiliario Zárate
+
+Página gratis para compradores: mapa de propiedades en venta en Zárate,
+bajas de precio y oportunidades. Los datos salen de la **API oficial de
+MercadoLibre** y cada propiedad lleva a su publicación original.
+
+Todo corre gratis en GitHub: una vez por día consulta MercadoLibre, guarda
+los precios, detecta bajas y actualiza la página. No hace falta tener una
+computadora prendida.
+
+---
+
+## Cómo ponerlo en marcha (una sola vez, ~20 minutos)
+
+### 1. Subir el proyecto a GitHub
+1. Creá una cuenta en https://github.com (gratis).
+2. Botón **New repository** → nombre `radar-zarate` → **Public** → *Create*.
+3. *uploading an existing file* → arrastrá **todo el contenido** de esta carpeta
+   (incluida la carpeta `.github`) → *Commit changes*.
+   > Si la carpeta `.github` no se sube (algunos sistemas ocultan las carpetas que
+   > empiezan con punto), creá los dos archivos a mano con *Add file → Create new
+   > file*, escribiendo como nombre `.github/workflows/radar.yml` y
+   > `.github/workflows/conectar.yml`, y pegando su contenido.
+
+### 2. Activar la página
+*Settings → Pages → Source:* **GitHub Actions**.
+Tu página va a quedar en `https://radarprop.github.io/radar-zarate/`.
+
+### 3. Crear la app en MercadoLibre
+1. Entrá a https://developers.mercadolibre.com.ar con tu cuenta de MercadoLibre.
+2. *Mis aplicaciones → Crear aplicación*.
+3. **Redirect URI:** `https://radarprop.github.io/radar-zarate/`
+4. Permisos: lectura y **offline_access** (para que el radar pueda renovar el acceso solo).
+5. Guardá el **Client ID** y el **Client Secret**.
+6. Leé los términos de uso de la API y confirmá que permiten este uso.
+
+### 4. Cargar los secretos en GitHub
+*Settings → Secrets and variables → Actions → New repository secret*. Creá tres:
+
+| Nombre | Valor |
+|---|---|
+| `ML_CLIENT_ID` | el Client ID |
+| `ML_CLIENT_SECRET` | el Client Secret |
+| `ML_REDIRECT_URI` | `https://radarprop.github.io/radar-zarate/` |
+
+### 5. Conectar con MercadoLibre
+1. Abrí este link (reemplazá `TU_CLIENT_ID` por tu Client ID):
+   `https://auth.mercadolibre.com.ar/authorization?response_type=code&client_id=TU_CLIENT_ID&redirect_uri=https://radarprop.github.io/radar-zarate/`
+2. Aceptá. Te lleva a tu página con `?code=...` en la dirección. **Copiá esa dirección completa.**
+   El código vence en pocos minutos, así que seguí rápido.
+3. En GitHub: *Actions → Conectar con MercadoLibre (una sola vez) → Run workflow* → pegá la dirección → *Run*.
+
+### 6. Primera actualización
+*Actions → Radar diario → Run workflow*. En un par de minutos la página muestra las propiedades.
+Desde ahí se actualiza sola todos los días a las 7:17.
+
+---
+
+## Cómo funciona
+- `recolectar.py`: consulta MercadoLibre, guarda cada precio en `data/radar.db` y
+  marca las propiedades que ya no están publicadas.
+- `analizar.py`: calcula USD/m², compara cada propiedad con la mediana de
+  propiedades del mismo tipo en el mismo barrio (o en toda la ciudad si hay
+  pocas) y marca oportunidades. Escribe `web/data.json`.
+- `web/index.html`: el mapa y la lista.
+- `config.py`: ciudad y criterios de oportunidad. Para otra ciudad, cambiá `CIUDAD`.
+
+**Qué es una oportunidad** (se ajusta en `config.py`):
+- precio por m² **15% o más por debajo** de la mediana de propiedades parecidas, o
+- bajó de precio **2 o más veces**, sumando **5% o más**.
+
+## Límites a tener en cuenta
+- Son precios **publicados**, no de cierre.
+- Las bajas se cuentan **desde que el radar empezó a seguir cada propiedad**.
+  El historial se arma con los días.
+- Los precios en pesos se muestran pero no entran en las comparaciones de m².
+- La búsqueda de la API deja leer hasta 1.000 publicaciones por consulta; si la
+  ciudad tiene más, el script avisa en el registro de la corrida.
+
+## Si algo falla
+Mirá el registro en *Actions → Radar diario → la última corrida*.
+- **"Falta conectar con MercadoLibre"** o error de token: repetí el paso 5.
+- **"No encontré la ciudad"**: el registro lista los nombres que usa
+  MercadoLibre; copiá el correcto en `CIUDAD` dentro de `config.py`.
+- **Error 403**: revisá los permisos de la app en MercadoLibre.
