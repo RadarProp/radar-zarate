@@ -1,0 +1,29 @@
+"""Configuración del Radar Inmobiliario.
+
+Cambiá estos valores para otra ciudad o para ajustar qué cuenta como oportunidad.
+"""
+
+# --- Dónde buscar -----------------------------------------------------------
+SITE_ID = "MLA"                    # MercadoLibre Argentina
+CATEGORIA_INMUEBLES = "MLA1459"    # Categoría "Inmuebles"
+PROVINCIA = "Buenos Aires Interior"  # Así llama MercadoLibre a la provincia sin GBA/CABA
+CIUDAD = "Zárate"
+
+# --- Qué publicaciones entran -----------------------------------------------
+SOLO_VENTA = True                  # Ignora alquileres
+MONEDA_ANALISIS = "USD"            # Las estadísticas de m² se hacen en dólares
+
+# --- Cuándo algo es una "oportunidad" ---------------------------------------
+# Precio por m² al menos este % por debajo de la mediana de propiedades parecidas
+PORC_DEBAJO_MEDIANA = 15
+# O bien: bajó de precio al menos esta cantidad de veces...
+MIN_BAJAS = 2
+# ...y en total bajó al menos este %
+MIN_BAJA_TOTAL_PORC = 5
+# Mínimo de propiedades comparables para calcular una mediana por barrio;
+# si hay menos, se compara contra toda la ciudad.
+MIN_COMPARABLES_BARRIO = 5
+
+# --- Archivos ---------------------------------------------------------------
+BASE_DE_DATOS = "data/radar.db"
+SALIDA_WEB = "web/data.json"
