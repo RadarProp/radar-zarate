@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar Inmobiliario Zárate</title>
+<meta name="description" content="Propiedades en venta en Zárate: bajas de precio y oportunidades, gratis para compradores.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--muted:#6b6a66;--line:#e4e2dc;
+        --opp:#d9480f;--down:#2b8a3e;--pin:#3b5bdb}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{padding:14px 16px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:19px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:4px 18px;margin-top:10px}
+  .stat b{display:block;font-size:19px}
+  .stat span{font-size:11px;color:var(--muted);line-height:1.2;display:block}
+  .filters{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);scrollbar-width:none}
+  .chip{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  select.chip{appearance:none;padding-right:12px}
+  main{display:grid;grid-template-columns:1fr;grid-template-rows:42vh auto}
+  #map{height:42vh;z-index:0}
+  #lista{padding:8px 12px 40px}
+  @media(min-width:900px){
+    main{grid-template-columns:1fr 420px;grid-template-rows:none;height:calc(100vh - 150px)}
+    #map{height:100%}
+    #lista{overflow-y:auto;height:100%}
+  }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
+  .card.sel{outline:2px solid var(--ink)}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .precio{font-size:18px;font-weight:650}
+  .tag{font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap}
+  .tag.opp{background:#fff0e6;color:var(--opp)}
+  .tag.down{background:#ebfbee;color:var(--down)}
+  .meta{color:var(--muted);font-size:13px;margin-top:3px}
+  .motivos{font-size:13px;color:var(--opp);margin-top:6px}
+  .hist{font-size:12px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+  .hist s{opacity:.7}
+  a.ver{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--pin);text-decoration:none}
+  .vacio{color:var(--muted);text-align:center;padding:30px 10px}
+  footer{color:var(--muted);font-size:12px;padding:0 16px 24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Radar Inmobiliario · <span id="ciudad">Zárate</span></h1>
+  <div class="sub">Propiedades en venta, bajas de precio y oportunidades. Gratis para compradores.</div>
+  <div class="stats">
+    <div class="stat"><b id="sTotal">–</b><span>en venta</span></div>
+    <div class="stat"><b id="sOpp">–</b><span>oportunidades</span></div>
+    <div class="stat"><b id="sBajas">–</b><span>bajaron de precio</span></div>
+    <div class="stat"><b id="sMed">–</b><span>USD/m² casas</span></div>
+  </div>
+</header>
+
+<div class="filters" role="toolbar" aria-label="Filtros">
+  <button class="chip" id="fOpp" aria-pressed="true">Solo oportunidades</button>
+  <button class="chip" id="fBajas" aria-pressed="false">Solo con bajas</button>
+  <select class="chip" id="fTipo" aria-label="Tipo"><option value="">Todos los tipos</option></select>
+  <select class="chip" id="fMax" aria-label="Precio máximo">
+    <option value="">Cualquier precio</option>
+    <option value="50000">Hasta USD 50.000</option>
+    <option value="80000">Hasta USD 80.000</option>
+    <option value="120000">Hasta USD 120.000</option>
+    <option value="180000">Hasta USD 180.000</option>
+    <option value="250000">Hasta USD 250.000</option>
+  </select>
+  <select class="chip" id="fOrden" aria-label="Orden">
+    <option value="puntaje">Mejores oportunidades</option>
+    <option value="m2">Menor USD/m²</option>
+    <option value="precio">Menor precio</option>
+    <option value="nuevas">Más nuevas</option>
+  </select>
+</div>
+
+<main>
+  <div id="map" aria-label="Mapa de propiedades"></div>
+  <section id="lista" aria-live="polite"></section>
+</main>
+<footer id="pie"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => n == null ? "–" : Math.round(n).toLocaleString("es-AR");
+const money = (m, n) => n == null ? "Consultar" : `${m === "USD" ? "USD" : "$"} ${fmt(n)}`;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const map = L.map("map", {zoomControl: true}).setView([-34.098, -59.028], 13);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19, attribution: "&copy; OpenStreetMap"
+}).addTo(map);
+const capa = L.layerGroup().addTo(map);
+
+let datos = [], marcadores = {};
+const estado = {opp: true, bajas: false, tipo: "", max: "", orden: "puntaje"};
+
+function color(p){ return p.oportunidad ? "#d9480f" : p.bajas ? "#2b8a3e" : "#3b5bdb"; }
+
+function filtrar(){
+  let r = datos.filter(p =>
+    (!estado.opp || p.oportunidad) &&
+    (!estado.bajas || p.bajas > 0) &&
+    (!estado.tipo || p.tipo === estado.tipo) &&
+    (!estado.max || (p.moneda === "USD" && p.precio != null && p.precio <= +estado.max)));
+  const k = {
+    puntaje: (a,b) => b.puntaje - a.puntaje,
+    m2: (a,b) => (a.precio_m2 ?? 1e12) - (b.precio_m2 ?? 1e12),
+    precio: (a,b) => (a.precio ?? 1e15) - (b.precio ?? 1e15),
+    nuevas: (a,b) => (b.seguida_desde || "").localeCompare(a.seguida_desde || "")
+  }[estado.orden];
+  return r.sort(k);
+}
+
+function tarjeta(p){
+  const tags = [];
+  if (p.oportunidad) tags.push('<span class="tag opp">Oportunidad</span>');
+  else if (p.bajas) tags.push('<span class="tag down">Bajó</span>');
+  const hist = p.historial.length > 1
+    ? '<div class="hist">' + p.historial.map((h,i) =>
+        (i < p.historial.length-1 ? `<s>${money(p.moneda,h[1])}</s>` : `<b>${money(p.moneda,h[1])}</b>`) +
+        ` <small>${h[0].slice(5).split("-").reverse().join("/")}</small>`).join(" → ") + '</div>' : "";
+  const vs = p.porc_vs_mediana != null
+    ? ` · ${p.porc_vs_mediana > 0 ? "+" : ""}${p.porc_vs_mediana}% vs ${esc(p.comparado_con)}` : "";
+  return `<article class="card" data-id="${esc(p.id)}">
+    <div class="row"><span class="precio">${money(p.moneda, p.precio)}</span>${tags.join("")}</div>
+    <div>${esc(p.titulo)}</div>
+    <div class="meta">${esc(p.tipo)} · ${esc(p.barrio)}${p.m2 ? ` · ${fmt(p.m2)} m²` : ""}${p.ambientes ? ` · ${p.ambientes} amb.` : ""}</div>
+    <div class="meta">${p.precio_m2 ? `${p.moneda === "USD" ? "USD" : "$"} ${fmt(p.precio_m2)}/m²` : "Sin m²"}${vs}</div>
+    ${p.motivos.length ? `<div class="motivos">${p.motivos.map(esc).join(" · ")}</div>` : ""}
+    ${hist}
+    <a class="ver" href="${esc(p.link)}" target="_blank" rel="noopener">Ver publicación en MercadoLibre →</a>
+  </article>`;
+}
+
+function dibujar(){
+  const r = filtrar();
+  capa.clearLayers(); marcadores = {};
+  const pts = [];
+  r.forEach(p => {
+    if (p.lat == null || p.lng == null) return;
+    const m = L.circleMarker([p.lat, p.lng], {
+      radius: p.oportunidad ? 8 : 6, color: "#fff", weight: 1.5,
+      fillColor: color(p), fillOpacity: .9
+    }).bindPopup(`<b>${money(p.moneda,p.precio)}</b><br>${esc(p.titulo)}<br>
+      <a href="${esc(p.link)}" target="_blank" rel="noopener">Ver en MercadoLibre</a>`);
+    m.on("click", () => resaltar(p.id, false));
+    m.addTo(capa); marcadores[p.id] = m; pts.push([p.lat, p.lng]);
+  });
+  if (pts.length) map.fitBounds(pts, {padding: [24,24], maxZoom: 15});
+  $("lista").innerHTML = r.length ? r.map(tarjeta).join("")
+    : `<div class="vacio">${datos.length ? "No hay propiedades con estos filtros." : "Todavía no hay datos. El radar se actualiza una vez por día."}</div>`;
+  document.querySelectorAll(".card").forEach(c =>
+    c.addEventListener("click", e => { if (e.target.tagName !== "A") resaltar(c.dataset.id, true); }));
+}
+
+function resaltar(id, mover){
+  document.querySelectorAll(".card.sel").forEach(c => c.classList.remove("sel"));
+  const c = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+  if (c){ c.classList.add("sel"); if (!mover) c.scrollIntoView({behavior:"smooth", block:"nearest"}); }
+  const m = marcadores[id];
+  if (m && mover){ map.setView(m.getLatLng(), 16); m.openPopup(); }
+}
+
+function toggle(btn, key){
+  btn.addEventListener("click", () => {
+    estado[key] = !estado[key];
+    btn.setAttribute("aria-pressed", estado[key]); dibujar();
+  });
+}
+toggle($("fOpp"), "opp"); toggle($("fBajas"), "bajas");
+["fTipo","fMax","fOrden"].forEach(id => $(id).addEventListener("change", e => {
+  estado[{fTipo:"tipo", fMax:"max", fOrden:"orden"}[id]] = e.target.value; dibujar();
+}));
+
+fetch("data.json", {cache: "no-store"})
+  .then(r => r.ok ? r.json() : {propiedades: []})
+  .catch(() => ({propiedades: []}))
+  .then(d => {
+    datos = d.propiedades || [];
+    if (d.ciudad) $("ciudad").textContent = d.ciudad;
+    $("sTotal").textContent = fmt(datos.length);
+    $("sOpp").textContent = fmt(datos.filter(p => p.oportunidad).length);
+    $("sBajas").textContent = fmt(datos.filter(p => p.bajas > 0).length);
+    const casas = datos.filter(p => p.tipo === "Casa" && p.moneda === "USD" && p.precio_m2).map(p => p.precio_m2).sort((a,b)=>a-b);
+    $("sMed").textContent = casas.length ? fmt(casas[Math.floor(casas.length/2)]) : "–";
+    [...new Set(datos.map(p => p.tipo))].sort().forEach(t =>
+      $("fTipo").insertAdjacentHTML("beforeend", `<option>${esc(t)}</option>`));
+    if (!datos.some(p => p.oportunidad)) { estado.opp = false; $("fOpp").setAttribute("aria-pressed", false); }
+    $("pie").innerHTML = `Datos de publicaciones de MercadoLibre vía su API oficial. Son precios publicados, no de cierre.
+      Las bajas se cuentan desde que el radar empezó a seguir cada propiedad.
+      ${d.generado ? `Actualizado: ${new Date(d.generado).toLocaleString("es-AR")}.` : ""}`;
+    dibujar();
+  });
+</script>
+</body>
+</html>
