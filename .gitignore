@@ -1,0 +1,4 @@
+data/refresh_token.txt
+.env
+__pycache__/
+*.pyc
