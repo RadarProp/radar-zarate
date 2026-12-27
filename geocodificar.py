@@ -22,7 +22,7 @@ import config
 ARCHIVO = "data/ubicaciones.json"
 URL = "https://nominatim.openstreetmap.org/search"
 AGENTE = "RadarZarate/1.0 (+https://github.com/RadarProp/radar-zarate)"
-MAX_CONSULTAS = 40          # por corrida
+MAX_CONSULTAS = 150         # por corrida (unos 3 minutos)
 REINTENTAR_DIAS = 30        # lo no encontrado se vuelve a buscar después de esto
 # Partido de Zárate (con margen): sur, norte, oeste, este
 CAJA = (-34.35, -33.85, -59.35, -58.85)
@@ -52,11 +52,14 @@ def limpiar_barrio(barrio):
 
 
 def es_calle(direccion, barrio):
-    """Solo vale la pena buscar direcciones con altura o esquina."""
+    """Solo vale la pena buscar 'Calle 1234' o 'Calle al 1200'."""
+    from analizar import clave_direccion
     d = (direccion or "").strip()
     if not d or d.lower() == (barrio or "").lower():
         return False
-    return bool(re.search(r"\d{2,}|\by\b", d)) and not re.search(r"\blote\b|\bkm\b|ruta", d, re.I)
+    if re.search(r"\blote\b|\bkm\b|ruta|venta|c[oó]digo|terminad|^calle\s+\d", d, re.I):
+        return False
+    return clave_direccion(d) is not None
 
 
 def consultar(texto):

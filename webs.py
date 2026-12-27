@@ -52,6 +52,18 @@ ZONAS_ZARATE = ["zarate", "lima", "escalada", "atucha", "el aduar", "smithfield"
 NO_ZARATE = ["campana", "pilar", "escobar", "cardales", "exaltacion", "capilla",
              "nordelta", "mar del plata", "entre rios", "lubo", "moreno"]
 
+# Barrios y localidades que se reconocen en el texto o el link del aviso
+# (de más largo a más corto, así "Altos del Casco" no queda como "El Casco").
+BARRIOS = {
+    "chacras del parana": "Chacras del Paraná", "solares del carmen": "Solares del Carmen",
+    "altos del casco": "Altos del Casco", "puerto del sol": "Puerto del Sol",
+    "villa massoni": "Villa Massoni", "puerto panal": "Puerto Panal",
+    "smithfield": "Smithfield", "talavera": "Náutico Talavera", "el aduar": "El Aduar",
+    "el casco": "El Casco", "la florida": "La Florida", "los ceibos": "Los Ceibos",
+    "campina": "La Campiña", "el amparo": "El Amparo", "saavedra": "Saavedra",
+    "atucha": "Atucha", "escalada": "Escalada", "lima": "Lima",
+}
+
 PAGINAS_MAX = 15
 NO_DISPONIBLE = re.compile(r"\b(vendid[oa]|reservad[oa]|no disponible)\b", re.I)
 
@@ -188,7 +200,7 @@ def leer_web(page, nombre, conf):
                     "id": f"{nombre}:{m.group(1)}", "fuente": nombre, "inmobiliaria": nombre,
                     "titulo": texto[:140], "link": t["href"], "foto": t["foto"],
                     "tipo": tipo_de(texto + " " + t["href"]), "operacion": "Venta",
-                    "barrio": None, "direccion": direccion_de(texto),
+                    "barrio": barrio_de(texto + " " + t["href"]), "direccion": direccion_de(texto),
                     "lat": None, "lng": None,
                     "m2_cubiertos": leer_m2(texto), "m2_totales": None,
                     "ambientes": contar(texto, r"amb"), "dormitorios": contar(texto, r"dorm|habitaci"),
@@ -201,11 +213,25 @@ def leer_web(page, nombre, conf):
 CALLE = re.compile(r"((?:Av\.?\s+|Avenida\s+)?[A-ZÁÉÍÓÚÑ0-9][\wÁÉÍÓÚÑáéíóúñ.\s]{2,30}?)\s+(?:al\s+)?(\d{2,5})\b")
 
 
+def barrio_de(texto):
+    """Barrio o localidad que nombra el aviso, o None (casco urbano).
+    No confunde las calles Justa Lima ni Remedios de Escalada."""
+    t = norm(texto).replace("-", " ")
+    for clave, nombre in BARRIOS.items():
+        if re.search(rf"(?<!justa )(?<!de )\b{clave}\b", t):
+            return nombre
+    return None
+
+
 def direccion_de(texto):
     """Primera 'Calle 1234' o 'Calle al 1200' que aparezca en la tarjeta."""
     for m in CALLE.finditer(texto):
         calle = m.group(1).strip()
-        if re.search(r"(?i)u\$s|usd|m2|dorm|baño|amb|cochera", calle):
+        # Lo que queda pegado antes de la calle: "U$S 55.000 VENTA Conesa", "Zarate Chile"
+        calle = re.sub(r"(?i)^.*\b(venta|vende|alquiler)\b\s*", "", calle)
+        calle = re.sub(r"(?i)^(z[aá]rate|centro)\s+", "", calle).strip()
+        if (len(calle) < 3 or not re.search(r"[A-Za-zÁÉÍÓÚáéíóúÑñ]{3,}", calle)
+                or re.search(r"(?i)u\$s|usd|m2|dorm|baño|amb|cochera|c[oó]digo|terminad", calle)):
             continue
         return f"{calle} {m.group(2)}"
     return None
