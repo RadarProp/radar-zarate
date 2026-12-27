@@ -67,16 +67,24 @@ Desde ahí se actualiza sola todos los días a las 7:17.
   de Zonaprop, Argenprop y MercadoLibre.
 - **Avisos repetidos:** si dos avisos tienen la misma calle, la misma centena de
   altura, el mismo tipo y un precio a menos de 3%, se muestran como uno solo con
-  un link a cada publicación.
+  un link a cada publicación. Los avisos sin calle se unen si tienen el mismo
+  tipo, precio a menos de 1%, m² a menos de 3% y la misma inmobiliaria o barrio.
+- `geocodificar.py`: a los avisos sin coordenadas les busca la calle y altura, o
+  el barrio, en OpenStreetMap (una consulta por segundo, solo resultados dentro
+  del partido de Zárate) y guarda lo encontrado en `data/ubicaciones.json`. Ese
+  archivo se puede corregir a mano. En el mapa salen como "ubicación aproximada".
 - `verificar.py`: todos los días abre el link de cada aviso activo. Si dice que
   terminó (finalizado, vendido, reservado, no disponible) o da 404, se saca del
   mapa. Si la web bloquea la visita, se vuelve a probar al día siguiente.
   `python verificar.py --informe` muestra qué sacaría sin guardar nada.
 - Una propiedad que ninguna fuente vuelve a ver en 7 días (por ejemplo, una sin
   link) deja de mostrarse (`DIAS_VIGENCIA` en `config.py`).
-- `analizar.py`: calcula USD/m², compara cada propiedad con la mediana de
-  propiedades del mismo tipo en el mismo barrio (o en toda la ciudad si hay
-  pocas) y marca oportunidades. Escribe `web/data.json`.
+- `analizar.py`: calcula USD/m² **cubiertos** (los terrenos, por m² totales),
+  compara cada propiedad con la mediana de propiedades del mismo tipo en el
+  mismo barrio, o si hay pocas, en la misma zona: ciudad, Lima y Escalada, o
+  barrios cerrados y chacras. Una casa con más de 600 m² cubiertos se toma como
+  dato dudoso y no se compara (`MAX_M2_CUBIERTOS`). Saca ambientes, dormitorios
+  y baños del texto del aviso o de su link. Escribe `web/data.json`.
 - `web/index.html`: el mapa y la lista.
 - `config.py`: ciudad y criterios de oportunidad. Para otra ciudad, cambiá `CIUDAD`.
 

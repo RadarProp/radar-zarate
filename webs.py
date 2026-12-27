@@ -52,6 +52,18 @@ ZONAS_ZARATE = ["zarate", "lima", "escalada", "atucha", "el aduar", "smithfield"
 NO_ZARATE = ["campana", "pilar", "escobar", "cardales", "exaltacion", "capilla",
              "nordelta", "mar del plata", "entre rios", "lubo", "moreno"]
 
+# Barrios y localidades que se reconocen en el texto o el link del aviso
+# (de más largo a más corto, así "Altos del Casco" no queda como "El Casco").
+BARRIOS = {
+    "chacras del parana": "Chacras del Paraná", "solares del carmen": "Solares del Carmen",
+    "altos del casco": "Altos del Casco", "puerto del sol": "Puerto del Sol",
+    "villa massoni": "Villa Massoni", "puerto panal": "Puerto Panal",
+    "smithfield": "Smithfield", "talavera": "Náutico Talavera", "el aduar": "El Aduar",
+    "el casco": "El Casco", "la florida": "La Florida", "los ceibos": "Los Ceibos",
+    "campina": "La Campiña", "el amparo": "El Amparo", "saavedra": "Saavedra",
+    "atucha": "Atucha", "escalada": "Escalada", "lima": "Lima",
+}
+
 PAGINAS_MAX = 15
 NO_DISPONIBLE = re.compile(r"\b(vendid[oa]|reservad[oa]|no disponible)\b", re.I)
 
@@ -90,6 +102,12 @@ def leer_m2(texto):
     return v if v >= 15 else None      # descarta los "0,01 m2" de relleno
 
 
+def contar(texto, palabra):
+    """'3 dorm.' -> 3; '2 Dormitorios' -> 2; None si no aparece."""
+    m = re.search(rf"\b(\d{{1,2}})\s*(?:{palabra})", texto, re.I)
+    return int(m.group(1)) if m else None
+
+
 def tipo_de(texto):
     t = norm(texto)
     for clave, nombre in (("departamento", "Departamento"), ("depto", "Departamento"),
@@ -114,9 +132,22 @@ JS_TARJETAS = """(patron) => {
       txt = el.innerText || '';
       if (/(U\\$S|US\\$|USD|U\\$D|\\$)\\s*[\\d.]{3,}/.test(txt) && txt.length < 1500) break;
     }
-    const img = el ? el.querySelector('img') : null;
+    // Foto: la primera imagen de verdad de la tarjeta (las webs cargan las
+    // fotos de a poco y dejan un "data:" o un gif de relleno en src)
+    let foto = null;
+    for (const img of (el ? el.querySelectorAll('img') : [])) {
+      const cands = [img.currentSrc, img.dataset.src, img.dataset.lazySrc, img.dataset.original,
+                     (img.getAttribute('srcset') || '').split(' ')[0], img.src];
+      foto = cands.find(u => u && /^https?:/.test(u) && !/placeholder|loading|blank|spinner|\\.gif/i.test(u)) || null;
+      if (foto) break;
+    }
+    if (!foto && el) {
+      const bg = [el, ...el.querySelectorAll('*')].map(x => getComputedStyle(x).backgroundImage)
+                   .find(b => b && b.startsWith('url("http'));
+      if (bg) foto = bg.slice(5, -2);
+    }
     vistos.add(href);
-    out.push({href, texto: txt, foto: img ? (img.currentSrc || img.src) : null});
+    out.push({href, texto: txt, foto});
   }
   return out;
 }"""
@@ -169,10 +200,11 @@ def leer_web(page, nombre, conf):
                     "id": f"{nombre}:{m.group(1)}", "fuente": nombre, "inmobiliaria": nombre,
                     "titulo": texto[:140], "link": t["href"], "foto": t["foto"],
                     "tipo": tipo_de(texto + " " + t["href"]), "operacion": "Venta",
-                    "barrio": None, "direccion": direccion_de(texto),
+                    "barrio": barrio_de(texto + " " + t["href"]), "direccion": direccion_de(texto),
                     "lat": None, "lng": None,
                     "m2_cubiertos": leer_m2(texto), "m2_totales": None,
-                    "ambientes": None, "dormitorios": None,
+                    "ambientes": contar(texto, r"amb"), "dormitorios": contar(texto, r"dorm|habitaci"),
+                    "banos": contar(texto, r"baño"),
                     "moneda": moneda, "precio": precio,
                 }
     return list(props.values())
@@ -181,11 +213,26 @@ def leer_web(page, nombre, conf):
 CALLE = re.compile(r"((?:Av\.?\s+|Avenida\s+)?[A-ZÁÉÍÓÚÑ0-9][\wÁÉÍÓÚÑáéíóúñ.\s]{2,30}?)\s+(?:al\s+)?(\d{2,5})\b")
 
 
+def barrio_de(texto):
+    """Barrio o localidad que nombra el aviso, o None (casco urbano).
+    No confunde las calles Justa Lima ni Remedios de Escalada."""
+    t = norm(texto).replace("-", " ")
+    for clave, nombre in BARRIOS.items():
+        if re.search(rf"(?<!justa )(?<!de )\b{clave}\b", t):
+            return nombre
+    return None
+
+
 def direccion_de(texto):
     """Primera 'Calle 1234' o 'Calle al 1200' que aparezca en la tarjeta."""
     for m in CALLE.finditer(texto):
         calle = m.group(1).strip()
-        if re.search(r"(?i)u\$s|usd|m2|dorm|baño|amb|cochera", calle):
+        # Lo que queda pegado antes de la calle: "U$S 55.000 VENTA Conesa", "Zarate Chile"
+        calle = re.sub(r"(?i)^.*\b(venta|vende|alquiler)\b\s*", "", calle)
+        calle = re.sub(r"(?i)^.*\bzona norte\b\s*", "", calle)
+        calle = re.sub(r"(?i)^(z[aá]rate|centro)\s+", "", calle).strip()
+        if (len(calle) < 3 or not re.search(r"[A-Za-zÁÉÍÓÚáéíóúÑñ]{3,}", calle)
+                or re.search(r"(?i)u\$s|usd|m2|dorm|baño|amb|cochera|c[oó]digo|terminad", calle)):
             continue
         return f"{calle} {m.group(2)}"
     return None
@@ -220,5 +267,8 @@ def leer_todas(solo=None):
 if __name__ == "__main__":
     r = leer_todas(sys.argv[1] if len(sys.argv) > 1 else None)
     for nombre, props in r.items():
+        props = props or []
+        cuenta = {c: sum(1 for p in props if p.get(c)) for c in ("foto", "ambientes", "dormitorios", "banos")}
+        print(f"{nombre}: {len(props)} avisos | " + " | ".join(f"con {c}: {n}" for c, n in cuenta.items()))
         for p in (props or [])[:3]:
             print(" ", nombre, p["moneda"], p["precio"], p["direccion"], p["m2_cubiertos"], p["link"])

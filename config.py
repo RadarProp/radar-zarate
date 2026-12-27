@@ -24,6 +24,10 @@ MIN_BAJA_TOTAL_PORC = 5
 # si hay menos, se compara contra toda la ciudad.
 MIN_COMPARABLES_BARRIO = 5
 
+# Casas o deptos con más m² cubiertos que esto se toman como dato dudoso
+# (suele ser el terreno cargado como cubierto) y no se comparan por m²
+MAX_M2_CUBIERTOS = 600
+
 # --- Vigencia y duplicados ----------------------------------------------------
 # Una propiedad que ninguna fuente volvió a ver (ni su link se pudo revisar)
 # en estos días deja de mostrarse

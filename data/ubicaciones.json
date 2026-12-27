@@ -1,0 +1,12 @@
+{
+ "_nota": "Centro aproximado de barrios y direcciones sin coordenadas. Lo completa geocodificar.py con OpenStreetMap; se puede corregir a mano.",
+ "lugares": {
+  "La Florida": {"lat": -34.14106, "lng": -59.07807, "fuente": "OpenStreetMap (polígono del barrio)"},
+  "Altos del Casco": {"lat": -34.13091, "lng": -59.09216, "fuente": "OpenStreetMap (polígono del barrio)"},
+  "El Casco": {"lat": -34.12801, "lng": -59.0848, "fuente": "OpenStreetMap (polígono del barrio)"},
+  "Los Ceibos": {"lat": -34.12902, "lng": -59.05964, "fuente": "OpenStreetMap (polígono del barrio)"},
+  "Puerto del Sol": {"lat": -34.11722, "lng": -59.06547, "fuente": "OpenStreetMap (polígono del barrio)"},
+  "Saavedra": {"lat": -34.13869, "lng": -59.01222, "fuente": "OpenStreetMap (polígono del barrio)"}
+ },
+ "no_encontrados": {}
+}

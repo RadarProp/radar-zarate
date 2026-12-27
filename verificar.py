@@ -40,19 +40,43 @@ def revisar(page, link):
         resp = page.goto(link, wait_until="domcontentloaded", timeout=45000)
         page.wait_for_timeout(2500)
     except Exception as e:
-        return "sin verificar", f"no respondió ({type(e).__name__})"
+        return "sin verificar", f"no respondió ({type(e).__name__})", {}
     estado = resp.status if resp else 0
     texto = (page.title() + "\n" + page.inner_text("body"))[:LARGO_ENCABEZADO]
     if estado in (404, 410):
-        return "baja", f"la página da {estado}"
+        return "baja", f"la página da {estado}", {}
     if BLOQUEO.search(texto) or estado in (401, 403, 429) or estado >= 500:
-        return "sin verificar", f"la web bloqueó la visita ({estado})"
+        return "sin verificar", f"la web bloqueó la visita ({estado})", {}
     if TERMINADO.search(texto):
-        return "baja", TERMINADO.search(texto).group(0)
+        return "baja", TERMINADO.search(texto).group(0), {}
     num = numero_aviso(link)
     if num and num not in page.url:
-        return "baja", "redirige a un listado"
-    return "ok", ""
+        return "baja", "redirige a un listado", {}
+    return "ok", "", ficha(page)
+
+
+def ficha(page):
+    """Foto principal y descripción del aviso, de las etiquetas que la web
+    deja para compartir en redes (og:image, og:description)."""
+    try:
+        datos = page.evaluate("""() => {
+          const m = n => { const e = document.querySelector(`meta[property="${n}"],meta[name="${n}"]`);
+                           return e ? (e.content || '').trim() : ''; };
+          return {foto: m('og:image') || m('twitter:image'),
+                  descripcion: m('og:description') || m('description') || m('twitter:description')};
+        }""")
+    except Exception:
+        return {}
+    foto = datos.get("foto") or None
+    if foto and not re.match(r"https?://", foto):
+        foto = None
+    desc = " ".join((datos.get("descripcion") or "").split())
+    # Descripciones genéricas de la web (no del aviso) no sirven
+    if len(desc) < 40 or re.search(r"(?i)inmobiliaria .* (somos|líder)|bienvenid", desc):
+        desc = None
+    elif len(desc) > 500:
+        desc = desc[:497].rsplit(" ", 1)[0] + "…"
+    return {"foto": foto, "descripcion": desc}
 
 
 def verificar(db, guardar=True):
@@ -69,7 +93,11 @@ def verificar(db, guardar=True):
             "Chrome/124.0 Safari/537.36 RadarZarate"))
         page = ctx.new_page()
         for pid, fuente, link in filas:
-            resultado, motivo = revisar(page, link)
+            resultado, motivo, extra = revisar(page, link)
+            if extra.get("descripcion"):
+                cuenta["con descripción"] = cuenta.get("con descripción", 0) + 1
+            if extra.get("foto"):
+                cuenta["con foto"] = cuenta.get("con foto", 0) + 1
             cuenta[resultado] += 1
             por_fuente.setdefault(fuente, {"ok": 0, "baja": 0, "sin verificar": 0})[resultado] += 1
             if resultado == "baja":
@@ -79,7 +107,9 @@ def verificar(db, guardar=True):
             if guardar and resultado == "baja":
                 db.execute("UPDATE propiedades SET activa=0 WHERE id=?", (pid,))
             elif guardar and resultado == "ok":
-                db.execute("UPDATE propiedades SET ultima_vez=? WHERE id=?", (hoy, pid))
+                db.execute("""UPDATE propiedades SET ultima_vez=?, foto=COALESCE(foto, ?),
+                              descripcion=COALESCE(?, descripcion) WHERE id=?""",
+                           (hoy, extra.get("foto"), extra.get("descripcion"), pid))
         nav.close()
     if guardar:
         db.commit()
@@ -87,7 +117,8 @@ def verificar(db, guardar=True):
         print(f"{fuente}: {c['ok']} siguen, {c['baja']} dadas de baja, "
               f"{c['sin verificar']} sin verificar")
     print(f"Links revisados: {len(filas)} | siguen: {cuenta['ok']} | "
-          f"dados de baja: {cuenta['baja']} | sin verificar: {cuenta['sin verificar']}")
+          f"dados de baja: {cuenta['baja']} | sin verificar: {cuenta['sin verificar']} | "
+          f"con foto: {cuenta.get('con foto', 0)} | con descripción: {cuenta.get('con descripción', 0)}")
     return cuenta
 
 
