@@ -93,8 +93,8 @@ def ficha(page):
           }
           // Punto del mapa de la ficha, si la web lo pone (Leaflet, Google Maps, data-lat)
           const html = document.documentElement.innerHTML;
-          const c = html.match(/(-3[34]\.\d{4,})\s*[,&]\s*(?:lng=|lon=)?(-5[89]\.\d{4,})/) ||
-                    html.match(/lat["':=\s]+(-3[34]\.\d{4,})[\s\S]{0,40}?(?:lng|lon)["':=\s]+(-5[89]\.\d{4,})/i);
+          const c = html.match(/(-3[34]\\.\\d{4,})\\s*[,&]\\s*(?:lng=|lon=)?(-5[89]\\.\\d{4,})/) ||
+                    html.match(/lat["':=\\s]+(-3[34]\\.\\d{4,})[\\s\\S]{0,40}?(?:lng|lon)["':=\\s]+(-5[89]\\.\\d{4,})/i);
           return {foto: m('og:image') || m('twitter:image'), fotos: fotos.slice(0, 15),
                   lat: c ? parseFloat(c[1]) : null, lng: c ? parseFloat(c[2]) : null,
                   texto: partes.join(' '),
