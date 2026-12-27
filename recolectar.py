@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS propiedades (
     m2_cubiertos REAL, m2_totales REAL, ambientes INTEGER, dormitorios INTEGER,
     moneda TEXT, precio_actual REAL, precio_inicial REAL,
     primera_vez TEXT, ultima_vez TEXT, activa INTEGER DEFAULT 1,
-    fuente TEXT, inmobiliaria TEXT, foto TEXT, banos INTEGER, descripcion TEXT
+    fuente TEXT, inmobiliaria TEXT, foto TEXT, banos INTEGER, descripcion TEXT, fotos TEXT
 );
 CREATE TABLE IF NOT EXISTS precios (
     id TEXT, fecha TEXT, precio REAL, moneda TEXT,
@@ -55,7 +55,8 @@ def abrir_db():
     # Bases creadas antes de sumar las webs de inmobiliarias
     columnas = {r[1] for r in db.execute("PRAGMA table_info(propiedades)")}
     for col, tipo in (("fuente", "TEXT"), ("inmobiliaria", "TEXT"), ("foto", "TEXT"),
-                      ("banos", "INTEGER"), ("descripcion", "TEXT")):
+                      ("banos", "INTEGER"), ("descripcion", "TEXT"),
+                      ("fotos", "TEXT")):
         if col not in columnas:
             db.execute(f"ALTER TABLE propiedades ADD COLUMN {col} {tipo}")
     db.execute("UPDATE propiedades SET fuente='MercadoLibre' WHERE fuente IS NULL")
@@ -198,7 +199,8 @@ def guardar(db, props, hoy, fuente):
             db.execute("""INSERT INTO propiedades VALUES
                 (:id,:titulo,:link,:tipo,:operacion,:barrio,:direccion,:lat,:lng,
                  :m2_cubiertos,:m2_totales,:ambientes,:dormitorios,:moneda,
-                 :precio,:precio,:hoy,:hoy,1,:fuente,:inmobiliaria,:foto,:banos,:descripcion)""",
+                 :precio,:precio,:hoy,:hoy,1,:fuente,:inmobiliaria,:foto,:banos,:descripcion,
+                 NULL)""",
                        {**p, "hoy": hoy})
         else:
             anterior, moneda_ant = fila

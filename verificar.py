@@ -15,6 +15,7 @@ Uso:
     python verificar.py            # revisa y guarda en la base
     python verificar.py --informe  # solo muestra qué haría, sin guardar
 """
+import json
 import re
 import sys
 from datetime import datetime, timezone
@@ -62,7 +63,20 @@ def ficha(page):
         datos = page.evaluate("""() => {
           const m = n => { const e = document.querySelector(`meta[property="${n}"],meta[name="${n}"]`);
                            return e ? (e.content || '').trim() : ''; };
-          return {foto: m('og:image') || m('twitter:image'),
+          // Todas las fotos grandes del aviso (galería), sin íconos ni logos
+          const malas = /icon|logo|nodisponible|no-disponible|sin-foto|placeholder|avatar|banner|whatsapp|\\.svg|\\.gif/i;
+          const fotos = [];
+          const sumar = u => { if (u && /^https?:/.test(u) && !malas.test(u) && !fotos.includes(u)) fotos.push(u); };
+          sumar(m('og:image'));
+          for (const img of document.querySelectorAll('img')) {
+            if (img.naturalWidth && img.naturalWidth < 300) continue;
+            const u = img.dataset.src || img.dataset.lazySrc || img.dataset.original ||
+                      (img.getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0] || img.currentSrc || img.src;
+            if (img.naturalWidth || /\\.(jpe?g|webp|png)(\\?|$)/i.test(u || '')) sumar(u);
+          }
+          for (const a of document.querySelectorAll('a[href]'))
+            if (/\\.(jpe?g|webp)(\\?|$)/i.test(a.href)) sumar(a.href);
+          return {foto: m('og:image') || m('twitter:image'), fotos: fotos.slice(0, 15),
                   descripcion: m('og:description') || m('description') || m('twitter:description')};
         }""")
     except Exception:
@@ -77,7 +91,10 @@ def ficha(page):
         desc = None
     elif len(desc) > 500:
         desc = desc[:497].rsplit(" ", 1)[0] + "…"
-    return {"foto": foto, "descripcion": desc}
+    fotos = datos.get("fotos") or []
+    if not foto and fotos:
+        foto = fotos[0]
+    return {"foto": foto, "descripcion": desc, "fotos": fotos}
 
 
 def verificar(db, guardar=True):
@@ -108,9 +125,11 @@ def verificar(db, guardar=True):
             if guardar and resultado == "baja":
                 db.execute("UPDATE propiedades SET activa=0 WHERE id=?", (pid,))
             elif guardar and resultado == "ok":
+                fotos = json.dumps(extra["fotos"]) if extra.get("fotos") else None
                 db.execute("""UPDATE propiedades SET ultima_vez=?, foto=COALESCE(?, foto),
-                              descripcion=COALESCE(?, descripcion) WHERE id=?""",
-                           (hoy, extra.get("foto"), extra.get("descripcion"), pid))
+                              descripcion=COALESCE(?, descripcion), fotos=COALESCE(?, fotos)
+                              WHERE id=?""",
+                           (hoy, extra.get("foto"), extra.get("descripcion"), fotos, pid))
         nav.close()
     if guardar:
         db.commit()
