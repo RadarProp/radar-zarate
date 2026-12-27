@@ -208,11 +208,10 @@ function dibujar(){
   r.forEach(p => {
     if (p.lat == null || p.lng == null) return;
     const m = L.circleMarker([p.lat, p.lng], {
-      pane: "puntos", bubblingMouseEvents: false,
+      pane: "puntos", interactive: false,
       radius: (p.oportunidad ? 8 : 6) + (esCelular() ? 4 : 0), color: "#fff", weight: 1.5,
       fillColor: color(p), fillOpacity: .9
     });
-    m.on("click", () => { abrirFicha(p.id); if (!esCelular()) resaltar(p.id, false); });
     m.addTo(capa); marcadores[p.id] = m; pts.push([p.lat, p.lng]);
   });
   puntos = pts; encuadrePendiente = true;
@@ -266,7 +265,19 @@ function cerrarFicha(){
   marcaSel = null;
 }
 $("cerrarFicha").addEventListener("click", cerrarFicha);
-map.on("click", cerrarFicha);
+// Un toque en el mapa abre el punto más cercano dentro de un radio generoso
+// (44 px de diámetro o más), así no hace falta acertarle justo al punto.
+// Si hay varios cerca, gana el más cercano; arrastrar el mapa no cuenta como toque.
+map.on("click", e => {
+  const radio = esCelular() ? 30 : 16;
+  let mejor = null, dist = Infinity;
+  for (const [id, m] of Object.entries(marcadores)) {
+    const d = map.latLngToContainerPoint(m.getLatLng()).distanceTo(e.containerPoint);
+    if (d < dist) { dist = d; mejor = id; }
+  }
+  if (mejor && dist <= radio) { abrirFicha(mejor); if (!esCelular()) resaltar(mejor, false); }
+  else cerrarFicha();
+});
 document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarFicha(); });
 
 function toggle(btn, key){
