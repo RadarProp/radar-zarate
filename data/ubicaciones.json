@@ -1,12 +1,355 @@
 {
  "_nota": "Centro aproximado de barrios y direcciones sin coordenadas. Lo completa geocodificar.py con OpenStreetMap; se puede corregir a mano.",
  "lugares": {
-  "La Florida": {"lat": -34.14106, "lng": -59.07807, "fuente": "OpenStreetMap (polígono del barrio)"},
-  "Altos del Casco": {"lat": -34.13091, "lng": -59.09216, "fuente": "OpenStreetMap (polígono del barrio)"},
-  "El Casco": {"lat": -34.12801, "lng": -59.0848, "fuente": "OpenStreetMap (polígono del barrio)"},
-  "Los Ceibos": {"lat": -34.12902, "lng": -59.05964, "fuente": "OpenStreetMap (polígono del barrio)"},
-  "Puerto del Sol": {"lat": -34.11722, "lng": -59.06547, "fuente": "OpenStreetMap (polígono del barrio)"},
-  "Saavedra": {"lat": -34.13869, "lng": -59.01222, "fuente": "OpenStreetMap (polígono del barrio)"}
+  "La Florida": {
+   "lat": -34.14106,
+   "lng": -59.07807,
+   "fuente": "OpenStreetMap (polígono del barrio)"
+  },
+  "Altos del Casco": {
+   "lat": -34.13091,
+   "lng": -59.09216,
+   "fuente": "OpenStreetMap (polígono del barrio)"
+  },
+  "El Casco": {
+   "lat": -34.12801,
+   "lng": -59.0848,
+   "fuente": "OpenStreetMap (polígono del barrio)"
+  },
+  "Los Ceibos": {
+   "lat": -34.12902,
+   "lng": -59.05964,
+   "fuente": "OpenStreetMap (polígono del barrio)"
+  },
+  "Puerto del Sol": {
+   "lat": -34.11722,
+   "lng": -59.06547,
+   "fuente": "OpenStreetMap (polígono del barrio)"
+  },
+  "Saavedra": {
+   "lat": -34.13869,
+   "lng": -59.01222,
+   "fuente": "OpenStreetMap (polígono del barrio)"
+  },
+  "Sargento Cabral 5200": {
+   "lat": -34.11634,
+   "lng": -59.04136,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Conesa 1300": {
+   "lat": -34.09999,
+   "lng": -59.02814,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "GARIBALDI 100": {
+   "lat": -34.09937,
+   "lng": -59.03384,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rawson 1900": {
+   "lat": -34.10722,
+   "lng": -59.02773,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rawson 1600": {
+   "lat": -34.10722,
+   "lng": -59.02773,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Luis 700": {
+   "lat": -34.09093,
+   "lng": -59.04317,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Chile 1300": {
+   "lat": -34.11605,
+   "lng": -59.02369,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rodriguez Peña 1600": {
+   "lat": -34.08599,
+   "lng": -59.04245,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Arribeños 1100": {
+   "lat": -34.10607,
+   "lng": -59.00861,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Justa Lima 1700": {
+   "lat": -34.10157,
+   "lng": -59.02035,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "MAIPU 300": {
+   "lat": -34.09247,
+   "lng": -59.0249,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Falucho 1700": {
+   "lat": -34.08593,
+   "lng": -59.04379,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Independencia 400": {
+   "lat": -34.09599,
+   "lng": -59.01936,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Los Ceibos 1400": {
+   "lat": -34.13961,
+   "lng": -59.07078,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Brown 1900": {
+   "lat": -34.1019,
+   "lng": -59.02151,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "French 2900": {
+   "lat": -34.10735,
+   "lng": -59.06126,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Romulo Noya 700": {
+   "lat": -34.09821,
+   "lng": -59.02158,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Teodoro Fels 1500": {
+   "lat": -34.1173,
+   "lng": -59.01607,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Romulo Noya 600": {
+   "lat": -34.09773,
+   "lng": -59.02065,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Chile 2300": {
+   "lat": -34.11605,
+   "lng": -59.02369,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "3 de Febrero 300": {
+   "lat": -34.09294,
+   "lng": -59.0258,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Avellaneda 100": {
+   "lat": -34.09549,
+   "lng": -59.02648,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Zarate 19": {
+   "lat": -34.09547,
+   "lng": -59.02451,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Marzo 400": {
+   "lat": -34.0981,
+   "lng": -59.02173,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Avellaneda 900": {
+   "lat": -34.08932,
+   "lng": -59.03118,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Mayo 700": {
+   "lat": -34.09895,
+   "lng": -59.01718,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Alberti 500": {
+   "lat": -34.11452,
+   "lng": -59.03223,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Pinto 1800": {
+   "lat": -34.10594,
+   "lng": -59.03009,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Soler 400": {
+   "lat": -34.09556,
+   "lng": -59.03286,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Roca 600": {
+   "lat": -34.09863,
+   "lng": -59.01874,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Chile 1000": {
+   "lat": -34.10991,
+   "lng": -59.01156,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rawson 400": {
+   "lat": -34.10295,
+   "lng": -59.03095,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Castelli 1800": {
+   "lat": -34.10516,
+   "lng": -59.03068,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Martin 368": {
+   "lat": -34.09744,
+   "lng": -59.02098,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Martin 400": {
+   "lat": -34.09762,
+   "lng": -59.02085,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Justa Lima 1100": {
+   "lat": -34.10157,
+   "lng": -59.02035,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Alem 700": {
+   "lat": -34.10187,
+   "lng": -59.02275,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Larrea 500": {
+   "lat": -34.11122,
+   "lng": -59.0224,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Avellaneda 1000": {
+   "lat": -34.08845,
+   "lng": -59.03184,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Marimón 600": {
+   "lat": -34.09502,
+   "lng": -59.03586,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Hipólito Yrigoyen 700": {
+   "lat": -34.1013,
+   "lng": -59.01922,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Av. Antartida Argentina 2736": {
+   "lat": -34.10685,
+   "lng": -59.04939,
+   "fuente": "OpenStreetMap (Nominatim)"
+  }
  },
- "no_encontrados": {}
+ "no_encontrados": {
+  "Av. Rafael Pividal al 600": "2026-12-27",
+  "CASA LOCAL TALLER M 30": "2026-12-27",
+  "Edificio Horizont ... 50": "2026-12-27",
+  "Justa lima y romulo noya 700": "2026-12-27",
+  "Pje. 13": "2026-12-27",
+  "Fleming 2400": "2026-12-27",
+  "Fracción 20": "2026-12-27",
+  "Con garage Brown 722": "2026-12-27",
+  "Con garage San Martín 2129": "2026-12-27",
+  "Sin garage Anta 349": "2026-12-27",
+  "Con garage Chacabuco 200": "2026-12-27",
+  "Con garage 25": "2026-12-27",
+  "Con garage Laprida 937": "2026-12-27",
+  "Con garage Suipacha 627": "2026-12-27",
+  "Con garage Maipú 400": "2026-12-27",
+  "Sin garage Dorrego 1361": "2026-12-27",
+  "Sin garage Independencia 1144": "2026-12-27",
+  "Sin garage Suipacha 948": "2026-12-27",
+  "Con garage Tres de Febrero 81": "2026-12-27",
+  "Con garage Felix Pagola 877": "2026-12-27",
+  "Con garage Rómulo Noya 1261": "2026-12-27",
+  "Sin garage Alem 562": "2026-12-27",
+  "Con garage Luis Agote 932": "2026-12-27",
+  "Con garage Moreno 1660": "2026-12-27",
+  "Sin garage Ituzaingó 1156": "2026-12-27",
+  "Sin garage Brown 2075": "2026-12-27",
+  "Con garage Larrea 952": "2026-12-27",
+  "Con garage Ubaldo Fernandez 596": "2026-12-27",
+  "Con garage Alberti 998": "2026-12-27",
+  "Sin garage Jonas Salk 2450": "2026-12-27",
+  "Sin garage Justa Lima 1878": "2026-12-27",
+  "Con garage Ameghino 1454": "2026-12-27",
+  "Con garage Quirno 1531": "2026-12-27",
+  "Con garage Castelli 619": "2026-12-27",
+  "Sin garage Felix Pagola 877": "2026-12-27",
+  "Con garage Arribeños 1124": "2026-12-27",
+  "Con garage Andrade 1027": "2026-12-27",
+  "Con garage San Luis 1478": "2026-12-27",
+  "Con garage Guido Spano 233": "2026-12-27",
+  "Con garage Chile 958": "2026-12-27",
+  "Sin garage Tres de Febrero 81": "2026-12-27",
+  "Con garage Laprida 840": "2026-12-27",
+  "Con garage 11": "2026-12-27",
+  "Sin garage Anta 1281": "2026-12-27",
+  "Con garage Justa Lima 1166": "2026-12-27",
+  "Con garage Ameghino 1560": "2026-12-27",
+  "Con garage Guaraní 2384": "2026-12-27",
+  "Sin garage Dorrego 1065": "2026-12-27",
+  "Sin garage Ituzaingo 1723": "2026-12-27",
+  "Con garage Laprida 740": "2026-12-27",
+  "Con garage Pueyrredon 1097": "2026-12-27",
+  "Sin garage Lopez y Planes 938": "2026-12-27",
+  "Con garage Marcos Sastre 2026": "2026-12-27",
+  "Con garage Wolf Scholnik 2577": "2026-12-27",
+  "Con garage Balcarce 1281": "2026-12-27",
+  "Sin garage Alem 1900": "2026-12-27",
+  "Sin garage De la Torre 1155": "2026-12-27",
+  "Sin garage Belgrano 1749": "2026-12-27",
+  "Con garage Julio A.Costa 87": "2026-12-27",
+  "Sin garage Quirno 1130": "2026-12-27",
+  "Con garage Urquiza 1434": "2026-12-27",
+  "Con garage General Paz 1260": "2026-12-27",
+  "Sin garage Gral Paz 591": "2026-12-27",
+  "Con garage Pasaje Delta 632": "2026-12-27",
+  "Con garage Alferez Pacheco 2085": "2026-12-27",
+  "Con garage Cuyo 1489": "2026-12-27",
+  "Con garage Lopez y Planes 942": "2026-12-27",
+  "Sin garage 19": "2026-12-27",
+  "Con garage Almafuerte 522": "2026-12-27",
+  "Con garage Calle 56": "2026-12-27",
+  "Sin garage Paso 1171": "2026-12-27",
+  "Sin garage Saenz Peña 4850": "2026-12-27",
+  "Con garage Hipólito Yrigoyen 889": "2026-12-27",
+  "Con garage Rómulo Noya 879": "2026-12-27",
+  "Con garage San Martin 821": "2026-12-27",
+  "Sin garage Avellaneda 361": "2026-12-27",
+  "Sin garage Roca 339": "2026-12-27",
+  "Sin garage Chile 1603": "2026-12-27",
+  "Sin garage Rivadavia 818": "2026-12-27",
+  "Sin garage Conesa 192": "2026-12-27",
+  "Sin garage Gral. Paz 520": "2026-12-27",
+  "Sin garage Beruti 815": "2026-12-27",
+  "Con garage Andrade 490": "2026-12-27",
+  "Con garage Chacabuco 526": "2026-12-27",
+  "Sin garage H. Yrigoyen 889": "2026-12-27",
+  "Sin garage Máximo Paz 427": "2026-12-27",
+  "Con garage San Martin 199": "2026-12-27",
+  "Sin garage Ameghino 710": "2026-12-27",
+  "Sin garage Rómulo Noya 785": "2026-12-27",
+  "Sin garage Ituzaingó 1149": "2026-12-27",
+  "Sin garage Roca 140": "2026-12-27",
+  "Sin garage Ituzaingo 665": "2026-12-27",
+  "ARTAMENTOS Sin garage Ituzaingo 665": "2026-12-27",
+  "Con garage Ituzaingó 665": "2026-12-27",
+  "Sin garage Mitre 686": "2026-12-27",
+  "Sin garage Suipacha 1072": "2026-12-27",
+  "Sin garage Pinto 832": "2026-12-27",
+  "Con garage Avellaneda 258": "2026-12-27",
+  "Sin garage Justa Lima 1742": "2026-12-27",
+  "Sin garage 9 de Julio 62": "2026-12-27",
+  "Sin garage San Martin 458": "2026-12-27",
+  "Sin garage Brown 548": "2026-12-27",
+  "Sin garage Caseros 2051": "2026-12-27",
+  "Sin garage Sarmiento 500": "2026-12-27",
+  "Sin garage Loteo calle 22": "2026-12-27",
+  "Sin garage Bolivar 664": "2026-12-27",
+  "Sin garage Hipólito Yrigoyen 902": "2026-12-27",
+  "Sin garage Rivadavia 882": "2026-12-27"
+ }
 }
