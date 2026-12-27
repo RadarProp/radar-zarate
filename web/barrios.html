@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barrios de Zárate · RadarProp</title>
+<meta name="claude:search" content="Mapa propio de Zárate con todas sus calles y los barrios pintados de colores. Se puede tocar cada barrio para ver o cargar su precio por metro cuadrado y dibujar barrios nuevos. Es un plano inmobiliario interactivo tipo mapa de calles.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mut:#666;--acc:#ff4a1c;--line:#e3e3e3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.45 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);height:100vh;display:grid;grid-template-columns:330px 1fr}
+@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto}#map{order:-1;height:62vh}}
+aside{padding:16px;overflow:auto;border-right:1px solid var(--line)}
+h1{font:800 34px/1.05 "Sofia Sans Condensed",sans-serif;margin:0 0 4px}
+h1 span{color:var(--acc)}
+p.s{margin:0 0 14px;color:var(--mut);font-size:13px}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer;background:#111;color:#fff}
+button.sec{background:#f0f0f0;color:#111}button.acc{background:var(--acc)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+ul{list-style:none;padding:0;margin:10px 0}
+li{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+li:hover{background:#fafafa}
+.sw{width:18px;height:18px;border-radius:4px;flex:none;border:1px solid #0002}
+li .n{flex:1}li .p{font-weight:600;font-size:13px;white-space:nowrap}
+li.ref .sw{background:repeating-linear-gradient(45deg,#bbb 0 3px,#fff 3px 6px)}
+h2{font-size:13px;text-transform:none;color:var(--mut);margin:16px 0 0}
+#map{height:100vh;background:#f4f1ea}
+#form{display:none;background:#f6f6f6;border-radius:10px;padding:12px;margin:10px 0}
+#form label{display:block;font-size:13px;margin:6px 0 2px}
+#form input{width:100%;font-size:16px;padding:8px;border:1px solid #ccc;border-radius:6px}
+#form input[type=color]{height:44px;padding:2px}
+#hint{display:none;background:#fff3cd;border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0}
+.lbl{background:none;border:0;box-shadow:none;font-weight:600;font-size:12px;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.lbl::before{display:none}
+#msg{font-size:13px;color:var(--mut);min-height:18px}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Barrios de <span>Zárate</span></h1>
+  <p class="s">Radar inmobiliario · cada barrio con su color y su precio de referencia en USD/m².</p>
+  <div class="row">
+    <button class="acc" id="bDraw">+ Dibujar barrio</button>
+    <button class="sec" id="bCopy">Copiar datos</button>
+    <button class="sec" id="bDown">Descargar</button>
+  </div>
+  <div id="hint">Tocá el mapa para marcar las esquinas del barrio, en orden. Cuando termines, apretá <b>Terminar</b>.<div class="row"><button id="bEnd">Terminar</button><button class="sec" id="bUndo">Deshacer punto</button><button class="sec" id="bCancel">Cancelar</button></div></div>
+  <div id="form">
+    <label for="fNom">Nombre del barrio</label><input id="fNom">
+    <label for="fCol">Color</label><input id="fCol" type="color" value="#ff4a1c">
+    <label for="fPre">Precio de referencia (USD/m²)</label><input id="fPre" type="number" inputmode="numeric" placeholder="Ej. 900">
+    <div class="row"><button id="fOk">Guardar</button><button class="sec" id="fDel">Borrar barrio</button><button class="sec" id="fX">Cerrar</button></div>
+  </div>
+  <div id="msg"></div>
+  <h2>Barrios en el mapa</h2>
+  <ul id="lista"></ul>
+  <h2>Faltan dibujar (ubicación aproximada)</h2>
+  <ul id="refs"></ul>
+  <p class="s">Límites de barrios: © colaboradores de OpenStreetMap (ODbL). Los que dibujes vos se guardan en este navegador; con “Copiar datos” o “Descargar” los pasamos al radar para que queden fijos.</p>
+</aside>
+<div id="map"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="zarate-mapa.js"></script>
+<script>
+{
+const BASE = window.ZARATE_BARRIOS;
+const REFS = [
+ ["Centro",-34.0978,-59.0258],["Villa Fox",-34.108,-59.017],["Villa Angus",-34.081,-59.036],
+ ["Villa Massoni",-34.090,-59.034],["Villa Carmencita",-34.111,-59.024],["Villa Negri",-34.114,-59.038],["Villa Florida",-34.104,-59.013]
+];
+const KEY="radarprop_barrios_v1";
+let store={edits:{},nuevos:[]};
+try{store=Object.assign(store,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+const map=L.map("map",{zoomControl:true}).setView([-34.105,-59.04],13);
+map.setMaxBounds([[-34.20,-59.20],[-34.00,-58.90]]);
+dibujarCalles(map);
+
+const capa=L.layerGroup().addTo(map), refCapa=L.layerGroup().addTo(map);
+let sel=null;
+
+function todos(){
+  const base=BASE.features.filter(f=>!(store.edits[f.properties.id]||{}).borrado).map(f=>({...f,properties:{...f.properties,...(store.edits[f.properties.id]||{})}}));
+  return base.concat(store.nuevos);
+}
+function dibujar(){
+  capa.clearLayers();
+  const fs=todos();
+  fs.forEach(f=>{
+    const p=f.properties;
+    const lay=L.geoJSON(f,{style:{color:p.color,weight:2,fillColor:p.color,fillOpacity:.3}}).addTo(capa);
+    lay.bindTooltip(esc(p.nombre)+(p.usd_m2?" · US$ "+Number(p.usd_m2).toLocaleString("es-AR")+"/m²":""),{permanent:true,direction:"center",className:"lbl"});
+    lay.on("click",()=>abrir(p.id));
+    f._lay=lay;
+  });
+  $("lista").innerHTML=fs.map(f=>'<li data-id="'+esc(f.properties.id)+'"><span class="sw" style="background:'+esc(f.properties.color)+'"></span><span class="n">'+esc(f.properties.nombre)+'</span><span class="p">'+(f.properties.usd_m2?"US$ "+Number(f.properties.usd_m2).toLocaleString("es-AR")+"/m²":"—")+'</span></li>').join("");
+  const hechos=new Set(fs.map(f=>f.properties.nombre.toLowerCase()));
+  const faltan=REFS.filter(r=>![...hechos].some(h=>h.includes(r[0].toLowerCase())));
+  refCapa.clearLayers();
+  faltan.forEach(r=>L.circle([r[1],r[2]],{radius:350,color:"#888",dashArray:"5 5",weight:1.5,fillOpacity:.05}).bindTooltip(esc(r[0])+" (a dibujar)",{permanent:true,direction:"center",className:"lbl"}).addTo(refCapa));
+  $("refs").innerHTML=faltan.map(r=>'<li class="ref" data-lat="'+r[1]+'" data-lng="'+r[2]+'"><span class="sw"></span><span class="n">'+esc(r[0])+'</span></li>').join("")||'<li>Ninguno, ¡completo!</li>';
+}
+function abrir(id){
+  const f=todos().find(x=>x.properties.id===id); if(!f)return;
+  sel=id; const p=f.properties;
+  $("fNom").value=p.nombre; $("fCol").value=p.color; $("fPre").value=p.usd_m2??"";
+  $("form").style.display="block";
+  map.fitBounds(L.geoJSON(f).getBounds(),{maxZoom:16,padding:[30,30]});
+}
+$("lista").onclick=e=>{const li=e.target.closest("li");if(li)abrir(li.dataset.id)};
+$("refs").onclick=e=>{const li=e.target.closest("li");if(li&&li.dataset.lat)map.setView([+li.dataset.lat,+li.dataset.lng],16)};
+$("fX").onclick=()=>{$("form").style.display="none";sel=null};
+$("fOk").onclick=()=>{
+  const v={nombre:$("fNom").value.trim()||"Sin nombre",color:$("fCol").value,usd_m2:$("fPre").value?Number($("fPre").value):null};
+  const n=store.nuevos.find(x=>x.properties.id===sel);
+  if(n)Object.assign(n.properties,v); else store.edits[sel]={...(store.edits[sel]||{}),...v};
+  save();dibujar();$("form").style.display="none";msg("Guardado.");
+};
+$("fDel").onclick=()=>{
+  if($("fDel").dataset.ok!=="1"){$("fDel").dataset.ok="1";$("fDel").textContent="¿Seguro? Tocá de nuevo";return}
+  $("fDel").dataset.ok="";$("fDel").textContent="Borrar barrio";
+  const i=store.nuevos.findIndex(x=>x.properties.id===sel);
+  if(i>=0)store.nuevos.splice(i,1); else store.edits[sel]={...(store.edits[sel]||{}),borrado:true};
+  save();dibujar();$("form").style.display="none";msg("Barrio borrado.");
+};
+
+// Dibujo
+let pts=[],linea=null,dib=false;
+const pal=["#e6194b","#3cb44b","#4363d8","#f58231","#911eb4","#42d4f4","#f032e6","#9a6324","#469990","#800000"];
+function trazo(){if(linea)map.removeLayer(linea);linea=pts.length?L.polygon(pts,{color:"#ff4a1c",dashArray:"4 4",fillOpacity:.15}).addTo(map):null}
+$("bDraw").onclick=()=>{dib=true;pts=[];$("hint").style.display="block";$("form").style.display="none";map.getContainer().style.cursor="crosshair"};
+map.on("click",e=>{if(!dib)return;pts.push([e.latlng.lat,e.latlng.lng]);trazo()});
+function fin(){dib=false;pts=[];trazo();$("hint").style.display="none";map.getContainer().style.cursor=""}
+$("bUndo").onclick=()=>{pts.pop();trazo()};
+$("bCancel").onclick=fin;
+$("bEnd").onclick=()=>{
+  if(pts.length<3){msg("Marcá al menos 3 puntos.");return}
+  const ring=pts.map(p=>[+p[1].toFixed(5),+p[0].toFixed(5)]);ring.push(ring[0]);
+  const id="propio/"+Date.now();
+  store.nuevos.push({type:"Feature",properties:{id,nombre:"Barrio nuevo",color:pal[store.nuevos.length%pal.length],usd_m2:null,fuente:"RadarProp"},geometry:{type:"Polygon",coordinates:[ring]}});
+  save();fin();dibujar();abrir(id);$("fNom").select();msg("Ponele nombre, color y precio.");
+};
+
+// Exportar
+const datos=()=>JSON.stringify({type:"FeatureCollection",features:todos().map(({_lay,...f})=>f)});
+$("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText(datos());msg("Datos copiados. Pegámelos en el chat y los dejo fijos en el radar.")}catch(e){msg("No se pudo copiar; probá Descargar.")}};
+$("bDown").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([datos()],{type:"application/geo+json"}));a.download="barrios-zarate.geojson";a.click();msg("Descargado barrios-zarate.geojson.")};
+function msg(t){$("msg").textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$("msg").textContent="",5000)}
+
+dibujar();
+}
+</script>
+</body>
+</html>
