@@ -186,7 +186,7 @@ def descargar(cli, estado, ciudad):
 
 
 # --- Guardado e historial -------------------------------------------------------
-def guardar(db, props, hoy, fuente, operacion=None):
+def guardar(db, props, hoy, fuente, operacion=None, retirar=True):
     nuevas = bajas = subas = 0
     vistos = set()
     for p in props:
@@ -243,7 +243,7 @@ def guardar(db, props, hoy, fuente, operacion=None):
     else:
         activas = [r[0] for r in db.execute(
             "SELECT id FROM propiedades WHERE activa=1 AND fuente=?", (fuente,))]
-    retiradas = [i for i in activas if i not in vistos]
+    retiradas = [i for i in activas if i not in vistos] if retirar else []
     db.executemany("UPDATE propiedades SET activa=0 WHERE id=?", [(i,) for i in retiradas])
 
     db.commit()
@@ -292,7 +292,17 @@ def main():
             # No pisar el historial si una fuente respondió vacío por un problema puntual
             print(f"{nombre}: sin datos hoy; no se marca nada como retirado.")
             continue
-        nuevas, bajas, subas, retiradas = guardar(db, props, hoy, fuente, operacion)
+        # Si una web devuelve mucho menos que lo que venía mostrando, casi seguro
+        # se leyó a medias (una página que no cargó): ese día no se retira nada
+        activas = db.execute("SELECT COUNT(*) FROM propiedades WHERE activa=1 AND fuente=? "
+                             "AND COALESCE(operacion, 'Venta')=COALESCE(?, COALESCE(operacion, 'Venta'))",
+                             (fuente, operacion)).fetchone()[0]
+        incompleta = activas >= 10 and len(props) < activas * config.MIN_PORC_LECTURA / 100
+        if incompleta:
+            print(f"{nombre}: llegaron {len(props)} de {activas} que había; "
+                  "parece una lectura incompleta, hoy no se retira nada.")
+        nuevas, bajas, subas, retiradas = guardar(db, props, hoy, fuente, operacion,
+                                                  retirar=not incompleta)
         print(f"{nombre}: {len(props)} | nuevas: {nuevas} | bajaron: {bajas} | "
               f"subieron: {subas} | retiradas: {retiradas}")
         for i, v in enumerate((len(props), nuevas, bajas, subas, retiradas)):

@@ -43,3 +43,4 @@ PORC_PRECIO_DUPLICADO = 3
 # --- Archivos ---------------------------------------------------------------
 BASE_DE_DATOS = "data/radar.db"
 SALIDA_WEB = "web/data.json"
+MIN_PORC_LECTURA = 60              # si una web trae menos de este % de lo que mostraba, no se retira nada ese día

@@ -10,6 +10,7 @@ propiedades NO se marcan como retiradas ese día.
 
 Uso suelto (para probar):  python webs.py [nombre_de_web]
 """
+import json
 import re
 import sys
 import unicodedata
@@ -176,6 +177,11 @@ JS_TARJETAS = """(patron) => {
 }"""
 
 
+JS_PRIMER_LINK = """(patron) => { const re = new RegExp(patron);
+  const a = [...document.querySelectorAll('a[href]')].find(x => re.test(x.href));
+  return a ? a.href : ''; }"""
+
+
 def _paginas(page, conf):
     """Recorre el listado y va devolviendo las tarjetas de cada página."""
     yield page.evaluate(JS_TARJETAS, conf["patron"])
@@ -195,12 +201,23 @@ def _paginas(page, conf):
                                  "a[rel=next], a:has-text('»'), li.next a").first
             if not boton.count() or not boton.is_enabled():
                 break
+            antes = page.evaluate(JS_PRIMER_LINK, conf["patron"])
             try:
-                boton.click(timeout=5000)
-                page.wait_for_load_state("networkidle", timeout=20000)
-                page.wait_for_timeout(1500)
+                boton.click(timeout=10000)
             except Exception:
                 break
+            # Webs lentas: se espera a que cambien los avisos de la página, no
+            # solo a que la red quede quieta (si no, se vuelve a leer la misma)
+            try:
+                page.wait_for_load_state("networkidle", timeout=30000)
+            except Exception:
+                pass
+            try:
+                page.wait_for_function(f"(p) => ({JS_PRIMER_LINK})(p) !== {json.dumps(antes)}",
+                                       arg=conf["patron"], timeout=30000)
+            except Exception:
+                break       # no cambió: era la última página o la web no respondió
+            page.wait_for_timeout(1500)
             yield page.evaluate(JS_TARJETAS, conf["patron"])
 
 
