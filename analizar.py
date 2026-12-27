@@ -142,7 +142,8 @@ def unir_duplicados(props):
         base = dict(g[0])
         for otro in g[1:]:
             for campo in ("precio", "moneda", "m2", "lat", "lng", "direccion", "barrio",
-                          "foto", "inmobiliaria", "ambientes", "dormitorios", "banos"):
+                          "foto", "inmobiliaria", "ambientes", "dormitorios", "banos",
+                          "descripcion"):
                 if base.get(campo) in (None, "Sin barrio") and otro.get(campo) is not None:
                     base[campo] = otro[campo]
             if len(otro["historial"]) > len(base["historial"]):
@@ -211,12 +212,13 @@ def generar_datos_web(db=None):
     desde = date.fromordinal(hoy.toordinal() - config.DIAS_VIGENCIA).isoformat()
     filas = db.execute("""SELECT id, titulo, link, tipo, barrio, direccion, lat, lng,
         m2_cubiertos, m2_totales, ambientes, dormitorios, moneda, precio_actual,
-        precio_inicial, primera_vez, ultima_vez, fuente, inmobiliaria, foto, banos
+        precio_inicial, primera_vez, ultima_vez, fuente, inmobiliaria, foto, banos, descripcion
         FROM propiedades WHERE activa=1 AND ultima_vez >= ?""", (desde,)).fetchall()
 
     props = []
     for (pid, titulo, link, tipo, barrio, direccion, lat, lng, m2c, m2t, amb, dorm,
-         moneda, precio, precio_ini, primera, ultima, fuente, inmobiliaria, foto, banos) in filas:
+         moneda, precio, precio_ini, primera, ultima, fuente, inmobiliaria, foto, banos,
+         descripcion) in filas:
         t = tipo_simple(tipo)
         m2 = m2_para_comparar(t, m2c, m2t)
         hist = historial(db, pid, moneda)
@@ -228,7 +230,7 @@ def generar_datos_web(db=None):
             "id": pid, "titulo": titulo, "link": link, "tipo": t,
             "barrio": barrio or "Sin barrio", "direccion": direccion,
             "lat": lat, "lng": lng, "m2": m2, "m2_cubiertos": m2c, "m2_totales": m2t,
-            "ambientes": amb, "dormitorios": dorm, "banos": banos,
+            "ambientes": amb, "dormitorios": dorm, "banos": banos, "descripcion": descripcion,
             "zona": zona_de(barrio), "ubicacion_aprox": False,
             "moneda": moneda, "precio": precio,
             "precio_m2": round(precio / m2) if (precio and m2 and m2 > 0) else None,

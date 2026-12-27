@@ -8,6 +8,7 @@ on:
       - "analizar.py"
       - "config.py"
       - "data/ubicaciones.json"
+      - "data/importados.json"
       - ".github/workflows/publicar.yml"
   workflow_dispatch:
 
@@ -34,7 +35,9 @@ jobs:
       # Rearma web/data.json con la base guardada, así la página nueva y los
       # datos siempre coinciden aunque el radar diario todavía no haya corrido
       - name: Armar los datos del mapa
-        run: python analizar.py
+        run: |
+          python importar.py
+          python analizar.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

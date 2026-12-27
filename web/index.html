@@ -20,6 +20,9 @@
   .actualizado{font-size:13px;color:var(--muted);margin-top:4px}
   .actualizado b{color:var(--ink);font-weight:600}
   .aprox{font-size:12px;color:var(--muted);margin-top:4px}
+  .desc{font-size:14px;line-height:1.4;margin-top:6px;color:var(--ink);
+        display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  #ficha .desc{display:block}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
   .stat{background:var(--bg);border-radius:10px;padding:6px 8px}
   .stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
@@ -233,6 +236,7 @@ function tarjeta(p, enFicha){
     <div>${esc(p.titulo)}</div>
     <div class="meta">${esc(p.tipo)} · ${esc(p.barrio)}</div>
     ${detalles(p)}
+    ${p.descripcion ? `<div class="desc">${esc(p.descripcion)}</div>` : ""}
     <div class="meta">${p.precio_m2 ? `${p.moneda === "USD" ? "USD" : "$"} ${fmt(p.precio_m2)}/m²` : "Sin m²"}${vs}</div>
     ${p.motivos.length ? `<div class="motivos">${p.motivos.map(esc).join(" · ")}</div>` : ""}
     ${hist}

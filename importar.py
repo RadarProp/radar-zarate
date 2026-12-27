@@ -1,14 +1,21 @@
-"""Carga en la base las propiedades de data/importados.json (relevamiento
-previo hecho a mano/por Claude en Zonaprop, Argenprop, MercadoLibre y webs
-de inmobiliarias). Se puede correr muchas veces: no duplica nada y no pisa
-datos que el radar ya haya actualizado.
+"""Carga en la base las propiedades de data/importados.json: el relevamiento de
+Zonaprop, Argenprop y MercadoLibre que hace la rutina diaria de Claude (GitHub
+no puede leer esos portales). Se puede correr muchas veces: no duplica nada.
+
+Si una propiedad ya estaba, se actualiza su precio (guardando el historial),
+se marca como vista ese día y se completan los datos que falten (foto,
+descripción, ambientes, dormitorios, baños, m², ubicación).
+
+Campos de cada propiedad en el archivo (los marcados con * son obligatorios):
+  id*, fuente*, titulo*, tipo*, barrio*, moneda*, ultima_vez* (AAAA-MM-DD),
+  precio, link, inmobiliaria, direccion, lat, lng, m2 (cubiertos), m2_totales,
+  ambientes, dormitorios, banos, foto (link a la imagen), descripcion (texto
+  corto del aviso), historial ([[fecha, precio], ...])
 
 Uso: python importar.py
 """
 import json
 import os
-
-import config
 
 ARCHIVO = "data/importados.json"
 
@@ -20,33 +27,44 @@ def importar(db):
         props = json.load(f)["propiedades"]
     nuevas = 0
     for p in props:
-        hist = [h for h in p.get("historial") or [] if h[0]]
+        hist = [h for h in p.get("historial") or [] if h and h[0]]
+        if p.get("precio") is not None and not any(h[0] == p["ultima_vez"] for h in hist):
+            hist.append([p["ultima_vez"], p["precio"]])
         primera = hist[0][0] if hist else p["ultima_vez"]
-        inicial = hist[0][1] if hist else p["precio"]
-        cur = db.execute("""INSERT OR IGNORE INTO propiedades
-            (id, titulo, link, tipo, operacion, barrio, direccion, lat, lng,
-             m2_cubiertos, m2_totales, ambientes, dormitorios, moneda,
-             precio_actual, precio_inicial, primera_vez, ultima_vez, activa,
-             fuente, inmobiliaria, foto, banos)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?,?)""",
-            (p["id"], p["titulo"], p["link"], p["tipo"], "Venta", p["barrio"],
-             p["direccion"], p["lat"], p["lng"], p["m2"], p.get("m2_totales"),
-             p.get("ambientes"), p.get("dormitorios"),
-             p["moneda"], p["precio"], inicial, primera, p["ultima_vez"],
-             p["fuente"], p["inmobiliaria"], p.get("foto"), p.get("banos")))
-        if not cur.rowcount:
-            # Ya estaba: completar solo lo que falte (foto, ambientes, etc.)
-            db.execute("""UPDATE propiedades SET
-                foto=COALESCE(foto, ?), ambientes=COALESCE(ambientes, ?),
-                dormitorios=COALESCE(dormitorios, ?), banos=COALESCE(banos, ?),
-                m2_totales=COALESCE(m2_totales, ?), lat=COALESCE(lat, ?), lng=COALESCE(lng, ?)
-                WHERE id=?""", (p.get("foto"), p.get("ambientes"), p.get("dormitorios"),
-                                p.get("banos"), p.get("m2_totales"), p["lat"], p["lng"], p["id"]))
-        else:
+        inicial = hist[0][1] if hist else p.get("precio")
+        extra = (p.get("foto"), p.get("descripcion"), p.get("ambientes"), p.get("dormitorios"),
+                 p.get("banos"), p.get("m2_totales"), p.get("lat"), p.get("lng"))
+        fila = db.execute("SELECT ultima_vez, activa FROM propiedades WHERE id=?",
+                          (p["id"],)).fetchone()
+        if fila is None:
+            db.execute("""INSERT INTO propiedades
+                (id, titulo, link, tipo, operacion, barrio, direccion, lat, lng,
+                 m2_cubiertos, m2_totales, ambientes, dormitorios, moneda,
+                 precio_actual, precio_inicial, primera_vez, ultima_vez, activa,
+                 fuente, inmobiliaria, foto, banos, descripcion)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?,?,?)""",
+                (p["id"], p["titulo"], p.get("link"), p["tipo"], "Venta", p["barrio"],
+                 p.get("direccion"), p.get("lat"), p.get("lng"), p.get("m2"), p.get("m2_totales"),
+                 p.get("ambientes"), p.get("dormitorios"), p["moneda"], p.get("precio"),
+                 inicial, primera, p["ultima_vez"], p["fuente"], p.get("inmobiliaria"),
+                 p.get("foto"), p.get("banos"), p.get("descripcion")))
             nuevas += 1
-            for fecha, precio in hist:
-                db.execute("INSERT OR IGNORE INTO precios VALUES (?,?,?,?)",
-                           (p["id"], fecha, precio, p["moneda"]))
+        else:
+            ultima, activa = fila
+            # Solo un relevamiento más nuevo mueve el precio y la fecha;
+            # una propiedad dada de baja por el radar no se revive con datos viejos
+            if p["ultima_vez"] > (ultima or "") and (activa or p["ultima_vez"] > (ultima or "")):
+                db.execute("""UPDATE propiedades SET precio_actual=COALESCE(?, precio_actual),
+                    ultima_vez=?, activa=1, titulo=?, link=COALESCE(?, link) WHERE id=?""",
+                    (p.get("precio"), p["ultima_vez"], p["titulo"], p.get("link"), p["id"]))
+            db.execute("""UPDATE propiedades SET
+                foto=COALESCE(foto, ?), descripcion=COALESCE(?, descripcion),
+                ambientes=COALESCE(ambientes, ?), dormitorios=COALESCE(dormitorios, ?),
+                banos=COALESCE(banos, ?), m2_totales=COALESCE(m2_totales, ?),
+                lat=COALESCE(lat, ?), lng=COALESCE(lng, ?) WHERE id=?""", (*extra, p["id"]))
+        for fecha, precio in hist:
+            db.execute("INSERT OR IGNORE INTO precios VALUES (?,?,?,?)",
+                       (p["id"], fecha, precio, p["moneda"]))
     db.commit()
     return nuevas
 
