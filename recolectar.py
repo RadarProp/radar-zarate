@@ -59,6 +59,10 @@ def abrir_db():
         if col not in columnas:
             db.execute(f"ALTER TABLE propiedades ADD COLUMN {col} {tipo}")
     db.execute("UPDATE propiedades SET fuente='MercadoLibre' WHERE fuente IS NULL")
+    # Íconos guardados como foto en las primeras corridas: se borran para que
+    # entre la foto real del aviso
+    for patron in ("%icon%", "%logo%", "%nodisponible%", "%.svg", "%.gif"):
+        db.execute("UPDATE propiedades SET foto=NULL WHERE foto LIKE ?", (patron,))
     db.commit()
     return db
 

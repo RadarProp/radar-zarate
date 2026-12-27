@@ -68,7 +68,8 @@ def ficha(page):
     except Exception:
         return {}
     foto = datos.get("foto") or None
-    if foto and not re.match(r"https?://", foto):
+    if foto and (not re.match(r"https?://", foto)
+                 or re.search(r"(?i)icon|logo|nodisponible|no-disponible|\.svg", foto)):
         foto = None
     desc = " ".join((datos.get("descripcion") or "").split())
     # Descripciones genéricas de la web (no del aviso) no sirven
@@ -107,7 +108,7 @@ def verificar(db, guardar=True):
             if guardar and resultado == "baja":
                 db.execute("UPDATE propiedades SET activa=0 WHERE id=?", (pid,))
             elif guardar and resultado == "ok":
-                db.execute("""UPDATE propiedades SET ultima_vez=?, foto=COALESCE(foto, ?),
+                db.execute("""UPDATE propiedades SET ultima_vez=?, foto=COALESCE(?, foto),
                               descripcion=COALESCE(?, descripcion) WHERE id=?""",
                            (hoy, extra.get("foto"), extra.get("descripcion"), pid))
         nav.close()
