@@ -20,11 +20,50 @@ window.dibujarCalles = function(map){
   map.attributionControl.addAttribution('Calles y barrios © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
 };
 window.dibujarZarate = function(map){
-  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   window.dibujarCalles(map);
-  const barrios=L.geoJSON(window.ZARATE_BARRIOS,{
-    style:f=>({color:f.properties.color,weight:2,fillColor:f.properties.color,fillOpacity:.25}),
-    onEachFeature:(f,l)=>l.bindTooltip(esc(f.properties.nombre),{direction:"center",className:"lbl-barrio"})
-  }).addTo(map);
-  return barrios;
+  // Nombres de calles fijos sobre el mapa
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const C=window.ZARATE_CALLES;
+  const dec=s=>{const o=[];let i=0;while(i<s.length){let r=0,sh=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);o.push(r&1?~(r>>1):r>>1)}return o};
+  const nom=C.n.split("|"),m=dec(C.m),v=dec(C.s);
+  const ways=[];let la=0,lo=0,k=0;
+  for(let w=0;w<m.length;w+=2){
+    const c=Math.floor(m[w]/1000),ni=m[w]%1000-1,n=m[w+1],pts=[];
+    for(let j=0;j<n;j++){la+=v[k++];lo+=v[k++];pts.push(L.latLng(la/1e5,lo/1e5))}
+    if(ni>=0&&!/^sin nombre$/i.test(nom[ni]))ways.push({c,name:nom[ni],pts,b:L.latLngBounds(pts)});
+  }
+  if(!document.getElementById("zrt-css")){const st=document.createElement("style");st.id="zrt-css";
+    st.textContent=".zrt-lbl{pointer-events:none;white-space:nowrap;font:600 11px/1 system-ui,sans-serif;color:#555;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}.zrt-lbl.c0{font-size:12px;color:#333}.zrt-lbl span{display:inline-block;transform:translate(-50%,-50%) rotate(var(--a))}";
+    document.head.appendChild(st)}
+  const capa=L.layerGroup().addTo(map);
+  const minZ=[13,14,15];
+  function poner(){
+    capa.clearLayers();
+    const z=map.getZoom(),vb=map.getBounds().pad(0.1),usados=[],vistos={};
+    const lista=ways.filter(w=>z>=minZ[w.c]&&vb.intersects(w.b));
+    const cand=[];
+    for(const w of lista){
+      const px=w.pts.map(p=>map.latLngToLayerPoint(p));
+      let best=null,bl=0;
+      for(let i=1;i<px.length;i++){const d=px[i].distanceTo(px[i-1]);if(d>bl){bl=d;best=i}}
+      const ancho=w.name.length*(w.c?6:6.6)+10;
+      if(bl<ancho)continue;
+      const p1=px[best-1],p2=px[best];
+      let ang=Math.atan2(p2.y-p1.y,p2.x-p1.x)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
+      cand.push({w,bl,ancho,ang,mid:p1.add(p2).divideBy(2)});
+    }
+    cand.sort((a,b)=>(a.w.c-b.w.c)||(b.bl-a.bl));
+    let n=0;
+    for(const c of cand){
+      if(n>=250)break;
+      const r=Math.max(c.ancho/2,8),key=c.w.name;
+      if(usados.some(u=>Math.hypot(u.x-c.mid.x,u.y-c.mid.y)<(u.r+r)*0.8))continue;
+      if((vistos[key]||[]).some(q=>q.distanceTo(c.mid)<260))continue;
+      usados.push({x:c.mid.x,y:c.mid.y,r});(vistos[key]=vistos[key]||[]).push(c.mid);n++;
+      L.marker(map.layerPointToLatLng(c.mid),{interactive:false,keyboard:false,icon:L.divIcon({className:"zrt-lbl c"+c.w.c,iconSize:[0,0],html:'<span style="--a:'+c.ang.toFixed(1)+'deg">'+esc(c.w.name)+'</span>'})}).addTo(capa);
+    }
+  }
+  map.on("zoomend moveend",poner);
+  if(map._loaded)poner();else map.whenReady(poner);
+  return capa;
 };
