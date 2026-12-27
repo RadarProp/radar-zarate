@@ -5,6 +5,7 @@ Se puede correr solo (python analizar.py) para regenerar el mapa sin
 consultar la API.
 """
 import json
+import math
 import os
 import re
 import sqlite3
@@ -32,9 +33,32 @@ def tipo_simple(tipo):
 
 
 def m2_para_comparar(tipo, cubiertos, totales):
+    """Terrenos se comparan por superficie total; casas y deptos solo por
+    cubiertos. Si una casa dice más de MAX_M2_CUBIERTOS, casi seguro es el
+    terreno cargado como cubierto, y no se usa para comparar."""
     if tipo in ("Terreno", "Campo", "Quinta"):
         return totales or cubiertos
-    return cubiertos or totales
+    m2 = cubiertos
+    if m2 and m2 > config.MAX_M2_CUBIERTOS:
+        return None
+    return m2
+
+
+# Barrios cerrados, clubes de campo y chacras: se comparan entre ellos,
+# nunca contra las casas del casco urbano.
+CERRADOS = ("chacras del parana", "aduar", "smithfield", "puerto panal", "el casco",
+            "altos del casco", "solares del carmen", "talavera", "carona", "campina",
+            "septiembre", "country", "barrio cerrado", "nautico", "puerto del sol")
+PUEBLOS = ("lima", "escalada", "atucha", "el amparo")
+
+
+def zona_de(barrio):
+    b = _norm(barrio)
+    if any(z in b for z in CERRADOS):
+        return "barrios cerrados y chacras"
+    if any(z in b for z in PUEBLOS):
+        return "Lima y Escalada"
+    return "Zárate urbano"
 
 
 def historial(db, pid, moneda):
@@ -57,14 +81,32 @@ def clave_direccion(direccion):
     m = re.search(r"([a-z][a-z .]+?)\s+(?:al\s+)?(\d{2,5})\b", _norm(direccion))
     if not m:
         return None
-    calle = re.sub(r"^(av\.?|avenida|gral\.?|general|dr\.?)\s+", "", m.group(1)).strip()
-    return calle, int(m.group(2)) // 100
+    # Se usa la última palabra de la calle, así "R. Noya 878" y
+    # "Rómulo Noya al 800" dan lo mismo
+    palabras = re.findall(r"[a-z]{3,}", m.group(1))
+    if not palabras:
+        return None
+    return palabras[-1], int(m.group(2)) // 100
 
 
 def mismo_precio(a, b):
     if a["moneda"] != b["moneda"] or not a["precio"] or not b["precio"]:
         return a["precio"] is None or b["precio"] is None
     return abs(a["precio"] - b["precio"]) <= b["precio"] * config.PORC_PRECIO_DUPLICADO / 100
+
+
+def parecidos_sin_direccion(q, p):
+    """Para avisos sin calle: mismo tipo, precio casi igual, m² casi iguales,
+    y misma inmobiliaria o mismo barrio."""
+    if q["tipo"] != p["tipo"] or q["moneda"] != p["moneda"] or not q["precio"] or not p["precio"]:
+        return False
+    if abs(q["precio"] - p["precio"]) > q["precio"] * 0.01:
+        return False
+    if not q["m2"] or not p["m2"] or abs(q["m2"] - p["m2"]) > q["m2"] * 0.03:
+        return False
+    misma_inmo = (q["inmobiliaria"] and p["inmobiliaria"]
+                  and _norm(q["inmobiliaria"])[:6] == _norm(p["inmobiliaria"])[:6])
+    return bool(misma_inmo or _norm(q["barrio"]) == _norm(p["barrio"]))
 
 
 def unir_duplicados(props):
@@ -79,6 +121,11 @@ def unir_duplicados(props):
     for p in sorted(props, key=lambda p: (PRIORIDAD.get(p["fuente"], 9), p["lat"] is None)):
         k = clave_direccion(p["direccion"])
         destino = None
+        if not k:
+            for g in grupos:
+                if g[0]["_clave"] is None and parecidos_sin_direccion(g[0], p):
+                    destino = g
+                    break
         if k:
             for g in grupos:
                 q = g[0]
@@ -95,7 +142,7 @@ def unir_duplicados(props):
         base = dict(g[0])
         for otro in g[1:]:
             for campo in ("precio", "moneda", "m2", "lat", "lng", "direccion", "barrio",
-                          "foto", "inmobiliaria"):
+                          "foto", "inmobiliaria", "ambientes", "dormitorios", "banos"):
                 if base.get(campo) in (None, "Sin barrio") and otro.get(campo) is not None:
                     base[campo] = otro[campo]
             if len(otro["historial"]) > len(base["historial"]):
@@ -106,18 +153,70 @@ def unir_duplicados(props):
     return unidos
 
 
+def datos_del_link(link):
+    """Zonaprop y Argenprop ponen ambientes, dormitorios y baños en el link
+    ('casa-en-venta-en-zarate-4-ambientes--20855741'). Se usan solo si el aviso
+    no los trae de otra forma."""
+    u = _norm(link)
+    datos = {}
+    for campo, patron in (("ambientes", r"(\d{1,2})-amb"), ("dormitorios", r"(\d{1,2})-dorm"),
+                          ("banos", r"(\d{1,2})-ban(?:o|os)\b")):
+        m = re.search(patron, u)
+        if m and 0 < int(m.group(1)) < 20:
+            datos[campo] = int(m.group(1))
+    if "ambientes" not in datos and "monoambiente" in u:
+        datos["ambientes"] = 1
+    return datos
+
+
+UBICACIONES = "data/ubicaciones.json"
+
+
+def ubicar_aproximado(props):
+    """A las propiedades sin coordenadas les pone el centro de su barrio
+    (de data/ubicaciones.json), corrido unos metros para que no se tapen,
+    y las marca como ubicación aproximada."""
+    if not os.path.exists(UBICACIONES):
+        return
+    with open(UBICACIONES, encoding="utf-8") as f:
+        lugares = {_norm(k): v for k, v in json.load(f).get("lugares", {}).items()}
+    # Para el barrio vale el nombre más largo contenido en él:
+    # "Estancia El Aduar (Atucha)" usa "Estancia El Aduar" o "El Aduar".
+    por_largo = sorted(lugares, key=len, reverse=True)
+    usados = {}
+    for p in props:
+        if p["lat"] is not None:
+            continue
+        lugar, cual = lugares.get(_norm((p["direccion"] or "").strip())), "calle"
+        if not lugar:
+            b = _norm(p["barrio"])
+            clave = next((k for k in por_largo if k and k in b), None)
+            lugar, cual = (lugares[clave], "barrio") if clave else (None, None)
+        if not lugar:
+            continue
+        n = usados.get(id(lugar), 0)
+        usados[id(lugar)] = n + 1
+        # espiral chica: unos 60 m entre puntos del mismo barrio
+        ang, r = n * 2.4, 0.0006 * (n ** 0.5)
+        p["lat"] = lugar["lat"] + r * math.sin(ang)
+        p["lng"] = lugar["lng"] + r * math.cos(ang)
+        p["ubicacion_aprox"] = cual
+
+
 def generar_datos_web(db=None):
-    db = db or sqlite3.connect(config.BASE_DE_DATOS)
+    if db is None:
+        from recolectar import abrir_db  # agrega columnas nuevas si faltan
+        db = abrir_db()
     hoy = datetime.now(timezone.utc).date()
     desde = date.fromordinal(hoy.toordinal() - config.DIAS_VIGENCIA).isoformat()
     filas = db.execute("""SELECT id, titulo, link, tipo, barrio, direccion, lat, lng,
         m2_cubiertos, m2_totales, ambientes, dormitorios, moneda, precio_actual,
-        precio_inicial, primera_vez, ultima_vez, fuente, inmobiliaria, foto
+        precio_inicial, primera_vez, ultima_vez, fuente, inmobiliaria, foto, banos
         FROM propiedades WHERE activa=1 AND ultima_vez >= ?""", (desde,)).fetchall()
 
     props = []
     for (pid, titulo, link, tipo, barrio, direccion, lat, lng, m2c, m2t, amb, dorm,
-         moneda, precio, precio_ini, primera, ultima, fuente, inmobiliaria, foto) in filas:
+         moneda, precio, precio_ini, primera, ultima, fuente, inmobiliaria, foto, banos) in filas:
         t = tipo_simple(tipo)
         m2 = m2_para_comparar(t, m2c, m2t)
         hist = historial(db, pid, moneda)
@@ -128,7 +227,9 @@ def generar_datos_web(db=None):
         props.append({
             "id": pid, "titulo": titulo, "link": link, "tipo": t,
             "barrio": barrio or "Sin barrio", "direccion": direccion,
-            "lat": lat, "lng": lng, "m2": m2, "ambientes": amb, "dormitorios": dorm,
+            "lat": lat, "lng": lng, "m2": m2, "m2_cubiertos": m2c, "m2_totales": m2t,
+            "ambientes": amb, "dormitorios": dorm, "banos": banos,
+            "zona": zona_de(barrio), "ubicacion_aprox": False,
             "moneda": moneda, "precio": precio,
             "precio_m2": round(precio / m2) if (precio and m2 and m2 > 0) else None,
             "historial": hist, "bajas": bajas, "baja_total_porc": baja_total,
@@ -137,18 +238,27 @@ def generar_datos_web(db=None):
             "dias_seguida": (hoy - date.fromisoformat(primera)).days if primera else 0,
         })
 
-    props = unir_duplicados(props)
     for p in props:
+        for campo, valor in datos_del_link(p["link"]).items():
+            if p.get(campo) is None:
+                p[campo] = valor
+    props = unir_duplicados(props)
+    ubicar_aproximado(props)
+    for p in props:
+        p["zona"] = zona_de(p["barrio"])
         t, m2 = p["tipo"], p["m2"]
         p["precio_m2"] = round(p["precio"] / m2) if (p["precio"] and m2 and m2 > 0) else None
 
-    # Medianas de precio por m² (solo en la moneda de análisis)
-    grupos_barrio, grupos_tipo = {}, {}
+    # Medianas de precio por m² (solo en la moneda de análisis).
+    # Primero se compara con el mismo tipo en el mismo barrio; si hay pocas,
+    # con el mismo tipo en la misma zona (casco urbano, Lima y Escalada, o
+    # barrios cerrados y chacras). Nunca contra todo Zárate mezclado.
+    grupos_barrio, grupos_zona = {}, {}
     for p in props:
         if p["moneda"] != config.MONEDA_ANALISIS or not p["precio_m2"]:
             continue
         grupos_barrio.setdefault((p["tipo"], p["barrio"]), []).append(p["precio_m2"])
-        grupos_tipo.setdefault(p["tipo"], []).append(p["precio_m2"])
+        grupos_zona.setdefault((p["tipo"], p["zona"]), []).append(p["precio_m2"])
 
     for p in props:
         p["mediana_m2"] = None
@@ -156,13 +266,13 @@ def generar_datos_web(db=None):
         p["porc_vs_mediana"] = None
         if p["moneda"] == config.MONEDA_ANALISIS and p["precio_m2"]:
             barrio = grupos_barrio.get((p["tipo"], p["barrio"]), [])
+            zona = grupos_zona.get((p["tipo"], p["zona"]), [])
             if len(barrio) >= config.MIN_COMPARABLES_BARRIO and p["barrio"] != "Sin barrio":
                 p["mediana_m2"] = round(median(barrio))
                 p["comparado_con"] = f"{p['tipo']} en {p['barrio']} ({len(barrio)})"
-            elif len(grupos_tipo.get(p["tipo"], [])) >= config.MIN_COMPARABLES_BARRIO:
-                lista = grupos_tipo[p["tipo"]]
-                p["mediana_m2"] = round(median(lista))
-                p["comparado_con"] = f"{p['tipo']} en {config.CIUDAD} ({len(lista)})"
+            elif len(zona) >= config.MIN_COMPARABLES_BARRIO:
+                p["mediana_m2"] = round(median(zona))
+                p["comparado_con"] = f"{p['tipo']} en {p['zona']} ({len(zona)})"
             if p["mediana_m2"]:
                 p["porc_vs_mediana"] = round(100 * (p["precio_m2"] - p["mediana_m2"])
                                              / p["mediana_m2"], 1)

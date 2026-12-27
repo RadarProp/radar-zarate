@@ -27,13 +27,22 @@ def importar(db):
             (id, titulo, link, tipo, operacion, barrio, direccion, lat, lng,
              m2_cubiertos, m2_totales, ambientes, dormitorios, moneda,
              precio_actual, precio_inicial, primera_vez, ultima_vez, activa,
-             fuente, inmobiliaria, foto)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,NULL)""",
+             fuente, inmobiliaria, foto, banos)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?,?)""",
             (p["id"], p["titulo"], p["link"], p["tipo"], "Venta", p["barrio"],
-             p["direccion"], p["lat"], p["lng"], p["m2"], None, None, None,
+             p["direccion"], p["lat"], p["lng"], p["m2"], p.get("m2_totales"),
+             p.get("ambientes"), p.get("dormitorios"),
              p["moneda"], p["precio"], inicial, primera, p["ultima_vez"],
-             p["fuente"], p["inmobiliaria"]))
-        if cur.rowcount:
+             p["fuente"], p["inmobiliaria"], p.get("foto"), p.get("banos")))
+        if not cur.rowcount:
+            # Ya estaba: completar solo lo que falte (foto, ambientes, etc.)
+            db.execute("""UPDATE propiedades SET
+                foto=COALESCE(foto, ?), ambientes=COALESCE(ambientes, ?),
+                dormitorios=COALESCE(dormitorios, ?), banos=COALESCE(banos, ?),
+                m2_totales=COALESCE(m2_totales, ?), lat=COALESCE(lat, ?), lng=COALESCE(lng, ?)
+                WHERE id=?""", (p.get("foto"), p.get("ambientes"), p.get("dormitorios"),
+                                p.get("banos"), p.get("m2_totales"), p["lat"], p["lng"], p["id"]))
+        else:
             nuevas += 1
             for fecha, precio in hist:
                 db.execute("INSERT OR IGNORE INTO precios VALUES (?,?,?,?)",

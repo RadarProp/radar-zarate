@@ -17,6 +17,9 @@
   header{padding:12px 16px 8px;padding-top:max(12px,env(safe-area-inset-top));background:var(--card)}
   h1{margin:0;font-size:18px;letter-spacing:-.01em}
   .sub{color:var(--muted);font-size:13px;margin-top:2px}
+  .actualizado{font-size:13px;color:var(--muted);margin-top:4px}
+  .actualizado b{color:var(--ink);font-weight:600}
+  .aprox{font-size:12px;color:var(--muted);margin-top:4px}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
   .stat{background:var(--bg);border-radius:10px;padding:6px 8px}
   .stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
@@ -86,19 +89,35 @@
 <header>
   <h1>Radar Inmobiliario · <span id="ciudad">Zárate</span></h1>
   <div class="sub">Propiedades en venta, bajas de precio y oportunidades. Gratis para compradores.</div>
+  <div class="actualizado" id="actualizado"></div>
   <div class="stats">
     <div class="stat"><b id="sTotal">–</b><span>en venta</span></div>
     <div class="stat"><b id="sOpp">–</b><span>oportunidades</span></div>
     <div class="stat"><b id="sBajas">–</b><span>bajaron de precio</span></div>
-    <div class="stat"><b id="sMed">–</b><span>USD/m² casas</span></div>
+    <div class="stat"><b id="sMed">–</b><span>USD/m² casas en la ciudad</span></div>
   </div>
 </header>
 
 <div class="barra">
 <div class="filters" role="toolbar" aria-label="Filtros">
-  <button class="chip" id="fOpp" aria-pressed="true">Solo oportunidades</button>
+  <button class="chip" id="fOpp" aria-pressed="false">Solo oportunidades</button>
   <button class="chip" id="fBajas" aria-pressed="false">Solo con bajas</button>
   <select class="chip" id="fTipo" aria-label="Tipo"><option value="">Todos los tipos</option></select>
+  <select class="chip" id="fBarrio" aria-label="Barrio"><option value="">Todos los barrios</option></select>
+  <select class="chip" id="fDorm" aria-label="Dormitorios">
+    <option value="">Dormitorios</option>
+    <option value="1">1 o más dorm.</option>
+    <option value="2">2 o más dorm.</option>
+    <option value="3">3 o más dorm.</option>
+    <option value="4">4 o más dorm.</option>
+  </select>
+  <select class="chip" id="fM2" aria-label="Metros cubiertos">
+    <option value="">Cualquier tamaño</option>
+    <option value="50">50 m² o más</option>
+    <option value="80">80 m² o más</option>
+    <option value="120">120 m² o más</option>
+    <option value="200">200 m² o más</option>
+  </select>
   <select class="chip" id="fMax" aria-label="Precio máximo">
     <option value="">Cualquier precio</option>
     <option value="50000">Hasta USD 50.000</option>
@@ -153,7 +172,13 @@ function encuadrar(){
   if (puntos.length) map.fitBounds(puntos, {padding: [24,24], maxZoom: 15});
   encuadrePendiente = false;
 }
-const estado = {opp: true, bajas: false, tipo: "", max: "", orden: "puntaje"};
+const estado = {opp: false, bajas: false, tipo: "", barrio: "", dorm: "", m2: "", max: "", orden: "puntaje"};
+const m2De = p => p.m2_cubiertos || p.m2;
+function enBarrio(p){
+  if (!estado.barrio) return true;
+  const [tipo, valor] = [estado.barrio.slice(0, 2), estado.barrio.slice(2)];
+  return tipo === "z:" ? p.zona === valor : p.barrio === valor;
+}
 
 function color(p){ return p.oportunidad ? "#d9480f" : p.bajas ? "#2b8a3e" : "#3b5bdb"; }
 
@@ -162,6 +187,9 @@ function filtrar(){
     (!estado.opp || p.oportunidad) &&
     (!estado.bajas || p.bajas > 0) &&
     (!estado.tipo || p.tipo === estado.tipo) &&
+    enBarrio(p) &&
+    (!estado.dorm || (p.dormitorios != null && p.dormitorios >= +estado.dorm)) &&
+    (!estado.m2 || (m2De(p) != null && m2De(p) >= +estado.m2)) &&
     (!estado.max || (p.moneda === "USD" && p.precio != null && p.precio <= +estado.max)));
   const k = {
     puntaje: (a,b) => b.puntaje - a.puntaje,
@@ -178,6 +206,17 @@ function enlaces(p){
   return ls.map(l => `<a class="ver" href="${esc(l.link)}" target="_blank" rel="noopener">Ver en ${esc(l.fuente)} →</a>`).join("");
 }
 
+function detalles(p){
+  const d = [];
+  if (p.m2_cubiertos) d.push(`${fmt(p.m2_cubiertos)} m² cub.`);
+  if (p.m2_totales && p.m2_totales !== p.m2_cubiertos) d.push(`${fmt(p.m2_totales)} m² tot.`);
+  if (!d.length && p.m2) d.push(`${fmt(p.m2)} m²`);
+  if (p.ambientes) d.push(`${p.ambientes} amb.`);
+  if (p.dormitorios) d.push(`${p.dormitorios} dorm.`);
+  if (p.banos) d.push(`${p.banos} ${p.banos === 1 ? "baño" : "baños"}`);
+  return d.length ? `<div class="meta">${d.join(" · ")}</div>` : "";
+}
+
 function tarjeta(p, enFicha){
   const tags = [];
   if (p.oportunidad) tags.push('<span class="tag opp">Oportunidad</span>');
@@ -192,11 +231,13 @@ function tarjeta(p, enFicha){
     ${p.foto ? `<img class="foto" src="${esc(p.foto)}" alt="" loading="lazy" decoding="async">` : ""}
     <div class="row"><span class="precio">${money(p.moneda, p.precio)}</span>${tags.join("")}</div>
     <div>${esc(p.titulo)}</div>
-    <div class="meta">${esc(p.tipo)} · ${esc(p.barrio)}${p.m2 ? ` · ${fmt(p.m2)} m²` : ""}${p.ambientes ? ` · ${p.ambientes} amb.` : ""}</div>
+    <div class="meta">${esc(p.tipo)} · ${esc(p.barrio)}</div>
+    ${detalles(p)}
     <div class="meta">${p.precio_m2 ? `${p.moneda === "USD" ? "USD" : "$"} ${fmt(p.precio_m2)}/m²` : "Sin m²"}${vs}</div>
     ${p.motivos.length ? `<div class="motivos">${p.motivos.map(esc).join(" · ")}</div>` : ""}
     ${hist}
     ${p.inmobiliaria ? `<div class="meta">${esc(p.inmobiliaria)}</div>` : ""}
+    ${p.ubicacion_aprox ? `<div class="aprox">📍 Ubicación aproximada: ${p.ubicacion_aprox === "calle" ? "por la calle del aviso" : "centro del barrio"}</div>` : ""}
     <div class="acciones">${enlaces(p)}${p.lat != null && !enFicha ? `<button class="ver mapa" data-mapa="${esc(p.id)}">Ver en el mapa</button>` : ""}</div>
   </article>`;
 }
@@ -210,13 +251,14 @@ function dibujar(){
     const m = L.circleMarker([p.lat, p.lng], {
       pane: "puntos", interactive: false,
       radius: (p.oportunidad ? 8 : 6) + (esCelular() ? 4 : 0), color: "#fff", weight: 1.5,
-      fillColor: color(p), fillOpacity: .9
+      fillColor: color(p), fillOpacity: p.ubicacion_aprox ? .55 : .9
     });
     m.addTo(capa); marcadores[p.id] = m; pts.push([p.lat, p.lng]);
   });
   puntos = pts; encuadrePendiente = true;
   if (!esCelular()) encuadrar();
-  $("lista").innerHTML = (r.length ? `<div class="conteo">${fmt(r.length)} propiedades</div>` : "") + (r.length ? r.map(p => tarjeta(p)).join("")
+  const aviso = estado.dorm ? " (las que no dicen dormitorios no aparecen)" : "";
+  $("lista").innerHTML = (r.length ? `<div class="conteo">${fmt(r.length)} propiedades${aviso}</div>` : "") + (r.length ? r.map(p => tarjeta(p)).join("")
     : `<div class="vacio">${datos.length ? "No hay propiedades con estos filtros." : "Todavía no hay datos. El radar se actualiza una vez por día."}</div>`);
   document.querySelectorAll(".card").forEach(c =>
     c.addEventListener("click", e => {
@@ -287,9 +329,20 @@ function toggle(btn, key){
   });
 }
 toggle($("fOpp"), "opp"); toggle($("fBajas"), "bajas");
-["fTipo","fMax","fOrden"].forEach(id => $(id).addEventListener("change", e => {
-  estado[{fTipo:"tipo", fMax:"max", fOrden:"orden"}[id]] = e.target.value; dibujar();
+const campos = {fTipo:"tipo", fBarrio:"barrio", fDorm:"dorm", fM2:"m2", fMax:"max", fOrden:"orden"};
+Object.keys(campos).forEach(id => $(id).addEventListener("change", e => {
+  estado[campos[id]] = e.target.value; dibujar();
 }));
+
+function llenarBarrios(){
+  const cuenta = (lista) => lista.reduce((m, v) => (m[v] = (m[v] || 0) + 1, m), {});
+  const zonas = cuenta(datos.map(p => p.zona).filter(Boolean));
+  const barrios = cuenta(datos.map(p => p.barrio).filter(b => b && b !== "Sin barrio"));
+  const opciones = (obj, pre) => Object.entries(obj).sort((a, b) => b[1] - a[1])
+    .map(([n, c]) => `<option value="${pre}${esc(n)}">${esc(n[0].toUpperCase() + n.slice(1))} (${c})</option>`).join("");
+  $("fBarrio").insertAdjacentHTML("beforeend",
+    `<optgroup label="Zonas">${opciones(zonas, "z:")}</optgroup><optgroup label="Barrios">${opciones(barrios, "b:")}</optgroup>`);
+}
 
 fetch("data.json", {cache: "no-store"})
   .then(r => r.ok ? r.json() : {propiedades: []})
@@ -300,15 +353,23 @@ fetch("data.json", {cache: "no-store"})
     $("sTotal").textContent = fmt(datos.length);
     $("sOpp").textContent = fmt(datos.filter(p => p.oportunidad).length);
     $("sBajas").textContent = fmt(datos.filter(p => p.bajas > 0).length);
-    const casas = datos.filter(p => p.tipo === "Casa" && p.moneda === "USD" && p.precio_m2).map(p => p.precio_m2).sort((a,b)=>a-b);
+    const casas = datos.filter(p => p.tipo === "Casa" && p.zona === "Zárate urbano" && p.moneda === "USD" && p.precio_m2).map(p => p.precio_m2).sort((a,b)=>a-b);
     $("sMed").textContent = casas.length ? fmt(casas[Math.floor(casas.length/2)]) : "–";
     [...new Set(datos.map(p => p.tipo))].sort().forEach(t =>
       $("fTipo").insertAdjacentHTML("beforeend", `<option>${esc(t)}</option>`));
-    if (!datos.some(p => p.oportunidad)) { estado.opp = false; $("fOpp").setAttribute("aria-pressed", false); }
+    llenarBarrios();
+    // El filtro de dormitorios aparece cuando hay avisos que lo dicen
+    $("fDorm").hidden = !datos.some(p => p.dormitorios);
+    if (d.generado) {
+      const f = new Date(d.generado);
+      const dia = f.toLocaleDateString("es-AR", {timeZone: "America/Argentina/Buenos_Aires", day: "numeric", month: "long"});
+      const hora = f.toLocaleTimeString("es-AR", {timeZone: "America/Argentina/Buenos_Aires", hour: "2-digit", minute: "2-digit", hour12: false});
+      $("actualizado").innerHTML = `Actualizado el <b>${esc(dia)}</b> a las ${esc(hora)}`;
+    }
     $("pie").innerHTML = `Datos de publicaciones de MercadoLibre, Zonaprop, Argenprop y webs de inmobiliarias de Zárate. Son precios publicados, no de cierre.
       Un mismo inmueble publicado en varios lados aparece una sola vez, con un link a cada publicación.
       Las bajas se cuentan desde que el radar empezó a seguir cada propiedad.
-      ${d.generado ? `Actualizado: ${new Date(d.generado).toLocaleString("es-AR")}.` : ""}`;
+      Las oportunidades comparan m² cubiertos con propiedades del mismo tipo y barrio (o zona: ciudad, Lima y Escalada, o barrios cerrados y chacras).`;
     dibujar();
   });
 </script>

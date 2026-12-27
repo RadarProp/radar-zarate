@@ -26,3 +26,17 @@ jobs:
         run: python verificar.py --informe
       - name: Leer las webs de inmobiliarias
         run: python webs.py
+      - name: Buscar ubicaciones en OpenStreetMap y armar el mapa (sin guardar)
+        run: |
+          python geocodificar.py
+          python analizar.py
+          python - <<'PY'
+          import json
+          d = json.load(open("web/data.json"))
+          p = d["propiedades"] if isinstance(d, dict) else d
+          print("avisos:", len(p), "| con foto:", sum(1 for x in p if x.get("foto")),
+                "| con dormitorios:", sum(1 for x in p if x.get("dormitorios")),
+                "| en el mapa:", sum(1 for x in p if x.get("lat")),
+                "| aproximados:", sum(1 for x in p if x.get("ubicacion_aprox")),
+                "| oportunidades:", sum(1 for x in p if x.get("oportunidad")))
+          PY

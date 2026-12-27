@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS propiedades (
     m2_cubiertos REAL, m2_totales REAL, ambientes INTEGER, dormitorios INTEGER,
     moneda TEXT, precio_actual REAL, precio_inicial REAL,
     primera_vez TEXT, ultima_vez TEXT, activa INTEGER DEFAULT 1,
-    fuente TEXT, inmobiliaria TEXT, foto TEXT
+    fuente TEXT, inmobiliaria TEXT, foto TEXT, banos INTEGER
 );
 CREATE TABLE IF NOT EXISTS precios (
     id TEXT, fecha TEXT, precio REAL, moneda TEXT,
@@ -54,9 +54,10 @@ def abrir_db():
     db.executescript(ESQUEMA)
     # Bases creadas antes de sumar las webs de inmobiliarias
     columnas = {r[1] for r in db.execute("PRAGMA table_info(propiedades)")}
-    for col in ("fuente", "inmobiliaria", "foto"):
+    for col, tipo in (("fuente", "TEXT"), ("inmobiliaria", "TEXT"), ("foto", "TEXT"),
+                      ("banos", "INTEGER")):
         if col not in columnas:
-            db.execute(f"ALTER TABLE propiedades ADD COLUMN {col} TEXT")
+            db.execute(f"ALTER TABLE propiedades ADD COLUMN {col} {tipo}")
     db.execute("UPDATE propiedades SET fuente='MercadoLibre' WHERE fuente IS NULL")
     db.commit()
     return db
@@ -123,7 +124,7 @@ def parsear(item):
     return {
         "id": item["id"],
         "fuente": "MercadoLibre", "inmobiliaria": None,
-        "foto": item.get("thumbnail"),
+        "foto": item.get("thumbnail"), "banos": numero(atributo(item, "FULL_BATHROOMS")),
         "titulo": item.get("title"),
         "link": item.get("permalink"),
         "tipo": atributo(item, "PROPERTY_TYPE"),
@@ -191,7 +192,7 @@ def guardar(db, props, hoy, fuente):
             db.execute("""INSERT INTO propiedades VALUES
                 (:id,:titulo,:link,:tipo,:operacion,:barrio,:direccion,:lat,:lng,
                  :m2_cubiertos,:m2_totales,:ambientes,:dormitorios,:moneda,
-                 :precio,:precio,:hoy,:hoy,1,:fuente,:inmobiliaria,:foto)""",
+                 :precio,:precio,:hoy,:hoy,1,:fuente,:inmobiliaria,:foto,:banos)""",
                        {**p, "hoy": hoy})
         else:
             anterior, moneda_ant = fila
@@ -204,7 +205,8 @@ def guardar(db, props, hoy, fuente):
                 barrio=COALESCE(:barrio, barrio), direccion=COALESCE(:direccion, direccion),
                 lat=COALESCE(:lat, lat), lng=COALESCE(:lng, lng),
                 m2_cubiertos=:m2_cubiertos, m2_totales=:m2_totales,
-                ambientes=:ambientes, dormitorios=:dormitorios,
+                ambientes=COALESCE(:ambientes, ambientes),
+                dormitorios=COALESCE(:dormitorios, dormitorios), banos=COALESCE(:banos, banos),
                 moneda=:moneda, precio_actual=COALESCE(:precio, precio_actual),
                 ultima_vez=:hoy, activa=1, fuente=:fuente,
                 inmobiliaria=COALESCE(:inmobiliaria, inmobiliaria), foto=COALESCE(:foto, foto)
@@ -280,6 +282,13 @@ def main():
         db.commit()
     except Exception as e:
         print(f"Revisión de links: no se pudo hacer ({type(e).__name__}: {e})")
+
+    # Ubicar en el mapa lo que vino sin coordenadas (calle o barrio)
+    try:
+        from geocodificar import geocodificar
+        geocodificar(db)
+    except Exception as e:
+        print(f"Ubicaciones: no se pudo buscar ({type(e).__name__}: {e})")
 
     n = generar_datos_web(db)
     print(f"Mapa actualizado: {n} propiedades en {config.SALIDA_WEB}")

@@ -90,6 +90,12 @@ def leer_m2(texto):
     return v if v >= 15 else None      # descarta los "0,01 m2" de relleno
 
 
+def contar(texto, palabra):
+    """'3 dorm.' -> 3; '2 Dormitorios' -> 2; None si no aparece."""
+    m = re.search(rf"\b(\d{{1,2}})\s*(?:{palabra})", texto, re.I)
+    return int(m.group(1)) if m else None
+
+
 def tipo_de(texto):
     t = norm(texto)
     for clave, nombre in (("departamento", "Departamento"), ("depto", "Departamento"),
@@ -172,7 +178,8 @@ def leer_web(page, nombre, conf):
                     "barrio": None, "direccion": direccion_de(texto),
                     "lat": None, "lng": None,
                     "m2_cubiertos": leer_m2(texto), "m2_totales": None,
-                    "ambientes": None, "dormitorios": None,
+                    "ambientes": contar(texto, r"amb"), "dormitorios": contar(texto, r"dorm|habitaci"),
+                    "banos": contar(texto, r"baño"),
                     "moneda": moneda, "precio": precio,
                 }
     return list(props.values())
