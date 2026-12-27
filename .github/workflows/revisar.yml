@@ -40,4 +40,13 @@ jobs:
                 "| en el mapa:", sum(1 for x in p if x.get("lat")),
                 "| aproximados:", sum(1 for x in p if x.get("ubicacion_aprox")),
                 "| oportunidades:", sum(1 for x in p if x.get("oportunidad")))
+          a = [x for x in p if x.get("operacion") == "Alquiler"]
+          print("alquileres | con m²:", sum(1 for x in a if x.get("m2")),
+                "| con barrio:", sum(1 for x in a if x.get("barrio") != "Sin barrio"),
+                "| con expensas:", sum(1 for x in a if x.get("expensas") is not None),
+                "| con cochera dicha:", sum(1 for x in a if x.get("cochera") is not None),
+                "| con mascotas dicha:", sum(1 for x in a if x.get("mascotas") is not None),
+                "| oportunidades:", sum(1 for x in a if x.get("oportunidad")),
+                "| tipos:", dict(__import__("collections").Counter(x["tipo"] for x in a)),
+                "| tarjetas con varios links:", sum(1 for x in p if len(x.get("links") or []) > 1))
           PY
