@@ -44,7 +44,7 @@ def revisar(page, link, operacion="Venta"):
         resp = page.goto(link, wait_until="domcontentloaded", timeout=45000)
         page.wait_for_timeout(2500)
     except Exception as e:
-        return "sin verificar", f"no respondió ({type(e).__name__})", {}
+        return "sin verificar", f"no respondió ({type(e).__name__}: {str(e).splitlines()[0][:120]})", {}
     estado = resp.status if resp else 0
     texto = (page.title() + "\n" + page.inner_text("body"))[:LARGO_ENCABEZADO]
     if estado in (404, 410):
@@ -81,7 +81,23 @@ def ficha(page):
           }
           for (const a of document.querySelectorAll('a[href]'))
             if (/\\.(jpe?g|webp)(\\?|$)/i.test(a.href)) sumar(a.href);
+          // Texto de la ficha sin menús, buscadores, formularios ni pie de página
+          const fuera = 'select,option,nav,header,footer,form,script,style,noscript,button,[role=navigation],[role=contentinfo]';
+          const partes = [];
+          const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          for (let n = tw.nextNode(); n && partes.join(' ').length < 8000; n = tw.nextNode()) {
+            const p = n.parentElement;
+            if (!p || p.closest(fuera)) continue;
+            const t = n.textContent.trim();
+            if (t) partes.push(t);
+          }
+          // Punto del mapa de la ficha, si la web lo pone (Leaflet, Google Maps, data-lat)
+          const html = document.documentElement.innerHTML;
+          const c = html.match(/(-3[34]\\.\\d{4,})\\s*[,&]\\s*(?:lng=|lon=)?(-5[89]\\.\\d{4,})/) ||
+                    html.match(/lat["':=\\s]+(-3[34]\\.\\d{4,})[\\s\\S]{0,40}?(?:lng|lon)["':=\\s]+(-5[89]\\.\\d{4,})/i);
           return {foto: m('og:image') || m('twitter:image'), fotos: fotos.slice(0, 15),
+                  lat: c ? parseFloat(c[1]) : null, lng: c ? parseFloat(c[2]) : null,
+                  texto: partes.join(' '),
                   descripcion: m('og:description') || m('description') || m('twitter:description')};
         }""")
     except Exception:
@@ -99,7 +115,12 @@ def ficha(page):
     fotos = datos.get("fotos") or []
     if not foto and fotos:
         foto = fotos[0]
-    return {"foto": foto, "descripcion": desc, "fotos": fotos}
+    import detalles
+    datos_ficha = detalles.extraer(detalles.solo_del_aviso(datos.get("texto") or ""))
+    lat, lng = datos.get("lat"), datos.get("lng")
+    if not (lat and lng and -34.35 <= lat <= -33.85 and -59.35 <= lng <= -58.85):
+        lat = lng = None          # solo puntos dentro del partido de Zárate
+    return {"foto": foto, "descripcion": desc, "fotos": fotos, "lat": lat, "lng": lng, **datos_ficha}
 
 
 def verificar(db, guardar=True):
@@ -117,6 +138,14 @@ def verificar(db, guardar=True):
         page = ctx.new_page()
         for pid, fuente, link, operacion in filas:
             resultado, motivo, extra = revisar(page, link, operacion)
+            if motivo.startswith("no respondió"):
+                # Una pestaña que se trabó no sirve para las siguientes: se abre otra y se prueba una vez más
+                try:
+                    page.close()
+                except Exception:
+                    pass
+                page = ctx.new_page()
+                resultado, motivo, extra = revisar(page, link, operacion)
             if extra.get("descripcion"):
                 cuenta["con descripción"] = cuenta.get("con descripción", 0) + 1
             if extra.get("foto"):
@@ -132,9 +161,21 @@ def verificar(db, guardar=True):
             elif guardar and resultado == "ok":
                 fotos = json.dumps(extra["fotos"]) if extra.get("fotos") else None
                 db.execute("""UPDATE propiedades SET ultima_vez=?, foto=COALESCE(?, foto),
-                              descripcion=COALESCE(?, descripcion), fotos=COALESCE(?, fotos)
+                              descripcion=COALESCE(?, descripcion), fotos=COALESCE(?, fotos),
+                              m2_cubiertos=COALESCE(m2_cubiertos, ?), m2_totales=COALESCE(m2_totales, ?),
+                              expensas=COALESCE(?, expensas), cochera=COALESCE(?, cochera),
+                              mascotas=COALESCE(?, mascotas), ambientes=COALESCE(ambientes, ?),
+                              dormitorios=COALESCE(dormitorios, ?), banos=COALESCE(banos, ?),
+                              lat=COALESCE(lat, ?), lng=COALESCE(lng, ?)
                               WHERE id=?""",
-                           (hoy, extra.get("foto"), extra.get("descripcion"), fotos, pid))
+                           (hoy, extra.get("foto"), extra.get("descripcion"), fotos,
+                            extra.get("m2_cubiertos"), extra.get("m2_totales"), extra.get("expensas"),
+                            extra.get("cochera"), extra.get("mascotas"), extra.get("ambientes"),
+                            extra.get("dormitorios"), extra.get("banos"),
+                            extra.get("lat"), extra.get("lng"), pid))
+                for campo in ("m2_cubiertos", "expensas", "cochera", "mascotas", "lat"):
+                    if extra.get(campo) is not None:
+                        cuenta[f"con {campo}"] = cuenta.get(f"con {campo}", 0) + 1
         nav.close()
     if guardar:
         db.commit()
@@ -143,7 +184,10 @@ def verificar(db, guardar=True):
               f"{c['sin verificar']} sin verificar")
     print(f"Links revisados: {len(filas)} | siguen: {cuenta['ok']} | "
           f"dados de baja: {cuenta['baja']} | sin verificar: {cuenta['sin verificar']} | "
-          f"con foto: {cuenta.get('con foto', 0)} | con descripción: {cuenta.get('con descripción', 0)}")
+          f"con foto: {cuenta.get('con foto', 0)} | con descripción: {cuenta.get('con descripción', 0)} | "
+          f"con m²: {cuenta.get('con m2_cubiertos', 0)} | con expensas: {cuenta.get('con expensas', 0)} | "
+          f"con cochera: {cuenta.get('con cochera', 0)} | con mascotas: {cuenta.get('con mascotas', 0)} | "
+          f"con punto en el mapa de la ficha: {cuenta.get('con lat', 0)}")
     return cuenta
 
 

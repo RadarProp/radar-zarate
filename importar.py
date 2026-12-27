@@ -13,7 +13,8 @@ Campos de cada propiedad en el archivo (los marcados con * son obligatorios):
   precio, link, inmobiliaria, direccion, lat, lng, m2 (cubiertos), m2_totales,
   ambientes, dormitorios, banos, foto (link a la imagen principal), fotos
   (lista de links a todas las fotos), descripcion (texto corto del aviso),
-  historial ([[fecha, precio], ...])
+  historial ([[fecha, precio], ...]), expensas (pesos por mes), cochera
+  (cantidad; 0 si dice sin cochera), mascotas (true si acepta, false si no)
 
 Uso: python importar.py
 """
@@ -36,8 +37,10 @@ def importar(db):
         primera = hist[0][0] if hist else p["ultima_vez"]
         inicial = hist[0][1] if hist else p.get("precio")
         fotos = json.dumps(p["fotos"][:15]) if p.get("fotos") else None
+        mascotas = None if p.get("mascotas") is None else int(bool(p["mascotas"]))
         extra = (p.get("foto"), p.get("descripcion"), p.get("ambientes"), p.get("dormitorios"),
-                 p.get("banos"), p.get("m2_totales"), p.get("lat"), p.get("lng"))
+                 p.get("banos"), p.get("m2_totales"), p.get("lat"), p.get("lng"), p.get("m2"),
+                 p.get("expensas"), p.get("cochera"), mascotas)
         fila = db.execute("SELECT ultima_vez, activa FROM propiedades WHERE id=?",
                           (p["id"],)).fetchone()
         if fila is None:
@@ -45,13 +48,14 @@ def importar(db):
                 (id, titulo, link, tipo, operacion, barrio, direccion, lat, lng,
                  m2_cubiertos, m2_totales, ambientes, dormitorios, moneda,
                  precio_actual, precio_inicial, primera_vez, ultima_vez, activa,
-                 fuente, inmobiliaria, foto, banos, descripcion, fotos)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?,?,?,?)""",
+                 fuente, inmobiliaria, foto, banos, descripcion, fotos, expensas, cochera, mascotas)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?,?,?,?,?,?,?)""",
                 (p["id"], p["titulo"], p.get("link"), p["tipo"], p.get("operacion") or "Venta", p["barrio"],
                  p.get("direccion"), p.get("lat"), p.get("lng"), p.get("m2"), p.get("m2_totales"),
                  p.get("ambientes"), p.get("dormitorios"), p["moneda"], p.get("precio"),
                  inicial, primera, p["ultima_vez"], p["fuente"], p.get("inmobiliaria"),
-                 p.get("foto"), p.get("banos"), p.get("descripcion"), fotos))
+                 p.get("foto"), p.get("banos"), p.get("descripcion"), fotos,
+                 p.get("expensas"), p.get("cochera"), mascotas))
             nuevas += 1
         else:
             ultima, activa = fila
@@ -65,7 +69,9 @@ def importar(db):
                 foto=COALESCE(foto, ?), descripcion=COALESCE(?, descripcion),
                 ambientes=COALESCE(ambientes, ?), dormitorios=COALESCE(dormitorios, ?),
                 banos=COALESCE(banos, ?), m2_totales=COALESCE(m2_totales, ?),
-                lat=COALESCE(lat, ?), lng=COALESCE(lng, ?), fotos=COALESCE(?, fotos)
+                lat=COALESCE(lat, ?), lng=COALESCE(lng, ?), m2_cubiertos=COALESCE(m2_cubiertos, ?),
+                expensas=COALESCE(?, expensas), cochera=COALESCE(?, cochera),
+                mascotas=COALESCE(?, mascotas), fotos=COALESCE(?, fotos)
                 WHERE id=?""", (*extra, fotos, p["id"]))
         for fecha, precio in hist:
             db.execute("INSERT OR IGNORE INTO precios VALUES (?,?,?,?)",

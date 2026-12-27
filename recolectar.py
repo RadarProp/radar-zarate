@@ -56,7 +56,8 @@ def abrir_db():
     columnas = {r[1] for r in db.execute("PRAGMA table_info(propiedades)")}
     for col, tipo in (("fuente", "TEXT"), ("inmobiliaria", "TEXT"), ("foto", "TEXT"),
                       ("banos", "INTEGER"), ("descripcion", "TEXT"),
-                      ("fotos", "TEXT")):
+                      ("fotos", "TEXT"), ("expensas", "REAL"), ("cochera", "INTEGER"),
+                      ("mascotas", "INTEGER")):
         if col not in columnas:
             db.execute(f"ALTER TABLE propiedades ADD COLUMN {col} {tipo}")
     db.execute("UPDATE propiedades SET fuente='MercadoLibre' WHERE fuente IS NULL")
@@ -191,16 +192,22 @@ def guardar(db, props, hoy, fuente, operacion=None):
     for p in props:
         p.setdefault("descripcion", None)
         p.setdefault("banos", None)
+        for campo in ("expensas", "cochera", "mascotas"):
+            p.setdefault(campo, None)
         vistos.add(p["id"])
         fila = db.execute("SELECT precio_actual, moneda FROM propiedades WHERE id=?",
                           (p["id"],)).fetchone()
         if fila is None:
             nuevas += 1
-            db.execute("""INSERT INTO propiedades VALUES
-                (:id,:titulo,:link,:tipo,:operacion,:barrio,:direccion,:lat,:lng,
+            db.execute("""INSERT INTO propiedades
+                (id, titulo, link, tipo, operacion, barrio, direccion, lat, lng,
+                 m2_cubiertos, m2_totales, ambientes, dormitorios, moneda,
+                 precio_actual, precio_inicial, primera_vez, ultima_vez, activa,
+                 fuente, inmobiliaria, foto, banos, descripcion, expensas, cochera, mascotas)
+                VALUES (:id,:titulo,:link,:tipo,:operacion,:barrio,:direccion,:lat,:lng,
                  :m2_cubiertos,:m2_totales,:ambientes,:dormitorios,:moneda,
                  :precio,:precio,:hoy,:hoy,1,:fuente,:inmobiliaria,:foto,:banos,:descripcion,
-                 NULL)""",
+                 :expensas,:cochera,:mascotas)""",
                        {**p, "hoy": hoy})
         else:
             anterior, moneda_ant = fila
@@ -212,7 +219,10 @@ def guardar(db, props, hoy, fuente, operacion=None):
             db.execute("""UPDATE propiedades SET titulo=:titulo, link=:link, tipo=:tipo,
                 barrio=COALESCE(:barrio, barrio), direccion=COALESCE(:direccion, direccion),
                 lat=COALESCE(:lat, lat), lng=COALESCE(:lng, lng),
-                m2_cubiertos=:m2_cubiertos, m2_totales=:m2_totales,
+                m2_cubiertos=COALESCE(:m2_cubiertos, m2_cubiertos),
+                m2_totales=COALESCE(:m2_totales, m2_totales),
+                expensas=COALESCE(:expensas, expensas), cochera=COALESCE(:cochera, cochera),
+                mascotas=COALESCE(:mascotas, mascotas),
                 ambientes=COALESCE(:ambientes, ambientes),
                 dormitorios=COALESCE(:dormitorios, dormitorios), banos=COALESCE(:banos, banos),
                 moneda=:moneda, precio_actual=COALESCE(:precio, precio_actual),

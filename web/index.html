@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Radar Zárate">
 <title>Radar Inmobiliario Zárate</title>
-<meta name="description" content="Propiedades en venta en Zárate: bajas de precio y oportunidades, gratis para compradores.">
+<meta name="description" content="Propiedades en venta y en alquiler en Zárate: bajas de precio y oportunidades, gratis.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
   :root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1b;--muted:#6b6a66;--line:#e4e2dc;
@@ -137,13 +137,37 @@
   img.foto{display:block;width:calc(100% + 28px);margin:-14px -14px 10px;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:14px 14px 0 0;background:var(--bg)}
   @media(min-width:900px){ button.ver.mapa{display:none} }
   .vacio{color:var(--muted);text-align:center;padding:30px 10px}
+  .orden-fila{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 4px 0}
+  .orden-fila .conteo{padding:0}
+  .ordenar{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+  .ordenar select{appearance:none;-webkit-appearance:none;min-height:40px;padding:0 30px 0 12px;border:1px solid var(--line);border-radius:10px;
+        font:inherit;font-size:16px;color:var(--ink);
+        background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b6a66'/%3E%3C/svg%3E") no-repeat right 10px center}
+  .boton-fav{flex:none;position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+             color:#c9c7c0;display:inline-flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}
+  .boton-fav[aria-pressed="true"]{border-color:#e03131;color:#e03131;background:#fff5f5}
+  .nfav{position:absolute;top:-6px;right:-6px;background:#e03131;color:#fff;border-radius:999px;font-size:11px;font-weight:600;
+        min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px}
+  .card{position:relative}
+  .fav{position:absolute;top:8px;right:8px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;padding:0;
+       background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.25);color:#adb5bd;
+       display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+  .fav[aria-pressed="true"]{color:#e03131}
+  .card .fav.sin-foto-fav{position:static;float:right;margin:-4px -4px 0 8px;box-shadow:none;background:var(--bg)}
+  .titulo{font-weight:600;font-size:16px;margin-top:2px}
+  .extras{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .extra{font-size:13px;background:var(--bg);border-radius:999px;padding:3px 10px;color:var(--ink)}
+  .extra.no{color:var(--muted)}
+  .card .galeria img{aspect-ratio:16/9}
+  #ficha .galeria img{aspect-ratio:4/3}
+  #ficha .fav{right:auto;left:8px}
   footer{color:var(--muted);font-size:12px;padding:0 16px 24px}
 </style>
 </head>
 <body class="ver-lista">
 <header>
   <h1>Radar Inmobiliario · <span id="ciudad">Zárate</span></h1>
-  <div class="sub">Propiedades en venta, bajas de precio y oportunidades. Gratis para compradores.</div>
+  <div class="sub" id="sub">Propiedades en venta, bajas de precio y oportunidades. Gratis para compradores.</div>
   <div class="actualizado" id="actualizado"></div>
   <div class="stats">
     <div class="stat"><b id="sTotal">–</b><span>en venta</span></div>
@@ -162,6 +186,10 @@
   <button id="abrirFiltros" class="boton-filtros" aria-haspopup="dialog" aria-controls="filtros">
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
     Filtros <span id="cuantosFiltros" class="cuantos" hidden></span>
+  </button>
+  <button id="verFav" class="boton-fav" aria-pressed="false" aria-label="Ver solo favoritas">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>
+    <span id="nFav" class="nfav" hidden></span>
   </button>
   <div class="vistas" role="group" aria-label="Ver como">
     <button id="vLista" aria-pressed="true">Lista</button>
@@ -183,6 +211,13 @@
       <button class="chip" id="fOpp" aria-pressed="false">Solo oportunidades</button>
       <button class="chip" id="fBajas" aria-pressed="false">Solo con bajas</button>
     </div>
+    <label class="campo">Qué buscás
+      <select id="fUso">
+        <option value="">Todo</option>
+        <option value="vivienda">Casas, deptos y PH</option>
+        <option value="terreno">Terrenos y campos</option>
+        <option value="comercial">Locales, oficinas y galpones</option>
+      </select></label>
     <label class="campo">Tipo
       <select id="fTipo"><option value="">Todos los tipos</option></select></label>
     <label class="campo">Barrio o zona
@@ -212,13 +247,6 @@
         <option value="180000">Hasta USD 180.000</option>
         <option value="250000">Hasta USD 250.000</option>
       </select></label>
-    <label class="campo">Ordenar por
-      <select id="fOrden">
-        <option value="puntaje">Mejores oportunidades</option>
-        <option value="m2">Menor USD/m²</option>
-        <option value="precio">Menor precio</option>
-        <option value="nuevas">Más nuevas</option>
-      </select></label>
   </div>
   <div class="hoja-pie">
     <button id="limpiarFiltros" class="secundario">Limpiar</button>
@@ -243,7 +271,21 @@
       <div id="fichaCuerpo"></div>
     </div>
   </div>
-  <section id="lista" aria-live="polite"></section>
+  <section id="lista">
+    <div class="orden-fila">
+      <span id="conteo" class="conteo"></span>
+      <label class="ordenar"><span>Ordenar</span>
+        <select id="fOrden">
+          <option value="puntaje">Recomendadas</option>
+          <option value="precio">Menor precio</option>
+          <option value="precio_desc">Mayor precio</option>
+          <option value="nuevas">Más nuevas</option>
+          <option value="baja">Mayor baja de precio</option>
+          <option value="m2">Menor precio por m²</option>
+        </select></label>
+    </div>
+    <div id="tarjetas" aria-live="polite"></div>
+  </section>
 </main>
 <footer id="pie"></footer>
 
@@ -270,7 +312,20 @@ function encuadrar(){
   if (puntos.length) map.fitBounds(puntos, {padding: [24,24], maxZoom: 15});
   encuadrePendiente = false;
 }
-const estado = {op: location.hash === "#alquiler" ? "Alquiler" : "Venta", opp: false, bajas: false, tipo: "", barrio: "", dorm: "", m2: "", max: "", orden: "puntaje"};
+const estado = {op: location.hash === "#alquiler" ? "Alquiler" : "Venta", opp: false, bajas: false, tipo: "", barrio: "", dorm: "", m2: "", max: "", orden: "puntaje", uso: "", fav: false};
+// Favoritas: quedan guardadas en este celular
+let favoritas = new Set();
+try { favoritas = new Set(JSON.parse(localStorage.getItem("favoritas") || "[]")); } catch (e) {}
+function guardarFav(){ try { localStorage.setItem("favoritas", JSON.stringify([...favoritas])); } catch (e) {} marcarFav(); }
+function marcarFav(){
+  const n = datos.filter(p => favoritas.has(p.id)).length;
+  $("nFav").hidden = !n; $("nFav").textContent = n;
+  $("verFav").setAttribute("aria-pressed", estado.fav);
+}
+const USOS = {vivienda: ["Casa", "Departamento", "PH", "Quinta"], terreno: ["Terreno", "Campo"],
+              comercial: ["Local", "Oficina", "Galpón", "Cochera"]};
+const barrioDe = p => p.barrio && p.barrio !== "Sin barrio" ? p.barrio
+  : "Zárate, sin barrio en el aviso";
 const m2De = p => p.m2_cubiertos || p.m2;
 function enBarrio(p){
   if (!estado.barrio) return true;
@@ -283,6 +338,8 @@ function color(p){ return p.oportunidad ? "#d9480f" : p.bajas ? "#2b8a3e" : "#3b
 function filtrar(){
   let r = datos.filter(p =>
     (p.operacion || "Venta") === estado.op &&
+    (!estado.fav || favoritas.has(p.id)) &&
+    (!estado.uso || USOS[estado.uso].includes(p.tipo)) &&
     (!estado.opp || p.oportunidad) &&
     (!estado.bajas || p.bajas > 0) &&
     (!estado.tipo || p.tipo === estado.tipo) &&
@@ -290,11 +347,20 @@ function filtrar(){
     (!estado.dorm || (p.dormitorios != null && p.dormitorios >= +estado.dorm)) &&
     (!estado.m2 || (m2De(p) != null && m2De(p) >= +estado.m2)) &&
     (!estado.max || (p.moneda === monedaOp() && p.precio != null && p.precio <= +estado.max)));
+  // Al ordenar por precio, primero los de la moneda de la pestaña (USD en venta,
+  // pesos en alquiler) y después los otros; los "Consultar" al final
+  const mon = monedaOp();
+  const grupo = p => p.precio == null ? 2 : (p.moneda === mon ? 0 : 1);
+  const esCasa = p => USOS.vivienda.includes(p.tipo);
+  const nuevas = (a,b) => (b.seguida_desde || "").localeCompare(a.seguida_desde || "");
+  const precio = dir => (a,b) => grupo(a) - grupo(b) || dir * ((a.precio ?? 0) - (b.precio ?? 0));
   const k = {
-    puntaje: (a,b) => b.puntaje - a.puntaje,
-    m2: (a,b) => (a.precio_m2 ?? 1e12) - (b.precio_m2 ?? 1e12),
-    precio: (a,b) => (a.precio ?? 1e15) - (b.precio ?? 1e15),
-    nuevas: (a,b) => (b.seguida_desde || "").localeCompare(a.seguida_desde || "")
+    puntaje: (a,b) => b.puntaje - a.puntaje || esCasa(b) - esCasa(a) || grupo(a) - grupo(b) || nuevas(a,b)
+                     || (a.precio ?? 0) - (b.precio ?? 0),
+    m2: (a,b) => (a.moneda !== mon) - (b.moneda !== mon) || (a.precio_m2 ?? 1e12) - (b.precio_m2 ?? 1e12),
+    precio: precio(1), precio_desc: precio(-1),
+    nuevas: (a,b) => nuevas(a,b) || b.puntaje - a.puntaje,
+    baja: (a,b) => b.baja_total_porc - a.baja_total_porc || b.bajas - a.bajas || b.puntaje - a.puntaje
   }[estado.orden];
   return r.sort(k);
 }
@@ -317,12 +383,27 @@ function detalles(p){
 }
 
 // En la tarjeta abierta: todas las fotos, deslizando de costado
-function galeria(p){
-  const fotos = (p.fotos && p.fotos.length) ? p.fotos : (p.foto ? [p.foto] : []);
-  if (!fotos.length) return `<div class="sin-foto">Sin fotos en el radar. Tocá "Ver en ${esc(p.fuente || "la web")}" para verlas.</div>`;
-  const imgs = fotos.map((f, i) => `<img src="${esc(f)}" alt="Foto ${i + 1}" ${i ? 'loading="lazy"' : ""} decoding="async" onerror="this.remove()">`).join("");
-  return `<div class="caja-galeria"><div class="galeria">${imgs}</div>${fotos.length > 1 ? `<span class="cuenta-fotos">${fotos.length} fotos ›</span>` : ""}</div>`;
+// En la lista hasta 8, en la tarjeta abierta todas, deslizando de costado
+function galeria(p, enFicha){
+  let fotos = (p.fotos && p.fotos.length) ? p.fotos : (p.foto ? [p.foto] : []);
+  if (!fotos.length) return enFicha ? `<div class="sin-foto">Sin fotos en el radar. Tocá "Ver en ${esc(p.fuente || "la web")}" para verlas.</div>` : "";
+  if (!enFicha) fotos = fotos.slice(0, 8);
+  const imgs = fotos.map((f, i) => `<img src="${esc(f)}" alt="Foto ${i + 1}" ${i || !enFicha ? 'loading="lazy"' : ""} decoding="async" onerror="this.remove()">`).join("");
+  return `<div class="caja-galeria"><div class="galeria">${imgs}</div>${fotos.length > 1 ? `<span class="cuenta-fotos" data-total="${fotos.length}">1/${fotos.length} ›</span>` : ""}</div>`;
 }
+// Cochera, expensas y mascotas, solo cuando el aviso lo dice
+function extras(p){
+  const e = [];
+  if (p.expensas) e.push(`<span class="extra">+ $ ${fmt(p.expensas)} expensas</span>`);
+  else if (p.expensas === 0) e.push(`<span class="extra">Sin expensas</span>`);
+  if (p.cochera > 1) e.push(`<span class="extra">${p.cochera} cocheras</span>`);
+  else if (p.cochera === 1) e.push(`<span class="extra">Con cochera</span>`);
+  else if (p.cochera === 0) e.push(`<span class="extra no">Sin cochera</span>`);
+  if (p.mascotas === true) e.push(`<span class="extra">Acepta mascotas</span>`);
+  else if (p.mascotas === false) e.push(`<span class="extra no">No acepta mascotas</span>`);
+  return e.length ? `<div class="extras">${e.join("")}</div>` : "";
+}
+const CORAZON = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>';
 
 function tarjeta(p, enFicha){
   const tags = [];
@@ -334,11 +415,15 @@ function tarjeta(p, enFicha){
         ` <small>${h[0].slice(5).split("-").reverse().join("/")}</small>`).join(" → ") + '</div>' : "";
   const vs = p.porc_vs_mediana != null
     ? ` · ${p.porc_vs_mediana > 0 ? "+" : ""}${p.porc_vs_mediana}% vs ${esc(p.comparado_con)}` : "";
+  const fotos = galeria(p, enFicha);
+  const fav = favoritas.has(p.id);
   return `<article class="card" data-id="${esc(p.id)}">
-    ${enFicha ? galeria(p) : (p.foto ? `<img class="foto" src="${esc(p.foto)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "")}
+    <button class="fav${fotos.includes("<img") ? "" : " sin-foto-fav"}" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="${fav ? "Quitar de favoritas" : "Guardar en favoritas"}">${CORAZON}</button>
+    ${fotos}
     <div class="row"><span class="precio">${money(p.moneda, p.precio)}${p.operacion === "Alquiler" && p.precio != null ? ' <span class="mes">/mes</span>' : ""}</span>${tags.join("")}</div>
-    <div>${esc(p.titulo)}</div>
-    <div class="meta">${esc(p.tipo)} · ${esc(p.barrio)}</div>
+    ${extras(p)}
+    <div class="titulo">${esc(p.titulo_corto || p.titulo)}</div>
+    <div class="meta">${esc(barrioDe(p))}</div>
     ${detalles(p)}
     ${p.descripcion ? `<div class="desc">${esc(p.descripcion)}</div>` : ""}
     <div class="meta">${p.precio_m2 ? `${p.moneda === "USD" ? "USD" : "$"} ${fmt(p.precio_m2)}/m²` : "Sin m²"}${vs}</div>
@@ -369,16 +454,42 @@ function dibujar(){
   if (!esCelular()) encuadrar();
   marcarFiltros(r.length);
   const aviso = estado.dorm ? " (las que no dicen dormitorios no aparecen)" : "";
-  $("lista").innerHTML = (r.length ? `<div class="conteo">${fmt(r.length)} propiedades${aviso}</div>` : "") + (r.length ? r.map(p => tarjeta(p)).join("")
-    : `<div class="vacio">${!datos.length ? "Todavía no hay datos. El radar se actualiza una vez por día." : delOp().length ? "No hay propiedades con estos filtros." : (estado.op === "Alquiler" ? "Todavía no hay alquileres en el radar. Se suman en la próxima actualización." : "No hay propiedades en venta.")}</div>`);
-  document.querySelectorAll(".card").forEach(c =>
+  $("conteo").textContent = r.length ? `${fmt(r.length)} ${r.length === 1 ? "propiedad" : "propiedades"}${aviso}` : "";
+  $("tarjetas").innerHTML = r.length ? r.map(p => tarjeta(p)).join("")
+    : `<div class="vacio">${!datos.length ? "Todavía no hay datos. El radar se actualiza una vez por día."
+        : estado.fav && !datos.some(p => favoritas.has(p.id) && (p.operacion || "Venta") === estado.op)
+          ? "Todavía no guardaste favoritas acá. Tocá el corazón de una propiedad para guardarla."
+        : delOp().length ? "No hay propiedades con estos filtros." : (estado.op === "Alquiler" ? "Todavía no hay alquileres en el radar. Se suman en la próxima actualización." : "No hay propiedades en venta.")}</div>`;
+  document.querySelectorAll("#tarjetas .card").forEach(c =>
     c.addEventListener("click", e => {
-      if (e.target.tagName === "A") return;
+      if (e.target.closest("a")) return;
+      if (e.target.closest(".fav")) return;
       if (e.target.dataset.mapa) { const id = e.target.dataset.mapa; vista("mapa", () => resaltar(id, true)); return; }
       if (!esCelular()) resaltar(c.dataset.id, true);
     }));
 }
 
+document.addEventListener("click", e => {
+  const b = e.target.closest(".fav");
+  if (!b) return;
+  e.stopPropagation();
+  const id = b.dataset.fav, ahora = !favoritas.has(id);
+  ahora ? favoritas.add(id) : favoritas.delete(id);
+  document.querySelectorAll(`.fav[data-fav="${CSS.escape(id)}"]`).forEach(x => {
+    x.setAttribute("aria-pressed", ahora);
+    x.setAttribute("aria-label", ahora ? "Quitar de favoritas" : "Guardar en favoritas");
+  });
+  guardarFav();
+  if (estado.fav && !ahora) dibujar();
+}, true);
+// "2/8" en la foto mientras se desliza
+document.addEventListener("scroll", e => {
+  const g = e.target;
+  if (!g.classList || !g.classList.contains("galeria")) return;
+  const c = g.parentElement.querySelector(".cuenta-fotos");
+  if (c) c.textContent = `${Math.round(g.scrollLeft / g.clientWidth) + 1}/${c.dataset.total} ›`;
+}, true);
+$("verFav").addEventListener("click", () => { estado.fav = !estado.fav; marcarFav(); dibujar(); window.scrollTo({top: 0}); });
 const esCelular = () => !matchMedia("(min-width:900px)").matches;
 function vista(v, despues){
   document.body.className = "ver-" + v;
@@ -445,15 +556,17 @@ function toggle(btn, key){
 toggle($("fOpp"), "opp"); toggle($("fBajas"), "bajas");
 
 // --- Menú de filtros (hoja que sube desde abajo en el celular) ---------------
-const NOMBRES = {fTipo: "tipo", fBarrio: "barrio", fDorm: "dorm", fM2: "m2", fMax: "max"};
+const NOMBRES = {fUso: "uso", fTipo: "tipo", fBarrio: "barrio", fDorm: "dorm", fM2: "m2", fMax: "max"};
 function marcarFiltros(n){
   const activos = [];
   if (estado.opp) activos.push("Solo oportunidades");
   if (estado.bajas) activos.push("Con bajas");
+  if (estado.fav) activos.unshift("Favoritas");
   for (const [id, clave] of Object.entries(NOMBRES))
     if (estado[clave]) activos.push($(id).selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, ""));
-  $("cuantosFiltros").hidden = !activos.length;
-  $("cuantosFiltros").textContent = activos.length;
+  const enHoja = activos.length - (estado.fav ? 1 : 0);
+  $("cuantosFiltros").hidden = !enHoja;
+  $("cuantosFiltros").textContent = enHoja;
   $("resumenFiltros").hidden = !activos.length;
   $("resumenFiltros").textContent = activos.join(" · ");
   $("verResultados").textContent = n === 1 ? "Ver 1 propiedad" : `Ver ${fmt(n)} propiedades`;
@@ -475,9 +588,8 @@ $("cerrarFiltros").addEventListener("click", cerrarFiltros);
 $("fondoFiltros").addEventListener("click", cerrarFiltros);
 $("verResultados").addEventListener("click", () => { cerrarFiltros(); window.scrollTo({top: 0}); });
 $("limpiarFiltros").addEventListener("click", () => {
-  Object.assign(estado, {opp: false, bajas: false, tipo: "", barrio: "", dorm: "", m2: "", max: "", orden: "puntaje"});
-  ["fTipo", "fBarrio", "fDorm", "fM2", "fMax"].forEach(id => $(id).value = "");
-  $("fOrden").value = "puntaje";
+  Object.assign(estado, {opp: false, bajas: false, tipo: "", barrio: "", dorm: "", m2: "", max: "", uso: ""});
+  ["fUso", "fTipo", "fBarrio", "fDorm", "fM2", "fMax"].forEach(id => $(id).value = "");
   $("fOpp").setAttribute("aria-pressed", false); $("fBajas").setAttribute("aria-pressed", false);
   dibujar();
 });
@@ -488,7 +600,7 @@ $("filtros").querySelector(".hoja-cabeza").addEventListener("touchend", e => {
   if (toqueY != null && e.changedTouches[0].clientY - toqueY > 60) cerrarFiltros();
   toqueY = null;
 });
-const campos = {fTipo:"tipo", fBarrio:"barrio", fDorm:"dorm", fM2:"m2", fMax:"max", fOrden:"orden"};
+const campos = {fUso:"uso", fTipo:"tipo", fBarrio:"barrio", fDorm:"dorm", fM2:"m2", fMax:"max", fOrden:"orden"};
 Object.keys(campos).forEach(id => $(id).addEventListener("change", e => {
   estado[campos[id]] = e.target.value; dibujar();
 }));
@@ -520,6 +632,9 @@ function prepararOp(){
   $("tAlquiler").setAttribute("aria-selected", estado.op === "Alquiler");
   $("sTotal").textContent = fmt(ds.length);
   $("sTotal").nextElementSibling.textContent = estado.op === "Alquiler" ? "en alquiler" : "en venta";
+  $("sub").textContent = estado.op === "Alquiler"
+    ? "Propiedades en alquiler, precio por mes y bajas de precio. Gratis para inquilinos."
+    : "Propiedades en venta, bajas de precio y oportunidades. Gratis para compradores.";
   $("sOpp").textContent = fmt(ds.filter(p => p.oportunidad).length);
   $("sBajas").textContent = fmt(ds.filter(p => p.bajas > 0).length);
   const casas = ds.filter(p => p.tipo === "Casa" && p.zona === "Zárate urbano" && p.moneda === monedaOp() && p.precio_m2)
@@ -537,6 +652,7 @@ function cambiarOp(op){
   if (op === estado.op) return;
   estado.op = op;
   Object.assign(estado, {tipo: "", barrio: "", max: ""});
+  ["fTipo", "fBarrio", "fMax"].forEach(id => $(id).value = "");
   history.replaceState(null, "", op === "Alquiler" ? "#alquiler" : location.pathname + location.search);
   prepararOp();
   dibujar();
@@ -563,6 +679,7 @@ fetch("data.json", {cache: "no-store"})
     $("nVenta").textContent = `(${fmt(datos.filter(p => (p.operacion || "Venta") === "Venta").length)})`;
     $("nAlquiler").textContent = `(${fmt(datos.filter(p => p.operacion === "Alquiler").length)})`;
     prepararOp();
+    marcarFav();
     if (d.generado) {
       const f = new Date(d.generado);
       const dia = f.toLocaleDateString("es-AR", {timeZone: "America/Argentina/Buenos_Aires", day: "numeric", month: "long"});

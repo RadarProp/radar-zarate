@@ -14,6 +14,8 @@ import re
 import sys
 import unicodedata
 
+import detalles
+
 # --- Webs que se leen -------------------------------------------------------
 # url: listado de ventas. patron: cómo es el link de cada ficha.
 # paginar: "siguiente" (botón Siguiente/»), "scroll" (carga al bajar) o None.
@@ -127,14 +129,7 @@ def contar(texto, palabra):
 
 
 def tipo_de(texto):
-    t = norm(texto)
-    for clave, nombre in (("departamento", "Departamento"), ("depto", "Departamento"),
-                          ("ph", "PH"), ("casa", "Casa"), ("chalet", "Casa"),
-                          ("terreno", "Terreno"), ("lote", "Terreno"), ("quinta", "Quinta"),
-                          ("local", "Local"), ("galpon", "Galpón"), ("deposito", "Galpón")):
-        if re.search(rf"\b{clave}", t):
-            return nombre
-    return None
+    return detalles.tipo_de(texto)
 
 
 # JavaScript que corre en la página: para cada link de ficha, sube hasta la
@@ -146,9 +141,16 @@ JS_TARJETAS = """(patron) => {
   for (const a of document.querySelectorAll('a[href]')) {
     const href = a.href;
     if (!re.test(href) || vistos.has(href)) continue;
-    let el = a, txt = '';
+    // Se sube hasta la tarjeta, pero nunca a un bloque que ya tiene el link
+    // de otro aviso: si no, se mezclan textos de dos propiedades
+    let el = a, txt = '', previo = a;
+    const otros = x => { const s = new Set();
+      for (const b of x.querySelectorAll('a[href]')) if (re.test(b.href)) s.add(b.href);
+      s.delete(href); return s.size; };
     for (let i = 0; i < 8 && el; i++, el = el.parentElement) {
+      if (i && otros(el)) { el = previo; txt = el.innerText || ''; break; }
       txt = el.innerText || '';
+      previo = el;
       if (/(U\\$S|US\\$|USD|U\\$D|\\$)\\s*[\\d.]{3,}/.test(txt) && txt.length < 1500) break;
     }
     // Foto: la primera imagen de verdad de la tarjeta (las webs cargan las
@@ -236,6 +238,8 @@ def leer_web(page, nombre, conf, operacion="Venta"):
                     "ambientes": contar(texto, r"amb"), "dormitorios": contar(texto, r"dorm|habitaci"),
                     "banos": contar(texto, r"baño"),
                     "moneda": moneda, "precio": precio,
+                    **{k: v for k, v in detalles.extraer(texto).items()
+                       if k in ("expensas", "cochera", "mascotas")},
                 }
     return list(props.values())
 
@@ -253,18 +257,33 @@ def barrio_de(texto):
     return None
 
 
+FECHA_CALLE = re.compile(r"(?i)\b(\d{1,2} de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|"
+                         r"septiembre|setiembre|octubre|noviembre|diciembre))\s+(?:al\s+)?(\d{2,5})\b")
+
+
 def direccion_de(texto):
-    """Primera 'Calle 1234' o 'Calle al 1200' que aparezca en la tarjeta."""
+    """Primera 'Calle 1234' o 'Calle al 1200' que aparezca en la tarjeta.
+    Calles con fecha ('19 de Marzo al 400', '25 de Mayo 300') van primero."""
+    m = FECHA_CALLE.search(texto or "")
+    if m:
+        calle = m.group(1)
+        return f"{calle[0]}{calle[1:].split(' de ')[0]} de {calle.split(' de ')[1].capitalize()} {m.group(2)}"
     for m in CALLE.finditer(texto):
         calle = m.group(1).strip()
         # Lo que queda pegado antes de la calle: "U$S 55.000 VENTA Conesa", "Zarate Chile"
         calle = re.sub(r"(?i)^.*\b(venta|vende|alquiler)\b\s*", "", calle)
         calle = re.sub(r"(?i)^.*\bzona norte\b\s*", "", calle)
+        calle = re.sub(r"(?i)^.*\b(?:con|sin) (?:garage|garaje|cochera)\b\s*", "", calle)
         calle = re.sub(r"(?i)^(z[aá]rate|centro)\s+", "", calle).strip()
         if (len(calle) < 3 or not re.search(r"[A-Za-zÁÉÍÓÚáéíóúÑñ]{3,}", calle)
-                or re.search(r"(?i)u\$s|usd|m2|dorm|baño|amb|cochera|c[oó]digo|terminad", calle)):
+                or re.search(r"(?i)u\$s|usd|m2|dorm|baño|amb|cochera|c[oó]digo|terminad|mostrando|buscar|terreno|cubiert|\bnaves?\b|\blotes?\b|superficie", calle)):
             continue
         return f"{calle} {m.group(2)}"
+    # Sin altura: lo que la web pone después del pin, hasta la localidad
+    # ("📍 Camino de la Costa Brava km 3,3 Parque Industrial Zárate (2800)")
+    m = re.search(r"📍\s*(.{4,60}?)\s*(?:[,(]\s*)?(?:Centro\s*)?\(?Z[aá]rate", texto or "")
+    if m and not re.search(r"(?i)u\$s|usd|\bm2\b", m.group(1)):
+        return re.sub(r"(?i)\s+(en|de)$", "", m.group(1).strip(" ,.-"))
     return None
 
 
