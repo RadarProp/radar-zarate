@@ -142,6 +142,10 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 
 const map = L.map("map", {zoomControl: true}).setView([-34.098, -59.028], 13);
 dibujarZarate(map);
+// Los puntos van en una capa propia, encima de las calles: las calles se dibujan
+// en un canvas que, si queda arriba, se queda con los toques y los puntos no responden.
+map.createPane("puntos");
+map.getPane("puntos").style.zIndex = 650;
 const capa = L.layerGroup().addTo(map);
 
 let datos = [], marcadores = {}, puntos = [], encuadrePendiente = false;
@@ -204,15 +208,16 @@ function dibujar(){
   r.forEach(p => {
     if (p.lat == null || p.lng == null) return;
     const m = L.circleMarker([p.lat, p.lng], {
-      radius: (p.oportunidad ? 8 : 6) + (esCelular() ? 3 : 0), color: "#fff", weight: 1.5,
+      pane: "puntos", bubblingMouseEvents: false,
+      radius: (p.oportunidad ? 8 : 6) + (esCelular() ? 4 : 0), color: "#fff", weight: 1.5,
       fillColor: color(p), fillOpacity: .9
     });
-    m.on("click", ev => { L.DomEvent.stopPropagation(ev); abrirFicha(p.id); if (!esCelular()) resaltar(p.id, false); });
+    m.on("click", () => { abrirFicha(p.id); if (!esCelular()) resaltar(p.id, false); });
     m.addTo(capa); marcadores[p.id] = m; pts.push([p.lat, p.lng]);
   });
   puntos = pts; encuadrePendiente = true;
   if (!esCelular()) encuadrar();
-  $("lista").innerHTML = (r.length ? `<div class="conteo">${fmt(r.length)} propiedades</div>` : "") + (r.length ? r.map(tarjeta).join("")
+  $("lista").innerHTML = (r.length ? `<div class="conteo">${fmt(r.length)} propiedades</div>` : "") + (r.length ? r.map(p => tarjeta(p)).join("")
     : `<div class="vacio">${datos.length ? "No hay propiedades con estos filtros." : "Todavía no hay datos. El radar se actualiza una vez por día."}</div>`);
   document.querySelectorAll(".card").forEach(c =>
     c.addEventListener("click", e => {
