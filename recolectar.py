@@ -1,12 +1,15 @@
-"""Recolector diario: consulta la API de MercadoLibre, guarda precios y
-detecta bajas. Después genera web/data.json para el mapa.
+"""Recolector diario: consulta la API de MercadoLibre y las webs propias de
+inmobiliarias de Zárate (webs.py), guarda precios y detecta bajas. Después
+genera web/data.json para el mapa.
+
+Cada fuente se maneja por separado: si una falla ese día, sus propiedades
+no se marcan como retiradas.
 
 Uso:
     python recolectar.py
 """
 import os
 import sqlite3
-import sys
 import unicodedata
 from datetime import datetime, timezone
 
@@ -31,7 +34,8 @@ CREATE TABLE IF NOT EXISTS propiedades (
     barrio TEXT, direccion TEXT, lat REAL, lng REAL,
     m2_cubiertos REAL, m2_totales REAL, ambientes INTEGER, dormitorios INTEGER,
     moneda TEXT, precio_actual REAL, precio_inicial REAL,
-    primera_vez TEXT, ultima_vez TEXT, activa INTEGER DEFAULT 1
+    primera_vez TEXT, ultima_vez TEXT, activa INTEGER DEFAULT 1,
+    fuente TEXT, inmobiliaria TEXT, foto TEXT
 );
 CREATE TABLE IF NOT EXISTS precios (
     id TEXT, fecha TEXT, precio REAL, moneda TEXT,
@@ -48,6 +52,13 @@ def abrir_db():
     os.makedirs(os.path.dirname(config.BASE_DE_DATOS), exist_ok=True)
     db = sqlite3.connect(config.BASE_DE_DATOS)
     db.executescript(ESQUEMA)
+    # Bases creadas antes de sumar las webs de inmobiliarias
+    columnas = {r[1] for r in db.execute("PRAGMA table_info(propiedades)")}
+    for col in ("fuente", "inmobiliaria", "foto"):
+        if col not in columnas:
+            db.execute(f"ALTER TABLE propiedades ADD COLUMN {col} TEXT")
+    db.execute("UPDATE propiedades SET fuente='MercadoLibre' WHERE fuente IS NULL")
+    db.commit()
     return db
 
 
@@ -111,6 +122,8 @@ def parsear(item):
     barrio = (loc.get("neighborhood") or {}).get("name")
     return {
         "id": item["id"],
+        "fuente": "MercadoLibre", "inmobiliaria": None,
+        "foto": item.get("thumbnail"),
         "titulo": item.get("title"),
         "link": item.get("permalink"),
         "tipo": atributo(item, "PROPERTY_TYPE"),
@@ -166,7 +179,7 @@ def descargar(cli, estado, ciudad):
 
 
 # --- Guardado e historial -------------------------------------------------------
-def guardar(db, props, hoy):
+def guardar(db, props, hoy, fuente):
     nuevas = bajas = subas = 0
     vistos = set()
     for p in props:
@@ -178,7 +191,8 @@ def guardar(db, props, hoy):
             db.execute("""INSERT INTO propiedades VALUES
                 (:id,:titulo,:link,:tipo,:operacion,:barrio,:direccion,:lat,:lng,
                  :m2_cubiertos,:m2_totales,:ambientes,:dormitorios,:moneda,
-                 :precio,:precio,:hoy,:hoy,1)""", {**p, "hoy": hoy})
+                 :precio,:precio,:hoy,:hoy,1,:fuente,:inmobiliaria,:foto)""",
+                       {**p, "hoy": hoy})
         else:
             anterior, moneda_ant = fila
             if p["precio"] is not None and anterior is not None and p["moneda"] == moneda_ant:
@@ -191,44 +205,72 @@ def guardar(db, props, hoy):
                 lat=COALESCE(:lat, lat), lng=COALESCE(:lng, lng),
                 m2_cubiertos=:m2_cubiertos, m2_totales=:m2_totales,
                 ambientes=:ambientes, dormitorios=:dormitorios,
-                moneda=:moneda, precio_actual=:precio, ultima_vez=:hoy, activa=1
+                moneda=:moneda, precio_actual=COALESCE(:precio, precio_actual),
+                ultima_vez=:hoy, activa=1, fuente=:fuente,
+                inmobiliaria=COALESCE(:inmobiliaria, inmobiliaria), foto=COALESCE(:foto, foto)
                 WHERE id=:id""", {**p, "hoy": hoy})
         # Un registro de precio por día; si cambia en el día, queda el último
         db.execute("INSERT OR REPLACE INTO precios VALUES (?,?,?,?)",
                    (p["id"], hoy, p["precio"], p["moneda"]))
 
-    # Las que ya no aparecen se marcan como retiradas (vendidas o pausadas)
-    activas = [r[0] for r in db.execute("SELECT id FROM propiedades WHERE activa=1")]
+    # Las de esta fuente que ya no aparecen se marcan como retiradas (vendidas o pausadas)
+    activas = [r[0] for r in db.execute(
+        "SELECT id FROM propiedades WHERE activa=1 AND fuente=?", (fuente,))]
     retiradas = [i for i in activas if i not in vistos]
     db.executemany("UPDATE propiedades SET activa=0 WHERE id=?", [(i,) for i in retiradas])
 
-    db.execute("INSERT OR REPLACE INTO corridas VALUES (?,?,?,?,?,?)",
-               (hoy, len(props), nuevas, bajas, subas, len(retiradas)))
     db.commit()
     return nuevas, bajas, subas, len(retiradas)
 
 
-def main():
-    hoy = datetime.now(timezone.utc).date().isoformat()
+def leer_mercadolibre():
+    if not (os.environ.get("ML_CLIENT_ID") and os.environ.get("ML_CLIENT_SECRET")):
+        print("MercadoLibre: todavía sin conectar, se saltea.")
+        return None
     try:
         cli = Cliente(obtener_access_token())
         estado, ciudad = resolver_ubicacion(cli)
         print(f"{config.CIUDAD}: estado={estado} ciudad={ciudad}")
         props = descargar(cli, estado, ciudad)
         completar_ubicaciones(cli, props)
+        return props or None
     except MLError as e:
-        print(f"ERROR: {e}")
-        sys.exit(1)
+        print(f"MercadoLibre: ERROR {e}")
+        return None
 
-    if not props:
-        # No pisar el historial si la API respondió vacío por un problema puntual
-        print("La API no devolvió publicaciones; no se marca nada como retirado.")
-        sys.exit(1)
 
+def leer_webs():
+    try:
+        import webs
+        return webs.leer_todas()
+    except Exception as e:
+        print(f"Webs de inmobiliarias: no se pudieron leer ({type(e).__name__}: {e})")
+        return {}
+
+
+def main():
+    hoy = datetime.now(timezone.utc).date().isoformat()
     db = abrir_db()
-    nuevas, bajas, subas, retiradas = guardar(db, props, hoy)
-    print(f"Publicaciones: {len(props)} | nuevas: {nuevas} | bajaron: {bajas} | "
-          f"subieron: {subas} | retiradas: {retiradas}")
+    from importar import importar
+    n = importar(db)
+    if n:
+        print(f"Importadas {n} propiedades del relevamiento previo.")
+
+    fuentes = {"MercadoLibre": leer_mercadolibre(), **leer_webs()}
+    total = [0, 0, 0, 0, 0]
+    for fuente, props in fuentes.items():
+        if not props:
+            # No pisar el historial si una fuente respondió vacío por un problema puntual
+            print(f"{fuente}: sin datos hoy; no se marca nada como retirado.")
+            continue
+        nuevas, bajas, subas, retiradas = guardar(db, props, hoy, fuente)
+        print(f"{fuente}: {len(props)} | nuevas: {nuevas} | bajaron: {bajas} | "
+              f"subieron: {subas} | retiradas: {retiradas}")
+        for i, v in enumerate((len(props), nuevas, bajas, subas, retiradas)):
+            total[i] += v
+    db.execute("INSERT OR REPLACE INTO corridas VALUES (?,?,?,?,?,?)", (hoy, *total))
+    db.commit()
+
     n = generar_datos_web(db)
     print(f"Mapa actualizado: {n} propiedades en {config.SALIDA_WEB}")
 

@@ -36,7 +36,12 @@ jobs:
           key: ml-token-${{ github.run_id }}
           restore-keys: ml-token-
 
-      - name: Consultar MercadoLibre y actualizar datos
+      - name: Instalar el navegador para leer las webs de inmobiliarias
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+
+      - name: Consultar MercadoLibre y webs de inmobiliarias y actualizar datos
         env:
           ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}

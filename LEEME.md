@@ -57,8 +57,19 @@ Desde ahí se actualiza sola todos los días a las 7:17.
 ---
 
 ## Cómo funciona
-- `recolectar.py`: consulta MercadoLibre, guarda cada precio en `data/radar.db` y
-  marca las propiedades que ya no están publicadas.
+- `recolectar.py`: consulta MercadoLibre (si está conectado) y las webs de
+  inmobiliarias, guarda cada precio en `data/radar.db` y marca las propiedades
+  que ya no están publicadas, fuente por fuente.
+- `webs.py`: lee con un navegador sin pantalla las ventas de Mattig, Iriarte,
+  Cadema, Mangiantini, Maya, Yacoub y Bartolomé De la Fuente (solo Zárate).
+  Para sumar otra web, agregala en `WEBS`. Se prueba con `python webs.py Mattig`.
+- `importar.py`: carga una sola vez `data/importados.json`, el relevamiento previo
+  de Zonaprop, Argenprop y MercadoLibre.
+- **Avisos repetidos:** si dos avisos tienen la misma calle, la misma centena de
+  altura, el mismo tipo y un precio a menos de 3%, se muestran como uno solo con
+  un link a cada publicación.
+- Una propiedad que ninguna fuente vuelve a ver en 30 días deja de mostrarse
+  (`DIAS_VIGENCIA` en `config.py`).
 - `analizar.py`: calcula USD/m², compara cada propiedad con la mediana de
   propiedades del mismo tipo en el mismo barrio (o en toda la ciudad si hay
   pocas) y marca oportunidades. Escribe `web/data.json`.
