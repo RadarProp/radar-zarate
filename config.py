@@ -25,8 +25,9 @@ MIN_BAJA_TOTAL_PORC = 5
 MIN_COMPARABLES_BARRIO = 5
 
 # --- Vigencia y duplicados ----------------------------------------------------
-# Una propiedad que ninguna fuente volvió a ver en estos días deja de mostrarse
-DIAS_VIGENCIA = 30
+# Una propiedad que ninguna fuente volvió a ver (ni su link se pudo revisar)
+# en estos días deja de mostrarse
+DIAS_VIGENCIA = 7
 # Dos avisos de la misma calle y centena, mismo tipo y precio a menos de este %
 # de diferencia se toman como la misma propiedad (publicada en varios lados)
 PORC_PRECIO_DUPLICADO = 3

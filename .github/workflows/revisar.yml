@@ -1,0 +1,28 @@
+name: Revisar avisos (sin guardar)
+
+# Prueba sin tocar los datos: revisa el link de cada aviso activo y lee las
+# webs de inmobiliarias, y muestra en el registro qué daría de baja o sumaría.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar el navegador
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Revisar el link de cada aviso
+        run: python verificar.py --informe
+      - name: Leer las webs de inmobiliarias
+        run: python webs.py
