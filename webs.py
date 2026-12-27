@@ -1,4 +1,5 @@
-"""Lee las propiedades en venta de las webs propias de inmobiliarias de Zárate.
+"""Lee las propiedades en venta y en alquiler de las webs propias de
+inmobiliarias de Zárate.
 
 Cada web se abre con un navegador sin pantalla (Playwright), porque varias
 cargan los avisos con JavaScript. De cada aviso se toma: link, título,
@@ -16,31 +17,42 @@ import unicodedata
 # --- Webs que se leen -------------------------------------------------------
 # url: listado de ventas. patron: cómo es el link de cada ficha.
 # paginar: "siguiente" (botón Siguiente/»), "scroll" (carga al bajar) o None.
+# alquiler: lo mismo para el listado de alquileres (url y, si cambia, patron).
 WEBS = {
     "Mattig": dict(
         url="https://www.inmobiliariamattig.com.ar/busqueda/todo/venta/",
-        patron=r"/inmueble/[^\"'?#]+-(lp\d+)", paginar="scroll"),
+        patron=r"/inmueble/[^\"'?#]+-(lp\d+)", paginar="scroll",
+        alquiler=dict(url="https://www.inmobiliariamattig.com.ar/busqueda/todo/alquiler/")),
     "Iriarte": dict(
         url="https://dibellooperacionesinmobiliarias.tuinmobiliaria.com.ar/Venta",
-        patron=r"/p/(\d+)-", paginar="siguiente"),
+        patron=r"/p/(\d+)-", paginar="siguiente",
+        alquiler=dict(url="https://dibellooperacionesinmobiliarias.tuinmobiliaria.com.ar/Alquiler")),
     "Cadema": dict(
         url="https://cademaprop.com.ar/propiedades/?operation=sale",
-        patron=r"/propiedades/(\d+)-", paginar="siguiente"),
+        patron=r"/propiedades/(\d+)-", paginar="siguiente",
+        alquiler=dict(url="https://cademaprop.com.ar/propiedades/?operation=rent")),
     "Mangiantini": dict(
         url=["https://www.mangiantini.com.ar/?tipo=venta&rubro=casas",
              "https://www.mangiantini.com.ar/?tipo=venta&rubro=departamentos",
              "https://www.mangiantini.com.ar/?tipo=venta&rubro=terrenos",
              "https://www.mangiantini.com.ar/?tipo=venta&rubro=locales"],
-        patron=r"detalle\.php\?codigo=(\d+)&tipo=venta", paginar="siguiente"),
+        patron=r"detalle\.php\?codigo=(\d+)&tipo=venta", paginar="siguiente",
+        alquiler=dict(url=["https://www.mangiantini.com.ar/?tipo=alquiler&rubro=casas",
+                           "https://www.mangiantini.com.ar/?tipo=alquiler&rubro=departamentos",
+                           "https://www.mangiantini.com.ar/?tipo=alquiler&rubro=locales"],
+                      patron=r"detalle\.php\?codigo=(\d+)&tipo=alquiler")),
     "Maya": dict(
         url="https://www.mayaprop.com.ar/propiedades.php?operacion=1",
-        patron=r"detalle\.php\?id=([\w-]+)", paginar="siguiente"),
+        patron=r"detalle\.php\?id=([\w-]+)", paginar="siguiente",
+        alquiler=dict(url="https://www.mayaprop.com.ar/propiedades.php?operacion=2")),
     "Yacoub": dict(
         url=["https://yacoub.com.ar/casas-en-venta-en-zarate/"],
-        patron=r"/propiedad/[^/]+/(\d+)/", paginar=None),
+        patron=r"/propiedad/[^/]+/(\d+)/", paginar=None,
+        alquiler=dict(url=["https://yacoub.com.ar/casas-en-alquiler-en-zarate/"])),
     "Bartolomé De la Fuente": dict(
         url="https://www.bartolomedelafuente.ar/Venta",
-        patron=r"/p/(\d+)-", paginar="siguiente"),
+        patron=r"/p/(\d+)-", paginar="siguiente",
+        alquiler=dict(url="https://www.bartolomedelafuente.ar/Alquiler")),
 }
 
 # Localidades y barrios del partido de Zárate: solo entran avisos que los nombren.
@@ -66,6 +78,8 @@ BARRIOS = {
 
 PAGINAS_MAX = 15
 NO_DISPONIBLE = re.compile(r"\b(vendid[oa]|reservad[oa]|no disponible)\b", re.I)
+# Solo para alquileres: una venta puede decir "actualmente alquilado"
+YA_ALQUILADO = re.compile(r"\b(alquilad[oa]|ya alquil)", re.I)
 
 
 def norm(s):
@@ -188,7 +202,9 @@ def _paginas(page, conf):
             yield page.evaluate(JS_TARJETAS, conf["patron"])
 
 
-def leer_web(page, nombre, conf):
+def leer_web(page, nombre, conf, operacion="Venta"):
+    if operacion == "Alquiler":
+        conf = {**conf, **conf["alquiler"]}
     props = {}
     urls = conf["url"] if isinstance(conf["url"], list) else [conf["url"]]
     for url in urls:
@@ -202,11 +218,16 @@ def leer_web(page, nombre, conf):
                 texto = " ".join(t["texto"].split())
                 if NO_DISPONIBLE.search(texto) or not es_de_zarate(texto + " " + t["href"]):
                     continue
+                if operacion == "Alquiler" and YA_ALQUILADO.search(texto):
+                    continue
                 moneda, precio = leer_precio(texto)
                 props[t["href"]] = {
-                    "id": f"{nombre}:{m.group(1)}", "fuente": nombre, "inmobiliaria": nombre,
+                    # Los alquileres llevan "A:" en el id: la misma web puede usar el
+                    # mismo número para una venta y un alquiler
+                    "id": f"{nombre}:{'A:' if operacion == 'Alquiler' else ''}{m.group(1)}",
+                    "fuente": nombre, "inmobiliaria": nombre,
                     "titulo": texto[:140], "link": t["href"], "foto": t["foto"],
-                    "tipo": tipo_de(texto + " " + t["href"]), "operacion": "Venta",
+                    "tipo": tipo_de(texto + " " + t["href"]), "operacion": operacion,
                     "barrio": barrio_de(texto + " " + t["href"]), "direccion": direccion_de(texto),
                     "lat": None, "lng": None,
                     "m2_cubiertos": leer_m2(texto), "m2_totales": None,
@@ -246,7 +267,9 @@ def direccion_de(texto):
 
 
 def leer_todas(solo=None):
-    """Devuelve {nombre_web: [propiedades] o None si falló}."""
+    """Devuelve {(nombre_web, operación): [propiedades] o None si falló}.
+    Venta y alquiler se leen y se guardan por separado: si falla uno, el otro
+    no se toca."""
     from playwright.sync_api import sync_playwright
     resultado = {}
     with sync_playwright() as pw:
@@ -257,23 +280,27 @@ def leer_todas(solo=None):
         for nombre, conf in WEBS.items():
             if solo and norm(solo) not in norm(nombre):
                 continue
-            page = ctx.new_page()
-            try:
-                props = leer_web(page, nombre, conf)
-                resultado[nombre] = props or None
-                print(f"{nombre}: {len(props)} propiedades en Zárate")
-            except Exception as e:
-                resultado[nombre] = None
-                print(f"{nombre}: no se pudo leer ({type(e).__name__}: {e})")
-            finally:
-                page.close()
+            for operacion in ("Venta", "Alquiler"):
+                if operacion == "Alquiler" and "alquiler" not in conf:
+                    continue
+                page = ctx.new_page()
+                try:
+                    props = leer_web(page, nombre, conf, operacion)
+                    resultado[(nombre, operacion)] = props or None
+                    print(f"{nombre} ({operacion.lower()}): {len(props)} propiedades en Zárate")
+                except Exception as e:
+                    resultado[(nombre, operacion)] = None
+                    print(f"{nombre} ({operacion.lower()}): no se pudo leer ({type(e).__name__}: {e})")
+                finally:
+                    page.close()
         nav.close()
     return resultado
 
 
 if __name__ == "__main__":
     r = leer_todas(sys.argv[1] if len(sys.argv) > 1 else None)
-    for nombre, props in r.items():
+    for (web, op), props in r.items():
+        nombre = f"{web} ({op.lower()})"
         props = props or []
         cuenta = {c: sum(1 for p in props if p.get(c)) for c in ("foto", "ambientes", "dormitorios", "banos")}
         print(f"{nombre}: {len(props)} avisos | " + " | ".join(f"con {c}: {n}" for c, n in cuenta.items()))

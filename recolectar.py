@@ -185,7 +185,7 @@ def descargar(cli, estado, ciudad):
 
 
 # --- Guardado e historial -------------------------------------------------------
-def guardar(db, props, hoy, fuente):
+def guardar(db, props, hoy, fuente, operacion=None):
     nuevas = bajas = subas = 0
     vistos = set()
     for p in props:
@@ -225,8 +225,14 @@ def guardar(db, props, hoy, fuente):
                    (p["id"], hoy, p["precio"], p["moneda"]))
 
     # Las de esta fuente que ya no aparecen se marcan como retiradas (vendidas o pausadas)
-    activas = [r[0] for r in db.execute(
-        "SELECT id FROM propiedades WHERE activa=1 AND fuente=?", (fuente,))]
+    # (venta y alquiler por separado, si la fuente los lee aparte)
+    if operacion:
+        activas = [r[0] for r in db.execute(
+            "SELECT id FROM propiedades WHERE activa=1 AND fuente=? "
+            "AND COALESCE(operacion, 'Venta')=?", (fuente, operacion))]
+    else:
+        activas = [r[0] for r in db.execute(
+            "SELECT id FROM propiedades WHERE activa=1 AND fuente=?", (fuente,))]
     retiradas = [i for i in activas if i not in vistos]
     db.executemany("UPDATE propiedades SET activa=0 WHERE id=?", [(i,) for i in retiradas])
 
@@ -269,13 +275,15 @@ def main():
 
     fuentes = {"MercadoLibre": leer_mercadolibre(), **leer_webs()}
     total = [0, 0, 0, 0, 0]
-    for fuente, props in fuentes.items():
+    for clave, props in fuentes.items():
+        fuente, operacion = clave if isinstance(clave, tuple) else (clave, None)
+        nombre = f"{fuente} ({operacion.lower()})" if operacion else fuente
         if not props:
             # No pisar el historial si una fuente respondió vacío por un problema puntual
-            print(f"{fuente}: sin datos hoy; no se marca nada como retirado.")
+            print(f"{nombre}: sin datos hoy; no se marca nada como retirado.")
             continue
-        nuevas, bajas, subas, retiradas = guardar(db, props, hoy, fuente)
-        print(f"{fuente}: {len(props)} | nuevas: {nuevas} | bajaron: {bajas} | "
+        nuevas, bajas, subas, retiradas = guardar(db, props, hoy, fuente, operacion)
+        print(f"{nombre}: {len(props)} | nuevas: {nuevas} | bajaron: {bajas} | "
               f"subieron: {subas} | retiradas: {retiradas}")
         for i, v in enumerate((len(props), nuevas, bajas, subas, retiradas)):
             total[i] += v

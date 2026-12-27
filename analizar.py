@@ -123,13 +123,15 @@ def unir_duplicados(props):
         destino = None
         if not k:
             for g in grupos:
-                if g[0]["_clave"] is None and parecidos_sin_direccion(g[0], p):
+                if (g[0]["_clave"] is None and g[0]["operacion"] == p["operacion"]
+                        and parecidos_sin_direccion(g[0], p)):
                     destino = g
                     break
         if k:
             for g in grupos:
                 q = g[0]
                 if (q["_clave"] == k and q["tipo"] == p["tipo"] and mismo_precio(q, p)
+                        and q["operacion"] == p["operacion"]
                         and (not q["inmobiliaria"] or not p["inmobiliaria"]
                              or _norm(q["inmobiliaria"])[:6] == _norm(p["inmobiliaria"])[:6])):
                     destino = g
@@ -154,6 +156,11 @@ def unir_duplicados(props):
         base.pop("_clave", None)
         unidos.append(base)
     return unidos
+
+
+def moneda_de(p):
+    """Ventas se comparan en dólares y alquileres en pesos por mes, nunca mezclados."""
+    return config.MONEDA_ALQUILER if p["operacion"] == "Alquiler" else config.MONEDA_ANALISIS
 
 
 def lista_fotos(foto, fotos_json, link):
@@ -236,13 +243,13 @@ def generar_datos_web(db=None):
     desde = date.fromordinal(hoy.toordinal() - config.DIAS_VIGENCIA).isoformat()
     filas = db.execute("""SELECT id, titulo, link, tipo, barrio, direccion, lat, lng,
         m2_cubiertos, m2_totales, ambientes, dormitorios, moneda, precio_actual,
-        precio_inicial, primera_vez, ultima_vez, fuente, inmobiliaria, foto, banos, descripcion, fotos
-        FROM propiedades WHERE activa=1 AND ultima_vez >= ?""", (desde,)).fetchall()
+        precio_inicial, primera_vez, ultima_vez, fuente, inmobiliaria, foto, banos, descripcion, fotos,
+        operacion FROM propiedades WHERE activa=1 AND ultima_vez >= ?""", (desde,)).fetchall()
 
     props = []
     for (pid, titulo, link, tipo, barrio, direccion, lat, lng, m2c, m2t, amb, dorm,
          moneda, precio, precio_ini, primera, ultima, fuente, inmobiliaria, foto, banos,
-         descripcion, fotos) in filas:
+         descripcion, fotos, operacion) in filas:
         t = tipo_simple(tipo)
         m2 = m2_para_comparar(t, m2c, m2t)
         hist = historial(db, pid, moneda)
@@ -252,6 +259,7 @@ def generar_datos_web(db=None):
             baja_total = round(100 * (hist[0][1] - precio) / hist[0][1], 1)
         props.append({
             "id": pid, "titulo": titulo, "link": link, "tipo": t,
+            "operacion": "Alquiler" if _norm(operacion).startswith("alquil") else "Venta",
             "barrio": barrio or "Sin barrio", "direccion": direccion,
             "lat": lat, "lng": lng, "m2": m2, "m2_cubiertos": m2c, "m2_totales": m2t,
             "ambientes": amb, "dormitorios": dorm, "banos": banos, "descripcion": descripcion,
@@ -292,18 +300,18 @@ def generar_datos_web(db=None):
     # barrios cerrados y chacras). Nunca contra todo Zárate mezclado.
     grupos_barrio, grupos_zona = {}, {}
     for p in props:
-        if p["moneda"] != config.MONEDA_ANALISIS or not p["precio_m2"]:
+        if p["moneda"] != moneda_de(p) or not p["precio_m2"]:
             continue
-        grupos_barrio.setdefault((p["tipo"], p["barrio"]), []).append(p["precio_m2"])
-        grupos_zona.setdefault((p["tipo"], p["zona"]), []).append(p["precio_m2"])
+        grupos_barrio.setdefault((p["operacion"], p["tipo"], p["barrio"]), []).append(p["precio_m2"])
+        grupos_zona.setdefault((p["operacion"], p["tipo"], p["zona"]), []).append(p["precio_m2"])
 
     for p in props:
         p["mediana_m2"] = None
         p["comparado_con"] = None
         p["porc_vs_mediana"] = None
-        if p["moneda"] == config.MONEDA_ANALISIS and p["precio_m2"]:
-            barrio = grupos_barrio.get((p["tipo"], p["barrio"]), [])
-            zona = grupos_zona.get((p["tipo"], p["zona"]), [])
+        if p["moneda"] == moneda_de(p) and p["precio_m2"]:
+            barrio = grupos_barrio.get((p["operacion"], p["tipo"], p["barrio"]), [])
+            zona = grupos_zona.get((p["operacion"], p["tipo"], p["zona"]), [])
             if len(barrio) >= config.MIN_COMPARABLES_BARRIO and p["barrio"] != "Sin barrio":
                 p["mediana_m2"] = round(median(barrio))
                 p["comparado_con"] = f"{p['tipo']} en {p['barrio']} ({len(barrio)})"
@@ -334,6 +342,7 @@ def generar_datos_web(db=None):
         "ciudad": config.CIUDAD,
         "generado": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "moneda_analisis": config.MONEDA_ANALISIS,
+        "moneda_alquiler": config.MONEDA_ALQUILER,
         "ultima_corrida": dict(zip(["fecha", "encontradas", "nuevas", "bajas", "subas",
                                      "retiradas"], ultima)) if ultima else None,
         "propiedades": sorted(props, key=lambda p: -p["puntaje"]),

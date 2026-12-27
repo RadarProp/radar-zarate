@@ -11,7 +11,8 @@ CIUDAD = "Zárate"
 
 # --- Qué publicaciones entran -----------------------------------------------
 SOLO_VENTA = True                  # Ignora alquileres
-MONEDA_ANALISIS = "USD"            # Las estadísticas de m² se hacen en dólares
+MONEDA_ANALISIS = "USD"            # Las estadísticas de m² de ventas se hacen en dólares
+MONEDA_ALQUILER = "ARS"            # ...y las de alquileres en pesos por mes
 
 # --- Cuándo algo es una "oportunidad" ---------------------------------------
 # Precio por m² al menos este % por debajo de la mediana de propiedades parecidas
