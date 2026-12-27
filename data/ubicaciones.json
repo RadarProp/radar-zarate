@@ -430,6 +430,751 @@
    "lat": -34.10161,
    "lng": -59.01769,
    "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Brown 722": {
+   "lat": -34.10166,
+   "lng": -59.02162,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Martín 2129": {
+   "lat": -34.10605,
+   "lng": -59.01446,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Anta 349": {
+   "lat": -34.09779,
+   "lng": -59.03627,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Chacabuco 200": {
+   "lat": -34.09276,
+   "lng": -59.02339,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "25 de Mayo 10": {
+   "lat": -34.09383,
+   "lng": -59.02113,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Laprida 937": {
+   "lat": -34.11064,
+   "lng": -59.01491,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Suipacha 627": {
+   "lat": -34.09247,
+   "lng": -59.02526,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Maipú 400": {
+   "lat": -34.09171,
+   "lng": -59.02549,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Dorrego 1361": {
+   "lat": -34.10928,
+   "lng": -59.02026,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Independencia 1144": {
+   "lat": -34.09966,
+   "lng": -59.02639,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Suipacha 948": {
+   "lat": -34.09404,
+   "lng": -59.0281,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Felix Pagola 877": {
+   "lat": -34.08902,
+   "lng": -59.03,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rómulo Noya 1261": {
+   "lat": -34.1009,
+   "lng": -59.02691,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Alem 562": {
+   "lat": -34.10088,
+   "lng": -59.02349,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Luis Agote 932": {
+   "lat": -34.11848,
+   "lng": -59.02193,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Moreno 1660": {
+   "lat": -34.11386,
+   "lng": -59.01504,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ituzaingó 1156": {
+   "lat": -34.09891,
+   "lng": -59.02705,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Brown 2075": {
+   "lat": -34.1019,
+   "lng": -59.02151,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Larrea 952": {
+   "lat": -34.11122,
+   "lng": -59.0224,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ubaldo Fernandez 596": {
+   "lat": -34.10301,
+   "lng": -59.02704,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Alberti 998": {
+   "lat": -34.10677,
+   "lng": -59.01762,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Jonas Salk 2450": {
+   "lat": -34.1174,
+   "lng": -59.02185,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Justa Lima 1878": {
+   "lat": -34.10157,
+   "lng": -59.02035,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ameghino 1454": {
+   "lat": -34.1027,
+   "lng": -59.02801,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Quirno 1531": {
+   "lat": -34.08482,
+   "lng": -59.03702,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Castelli 619": {
+   "lat": -34.09936,
+   "lng": -59.01989,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Arribeños 1124": {
+   "lat": -34.10607,
+   "lng": -59.00861,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Andrade 1027": {
+   "lat": -34.08854,
+   "lng": -59.03287,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Luis 1478": {
+   "lat": -34.09093,
+   "lng": -59.04317,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Guido Spano 233": {
+   "lat": -34.09433,
+   "lng": -59.04896,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Chile 958": {
+   "lat": -34.11605,
+   "lng": -59.02369,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Laprida 840": {
+   "lat": -34.11669,
+   "lng": -59.02638,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "11 de Noviembre 1630": {
+   "lat": -34.1136,
+   "lng": -59.0253,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Anta 1281": {
+   "lat": -34.09075,
+   "lng": -59.04157,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Justa Lima 1166": {
+   "lat": -34.10157,
+   "lng": -59.02035,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ameghino 1560": {
+   "lat": -34.1032,
+   "lng": -59.02899,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Guaraní 2384": {
+   "lat": -34.11323,
+   "lng": -59.01368,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Dorrego 1065": {
+   "lat": -34.10581,
+   "lng": -59.01382,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ituzaingo 1723": {
+   "lat": -34.10167,
+   "lng": -59.03242,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Laprida 740": {
+   "lat": -34.11669,
+   "lng": -59.02638,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Pueyrredon 1097": {
+   "lat": -34.08959,
+   "lng": -59.03593,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Lopez y Planes 938": {
+   "lat": -34.11573,
+   "lng": -59.02839,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Marcos Sastre 2026": {
+   "lat": -34.11083,
+   "lng": -59.03467,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Wolf Scholnik 2577": {
+   "lat": -34.13463,
+   "lng": -59.00577,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Balcarce 1281": {
+   "lat": -34.08269,
+   "lng": -59.04096,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Alem 1900": {
+   "lat": -34.10854,
+   "lng": -59.01789,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "De la Torre 1155": {
+   "lat": -34.09421,
+   "lng": -59.03064,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Belgrano 1749": {
+   "lat": -34.10099,
+   "lng": -59.03325,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Julio A.Costa 87": {
+   "lat": -34.10013,
+   "lng": -59.03195,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Quirno 1130": {
+   "lat": -34.08838,
+   "lng": -59.03445,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Urquiza 1434": {
+   "lat": -34.09022,
+   "lng": -59.03734,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "General Paz 1260": {
+   "lat": -34.09633,
+   "lng": -59.03036,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Gral Paz 591": {
+   "lat": -34.09298,
+   "lng": -59.0242,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Pasaje Delta 632": {
+   "lat": -34.10576,
+   "lng": -59.03121,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Alferez Pacheco 2085": {
+   "lat": -34.12135,
+   "lng": -59.03124,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Cuyo 1489": {
+   "lat": -34.08734,
+   "lng": -59.04023,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Lopez y Planes 942": {
+   "lat": -34.11936,
+   "lng": -59.03533,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "19 de Marzo 1742": {
+   "lat": -34.11311,
+   "lng": -59.00958,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Almafuerte 522": {
+   "lat": -34.10844,
+   "lng": -59.03835,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Paso 1171": {
+   "lat": -34.08549,
+   "lng": -59.03743,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Saenz Peña 4850": {
+   "lat": -34.11299,
+   "lng": -59.03383,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Hipólito Yrigoyen 889": {
+   "lat": -34.10215,
+   "lng": -59.02106,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rómulo Noya 879": {
+   "lat": -34.09896,
+   "lng": -59.02339,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Martin 821": {
+   "lat": -34.1011,
+   "lng": -59.01831,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Avellaneda 361": {
+   "lat": -34.09331,
+   "lng": -59.02798,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Roca 339": {
+   "lat": -34.09687,
+   "lng": -59.02027,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Chile 1603": {
+   "lat": -34.10991,
+   "lng": -59.01156,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rivadavia 818": {
+   "lat": -34.09579,
+   "lng": -59.02518,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "19 de Marzo 390": {
+   "lat": -34.09805,
+   "lng": -59.02178,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Conesa 192": {
+   "lat": -34.09942,
+   "lng": -59.02847,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Gral. Paz 520": {
+   "lat": -34.09278,
+   "lng": -59.02362,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Beruti 815": {
+   "lat": -34.08956,
+   "lng": -59.02994,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Andrade 490": {
+   "lat": -34.09293,
+   "lng": -59.02972,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Chacabuco 526": {
+   "lat": -34.09011,
+   "lng": -59.0254,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "H. Yrigoyen 889": {
+   "lat": -34.10725,
+   "lng": -59.03072,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Máximo Paz 427": {
+   "lat": -34.10239,
+   "lng": -59.02894,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Martin 199": {
+   "lat": -34.09614,
+   "lng": -59.02213,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ameghino 710": {
+   "lat": -34.09912,
+   "lng": -59.02126,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rómulo Noya 785": {
+   "lat": -34.09857,
+   "lng": -59.02245,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ituzaingó 1149": {
+   "lat": -34.09882,
+   "lng": -59.02705,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Roca 140": {
+   "lat": -34.09524,
+   "lng": -59.02132,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ituzaingo 665": {
+   "lat": -34.09647,
+   "lng": -59.02256,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ituzaingó 665": {
+   "lat": -34.09647,
+   "lng": -59.02256,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Mitre 686": {
+   "lat": -34.10207,
+   "lng": -59.0185,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Suipacha 1072": {
+   "lat": -34.09258,
+   "lng": -59.02538,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Pinto 832": {
+   "lat": -34.10122,
+   "lng": -59.02119,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Avellaneda 258": {
+   "lat": -34.09417,
+   "lng": -59.02748,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Justa Lima 1742": {
+   "lat": -34.10157,
+   "lng": -59.02035,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "9 de Julio 62": {
+   "lat": -34.09325,
+   "lng": -59.02171,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Martin 458": {
+   "lat": -34.09813,
+   "lng": -59.02042,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Brown 548": {
+   "lat": -34.1003,
+   "lng": -59.02264,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Caseros 2051": {
+   "lat": -34.11382,
+   "lng": -59.00759,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Sarmiento 500": {
+   "lat": -34.09385,
+   "lng": -59.03159,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Bolivar 664": {
+   "lat": -34.09423,
+   "lng": -59.02429,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Hipólito Yrigoyen 902": {
+   "lat": -34.1024,
+   "lng": -59.02134,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rivadavia 882": {
+   "lat": -34.09604,
+   "lng": -59.02565,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Felix Pagola 706": {
+   "lat": -34.09021,
+   "lng": -59.02922,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rómulo Noya 616": {
+   "lat": -34.09789,
+   "lng": -59.02098,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Laprida 649": {
+   "lat": -34.12093,
+   "lng": -59.0344,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ameghino 1258": {
+   "lat": -34.10175,
+   "lng": -59.02621,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Justa Lima 2390": {
+   "lat": -34.10157,
+   "lng": -59.02035,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Brown 2236": {
+   "lat": -34.1019,
+   "lng": -59.02151,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Perito Moreno 980": {
+   "lat": -34.11346,
+   "lng": -59.01028,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ubaldo Fernandez 1276": {
+   "lat": -34.10745,
+   "lng": -59.02375,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Julio A. Costa 1510": {
+   "lat": -34.103,
+   "lng": -59.02969,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "La Pampa 71": {
+   "lat": -34.11541,
+   "lng": -59.01377,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rivadavia 1765": {
+   "lat": -34.10024,
+   "lng": -59.03397,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Arribeños 1211": {
+   "lat": -34.10607,
+   "lng": -59.00861,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rawson 1743": {
+   "lat": -34.11505,
+   "lng": -59.02129,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Alberti 1230": {
+   "lat": -34.1046,
+   "lng": -59.01342,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Pueyrredón 394": {
+   "lat": -34.09511,
+   "lng": -59.0319,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Gral. Paz 1303": {
+   "lat": -34.09529,
+   "lng": -59.02356,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Moreno 1037": {
+   "lat": -34.11386,
+   "lng": -59.01504,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Pueyrredón 704": {
+   "lat": -34.09258,
+   "lng": -59.03384,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Maximo Paz 1195": {
+   "lat": -34.11247,
+   "lng": -59.0213,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rómulo Noya 1164": {
+   "lat": -34.10049,
+   "lng": -59.02594,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Castelli 424": {
+   "lat": -34.09848,
+   "lng": -59.01803,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Roca 71": {
+   "lat": -34.0947,
+   "lng": -59.0219,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Independencia 685": {
+   "lat": -34.09731,
+   "lng": -59.02211,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "19 de Marzo 721": {
+   "lat": -34.10079,
+   "lng": -59.01985,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Dorrego 755": {
+   "lat": -34.11416,
+   "lng": -59.02975,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rivadavia 1767": {
+   "lat": -34.10025,
+   "lng": -59.03399,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Córdoba 543": {
+   "lat": -34.10921,
+   "lng": -59.02954,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Romulo Noya 677": {
+   "lat": -34.09805,
+   "lng": -59.02148,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Martin 178": {
+   "lat": -34.09596,
+   "lng": -59.02209,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "19 de Marzo 130": {
+   "lat": -34.09618,
+   "lng": -59.02317,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ituzaingo 106": {
+   "lat": -34.0945,
+   "lng": -59.01879,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Independencia 775": {
+   "lat": -34.09775,
+   "lng": -59.02294,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rómulo Noya 677": {
+   "lat": -34.09805,
+   "lng": -59.02148,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Lavalle 243": {
+   "lat": -34.0995,
+   "lng": -59.02729,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Pedro Pitrau 1050": {
+   "lat": -34.11556,
+   "lng": -59.01653,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Alem 631": {
+   "lat": -34.10155,
+   "lng": -59.02319,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ituzaingó 106": {
+   "lat": -34.0945,
+   "lng": -59.01879,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Sarmiento 685": {
+   "lat": -34.09233,
+   "lng": -59.0326,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "De la Torre 1302": {
+   "lat": -34.09507,
+   "lng": -59.03206,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Conesa 367": {
+   "lat": -34.10089,
+   "lng": -59.0275,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Conesa 715": {
+   "lat": -34.10365,
+   "lng": -59.02542,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Quirno 72": {
+   "lat": -34.09659,
+   "lng": -59.02818,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Roca 58": {
+   "lat": -34.09459,
+   "lng": -59.02183,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Hipolito Yrigoyen 765": {
+   "lat": -34.10157,
+   "lng": -59.01994,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ituzaingó 718": {
+   "lat": -34.09684,
+   "lng": -59.02306,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "19 de Marzo 704": {
+   "lat": -34.09864,
+   "lng": -59.0214,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Martin 245": {
+   "lat": -34.09661,
+   "lng": -59.02176,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Adolfo Alsina 319": {
+   "lat": -34.09575,
+   "lng": -59.01848,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Martin 563": {
+   "lat": -34.09901,
+   "lng": -59.01993,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Brown 413": {
+   "lat": -34.09938,
+   "lng": -59.02352,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Independencia 1146": {
+   "lat": -34.09967,
+   "lng": -59.0264,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Avellaneda 151": {
+   "lat": -34.0949,
+   "lng": -59.02678,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Justa Lima 1598": {
+   "lat": -34.10157,
+   "lng": -59.02035,
+   "fuente": "OpenStreetMap (Nominatim)"
   }
  },
  "no_encontrados": {
@@ -623,6 +1368,9 @@
   "LOCALES Sin garage Brown 413": "2026-12-27",
   "Sin garage Independencia 1146": "2026-12-27",
   "Sin garage Avellaneda 151": "2026-12-27",
-  "LOCALES Sin garage Justa Lima 1598": "2026-12-27"
+  "LOCALES Sin garage Justa Lima 1598": "2026-12-27",
+  "Tres de Febrero 81": "2026-12-27",
+  "Loteo calle 22": "2026-12-27",
+  "Marzo y Pinto 701": "2026-12-27"
  }
 }
