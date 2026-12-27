@@ -28,15 +28,44 @@
   .stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
   .stat span{font-size:11px;color:var(--muted);line-height:1.2;display:block}
   .barra{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
-  .filters{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 10px;scrollbar-width:none;
-           -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
-           mask-image:linear-gradient(90deg,#000 85%,transparent)}
-  .filters::-webkit-scrollbar{display:none}
   .chip{flex:none;scroll-snap-align:start;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:999px;
         padding:8px 14px;font:inherit;font-size:16px;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
   .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   select.chip{appearance:none;-webkit-appearance:none;padding-right:30px;
     background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b6a66'/%3E%3C/svg%3E") no-repeat right 12px center}
+  .arriba{display:flex;gap:8px;align-items:center;padding:8px 16px 10px}
+  .boton-filtros{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;
+                 border:1px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:600;
+                 -webkit-tap-highlight-color:transparent}
+  .cuantos{background:var(--opp);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;line-height:20px;text-align:center;padding:0 6px}
+  .arriba .vistas{flex:1;padding:0}
+  .resumen{padding:0 16px 10px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fondo{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:900;animation:aparece .15s ease-out}
+  .fondo[hidden],.hoja[hidden]{display:none}
+  .hoja{position:fixed;left:0;right:0;bottom:0;z-index:901;max-height:88dvh;display:flex;flex-direction:column;
+        background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);animation:sube .2s ease-out}
+  .hoja-cabeza{position:relative;padding:14px 16px 6px;text-align:center}
+  .hoja-cabeza h2{margin:6px 0 0;font-size:18px}
+  .agarre{display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
+  .hoja .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);font-size:26px;line-height:44px;padding:0;color:var(--ink)}
+  .hoja-cuerpo{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px;display:flex;flex-direction:column;gap:14px}
+  .interruptores{display:flex;gap:8px;flex-wrap:wrap}
+  .interruptores .chip{flex:1 1 140px;min-height:48px;border-radius:12px}
+  .campo{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--muted)}
+  .campo[hidden]{display:none}
+  .campo select{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;padding:0 40px 0 14px;border:1px solid var(--line);
+        border-radius:12px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);
+        background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%236b6a66'/%3E%3C/svg%3E") no-repeat right 14px center}
+  .hoja-pie{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+  .hoja-pie button{min-height:50px;border-radius:12px;font:inherit;font-size:16px;font-weight:600}
+  .secundario{flex:0 0 auto;padding:0 18px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .principal{flex:1;border:0;background:var(--ink);color:#fff}
+  body.con-hoja{overflow:hidden}
+  @keyframes aparece{from{opacity:0}to{opacity:1}}
+  @media(min-width:900px){
+    .hoja{left:auto;right:16px;top:16px;bottom:16px;width:400px;max-height:none;border-radius:16px}
+    .arriba .vistas{display:none}
+  }
   .vistas{display:flex;gap:6px;padding:0 16px 10px}
   .vistas button{flex:1;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font:inherit;font-size:15px;font-weight:600;color:var(--ink)}
   .vistas button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -82,6 +111,15 @@
              font-size:15px;font-weight:600;color:var(--pin);text-decoration:none;border:0;font-family:inherit}
   .ver.off{color:var(--muted);background:var(--bg)}
   button.ver.mapa{background:var(--bg);color:var(--ink)}
+  .galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+           margin:-14px -14px 10px;border-radius:14px 14px 0 0;scrollbar-width:none;background:var(--bg)}
+  .galeria::-webkit-scrollbar{display:none}
+  .galeria img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:center}
+  .caja-galeria{position:relative}
+  .cuenta-fotos{position:absolute;right:8px;bottom:18px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;
+                font-weight:600;padding:3px 8px;border-radius:999px;pointer-events:none}
+  .sin-foto{margin:-14px -14px 10px;padding:14px;border-radius:14px 14px 0 0;background:var(--bg);
+            color:var(--muted);font-size:13px;text-align:center}
   img.foto{display:block;width:calc(100% + 28px);margin:-14px -14px 10px;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:14px 14px 0 0;background:var(--bg)}
   @media(min-width:900px){ button.ver.mapa{display:none} }
   .vacio{color:var(--muted);text-align:center;padding:30px 10px}
@@ -102,45 +140,73 @@
 </header>
 
 <div class="barra">
-<div class="filters" role="toolbar" aria-label="Filtros">
-  <button class="chip" id="fOpp" aria-pressed="false">Solo oportunidades</button>
-  <button class="chip" id="fBajas" aria-pressed="false">Solo con bajas</button>
-  <select class="chip" id="fTipo" aria-label="Tipo"><option value="">Todos los tipos</option></select>
-  <select class="chip" id="fBarrio" aria-label="Barrio"><option value="">Todos los barrios</option></select>
-  <select class="chip" id="fDorm" aria-label="Dormitorios">
-    <option value="">Dormitorios</option>
-    <option value="1">1 o más dorm.</option>
-    <option value="2">2 o más dorm.</option>
-    <option value="3">3 o más dorm.</option>
-    <option value="4">4 o más dorm.</option>
-  </select>
-  <select class="chip" id="fM2" aria-label="Metros cubiertos">
-    <option value="">Cualquier tamaño</option>
-    <option value="50">50 m² o más</option>
-    <option value="80">80 m² o más</option>
-    <option value="120">120 m² o más</option>
-    <option value="200">200 m² o más</option>
-  </select>
-  <select class="chip" id="fMax" aria-label="Precio máximo">
-    <option value="">Cualquier precio</option>
-    <option value="50000">Hasta USD 50.000</option>
-    <option value="80000">Hasta USD 80.000</option>
-    <option value="120000">Hasta USD 120.000</option>
-    <option value="180000">Hasta USD 180.000</option>
-    <option value="250000">Hasta USD 250.000</option>
-  </select>
-  <select class="chip" id="fOrden" aria-label="Orden">
-    <option value="puntaje">Mejores oportunidades</option>
-    <option value="m2">Menor USD/m²</option>
-    <option value="precio">Menor precio</option>
-    <option value="nuevas">Más nuevas</option>
-  </select>
+<div class="arriba">
+  <button id="abrirFiltros" class="boton-filtros" aria-haspopup="dialog" aria-controls="filtros">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    Filtros <span id="cuantosFiltros" class="cuantos" hidden></span>
+  </button>
+  <div class="vistas" role="group" aria-label="Ver como">
+    <button id="vLista" aria-pressed="true">Lista</button>
+    <button id="vMapa" aria-pressed="false">Mapa</button>
+  </div>
 </div>
-<div class="vistas" role="group" aria-label="Ver como">
-  <button id="vLista" aria-pressed="true">Lista</button>
-  <button id="vMapa" aria-pressed="false">Mapa</button>
+<div id="resumenFiltros" class="resumen" hidden></div>
 </div>
-</div>
+
+<div id="fondoFiltros" class="fondo" hidden></div>
+<section id="filtros" class="hoja" role="dialog" aria-modal="true" aria-label="Filtros" hidden>
+  <div class="hoja-cabeza">
+    <span class="agarre" aria-hidden="true"></span>
+    <h2>Filtros</h2>
+    <button id="cerrarFiltros" class="x" aria-label="Cerrar filtros">×</button>
+  </div>
+  <div class="hoja-cuerpo">
+    <div class="interruptores">
+      <button class="chip" id="fOpp" aria-pressed="false">Solo oportunidades</button>
+      <button class="chip" id="fBajas" aria-pressed="false">Solo con bajas</button>
+    </div>
+    <label class="campo">Tipo
+      <select id="fTipo"><option value="">Todos los tipos</option></select></label>
+    <label class="campo">Barrio o zona
+      <select id="fBarrio"><option value="">Todos los barrios</option></select></label>
+    <label class="campo">Dormitorios
+      <select id="fDorm">
+        <option value="">Cualquier cantidad</option>
+        <option value="1">1 o más</option>
+        <option value="2">2 o más</option>
+        <option value="3">3 o más</option>
+        <option value="4">4 o más</option>
+      </select></label>
+    <label class="campo">Metros cubiertos
+      <select id="fM2">
+        <option value="">Cualquier tamaño</option>
+        <option value="50">50 m² o más</option>
+        <option value="80">80 m² o más</option>
+        <option value="120">120 m² o más</option>
+        <option value="200">200 m² o más</option>
+      </select></label>
+    <label class="campo">Precio máximo
+      <select id="fMax">
+        <option value="">Cualquier precio</option>
+        <option value="50000">Hasta USD 50.000</option>
+        <option value="80000">Hasta USD 80.000</option>
+        <option value="120000">Hasta USD 120.000</option>
+        <option value="180000">Hasta USD 180.000</option>
+        <option value="250000">Hasta USD 250.000</option>
+      </select></label>
+    <label class="campo">Ordenar por
+      <select id="fOrden">
+        <option value="puntaje">Mejores oportunidades</option>
+        <option value="m2">Menor USD/m²</option>
+        <option value="precio">Menor precio</option>
+        <option value="nuevas">Más nuevas</option>
+      </select></label>
+  </div>
+  <div class="hoja-pie">
+    <button id="limpiarFiltros" class="secundario">Limpiar</button>
+    <button id="verResultados" class="principal">Ver propiedades</button>
+  </div>
+</section>
 
 <main>
   <div id="caja-mapa">
@@ -220,6 +286,14 @@ function detalles(p){
   return d.length ? `<div class="meta">${d.join(" · ")}</div>` : "";
 }
 
+// En la tarjeta abierta: todas las fotos, deslizando de costado
+function galeria(p){
+  const fotos = (p.fotos && p.fotos.length) ? p.fotos : (p.foto ? [p.foto] : []);
+  if (!fotos.length) return `<div class="sin-foto">Sin fotos en el radar. Tocá "Ver en ${esc(p.fuente || "la web")}" para verlas.</div>`;
+  const imgs = fotos.map((f, i) => `<img src="${esc(f)}" alt="Foto ${i + 1}" ${i ? 'loading="lazy"' : ""} decoding="async" onerror="this.remove()">`).join("");
+  return `<div class="caja-galeria"><div class="galeria">${imgs}</div>${fotos.length > 1 ? `<span class="cuenta-fotos">${fotos.length} fotos ›</span>` : ""}</div>`;
+}
+
 function tarjeta(p, enFicha){
   const tags = [];
   if (p.oportunidad) tags.push('<span class="tag opp">Oportunidad</span>');
@@ -231,7 +305,7 @@ function tarjeta(p, enFicha){
   const vs = p.porc_vs_mediana != null
     ? ` · ${p.porc_vs_mediana > 0 ? "+" : ""}${p.porc_vs_mediana}% vs ${esc(p.comparado_con)}` : "";
   return `<article class="card" data-id="${esc(p.id)}">
-    ${p.foto ? `<img class="foto" src="${esc(p.foto)}" alt="" loading="lazy" decoding="async">` : ""}
+    ${enFicha ? galeria(p) : (p.foto ? `<img class="foto" src="${esc(p.foto)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : "")}
     <div class="row"><span class="precio">${money(p.moneda, p.precio)}</span>${tags.join("")}</div>
     <div>${esc(p.titulo)}</div>
     <div class="meta">${esc(p.tipo)} · ${esc(p.barrio)}</div>
@@ -262,6 +336,7 @@ function dibujar(){
   });
   puntos = pts; encuadrePendiente = true;
   if (!esCelular()) encuadrar();
+  marcarFiltros(r.length);
   const aviso = estado.dorm ? " (las que no dicen dormitorios no aparecen)" : "";
   $("lista").innerHTML = (r.length ? `<div class="conteo">${fmt(r.length)} propiedades${aviso}</div>` : "") + (r.length ? r.map(p => tarjeta(p)).join("")
     : `<div class="vacio">${datos.length ? "No hay propiedades con estos filtros." : "Todavía no hay datos. El radar se actualiza una vez por día."}</div>`);
@@ -325,7 +400,10 @@ map.on("click", e => {
   if (mejor && dist <= radio) { abrirFicha(mejor); if (!esCelular()) resaltar(mejor, false); }
   else cerrarFicha();
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarFicha(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!$("filtros").hidden) cerrarFiltros(); else cerrarFicha();
+});
 
 function toggle(btn, key){
   btn.addEventListener("click", () => {
@@ -334,6 +412,51 @@ function toggle(btn, key){
   });
 }
 toggle($("fOpp"), "opp"); toggle($("fBajas"), "bajas");
+
+// --- Menú de filtros (hoja que sube desde abajo en el celular) ---------------
+const NOMBRES = {fTipo: "tipo", fBarrio: "barrio", fDorm: "dorm", fM2: "m2", fMax: "max"};
+function marcarFiltros(n){
+  const activos = [];
+  if (estado.opp) activos.push("Solo oportunidades");
+  if (estado.bajas) activos.push("Con bajas");
+  for (const [id, clave] of Object.entries(NOMBRES))
+    if (estado[clave]) activos.push($(id).selectedOptions[0].textContent.replace(/\s*\(\d+\)$/, ""));
+  $("cuantosFiltros").hidden = !activos.length;
+  $("cuantosFiltros").textContent = activos.length;
+  $("resumenFiltros").hidden = !activos.length;
+  $("resumenFiltros").textContent = activos.join(" · ");
+  $("verResultados").textContent = n === 1 ? "Ver 1 propiedad" : `Ver ${fmt(n)} propiedades`;
+}
+let ultimoFoco = null;
+function abrirFiltros(){
+  ultimoFoco = document.activeElement;
+  $("fondoFiltros").hidden = false; $("filtros").hidden = false;
+  document.body.classList.add("con-hoja");
+  $("cerrarFiltros").focus();
+}
+function cerrarFiltros(){
+  $("fondoFiltros").hidden = true; $("filtros").hidden = true;
+  document.body.classList.remove("con-hoja");
+  if (ultimoFoco) ultimoFoco.focus();
+}
+$("abrirFiltros").addEventListener("click", abrirFiltros);
+$("cerrarFiltros").addEventListener("click", cerrarFiltros);
+$("fondoFiltros").addEventListener("click", cerrarFiltros);
+$("verResultados").addEventListener("click", () => { cerrarFiltros(); window.scrollTo({top: 0}); });
+$("limpiarFiltros").addEventListener("click", () => {
+  Object.assign(estado, {opp: false, bajas: false, tipo: "", barrio: "", dorm: "", m2: "", max: "", orden: "puntaje"});
+  ["fTipo", "fBarrio", "fDorm", "fM2", "fMax"].forEach(id => $(id).value = "");
+  $("fOrden").value = "puntaje";
+  $("fOpp").setAttribute("aria-pressed", false); $("fBajas").setAttribute("aria-pressed", false);
+  dibujar();
+});
+// Deslizar la hoja hacia abajo la cierra
+let toqueY = null;
+$("filtros").querySelector(".hoja-cabeza").addEventListener("touchstart", e => { toqueY = e.touches[0].clientY; }, {passive: true});
+$("filtros").querySelector(".hoja-cabeza").addEventListener("touchend", e => {
+  if (toqueY != null && e.changedTouches[0].clientY - toqueY > 60) cerrarFiltros();
+  toqueY = null;
+});
 const campos = {fTipo:"tipo", fBarrio:"barrio", fDorm:"dorm", fM2:"m2", fMax:"max", fOrden:"orden"};
 Object.keys(campos).forEach(id => $(id).addEventListener("change", e => {
   estado[campos[id]] = e.target.value; dibujar();
@@ -364,7 +487,7 @@ fetch("data.json", {cache: "no-store"})
       $("fTipo").insertAdjacentHTML("beforeend", `<option>${esc(t)}</option>`));
     llenarBarrios();
     // El filtro de dormitorios aparece cuando hay avisos que lo dicen
-    $("fDorm").hidden = !datos.some(p => p.dormitorios);
+    $("fDorm").closest(".campo").hidden = !datos.some(p => p.dormitorios);
     if (d.generado) {
       const f = new Date(d.generado);
       const dia = f.toLocaleDateString("es-AR", {timeZone: "America/Argentina/Buenos_Aires", day: "numeric", month: "long"});
