@@ -68,8 +68,12 @@ Desde ahí se actualiza sola todos los días a las 7:17.
 - **Avisos repetidos:** si dos avisos tienen la misma calle, la misma centena de
   altura, el mismo tipo y un precio a menos de 3%, se muestran como uno solo con
   un link a cada publicación.
-- Una propiedad que ninguna fuente vuelve a ver en 30 días deja de mostrarse
-  (`DIAS_VIGENCIA` en `config.py`).
+- `verificar.py`: todos los días abre el link de cada aviso activo. Si dice que
+  terminó (finalizado, vendido, reservado, no disponible) o da 404, se saca del
+  mapa. Si la web bloquea la visita, se vuelve a probar al día siguiente.
+  `python verificar.py --informe` muestra qué sacaría sin guardar nada.
+- Una propiedad que ninguna fuente vuelve a ver en 7 días (por ejemplo, una sin
+  link) deja de mostrarse (`DIAS_VIGENCIA` en `config.py`).
 - `analizar.py`: calcula USD/m², compara cada propiedad con la mediana de
   propiedades del mismo tipo en el mismo barrio (o en toda la ciudad si hay
   pocas) y marca oportunidades. Escribe `web/data.json`.

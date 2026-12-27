@@ -271,6 +271,16 @@ def main():
     db.execute("INSERT OR REPLACE INTO corridas VALUES (?,?,?,?,?,?)", (hoy, *total))
     db.commit()
 
+    # Revisar el link de cada aviso activo y sacar los que ya no están
+    try:
+        from verificar import verificar
+        cuenta = verificar(db)
+        total[4] += cuenta["baja"]
+        db.execute("INSERT OR REPLACE INTO corridas VALUES (?,?,?,?,?,?)", (hoy, *total))
+        db.commit()
+    except Exception as e:
+        print(f"Revisión de links: no se pudo hacer ({type(e).__name__}: {e})")
+
     n = generar_datos_web(db)
     print(f"Mapa actualizado: {n} propiedades en {config.SALIDA_WEB}")
 
