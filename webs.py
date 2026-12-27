@@ -229,6 +229,7 @@ def direccion_de(texto):
         calle = m.group(1).strip()
         # Lo que queda pegado antes de la calle: "U$S 55.000 VENTA Conesa", "Zarate Chile"
         calle = re.sub(r"(?i)^.*\b(venta|vende|alquiler)\b\s*", "", calle)
+        calle = re.sub(r"(?i)^.*\bzona norte\b\s*", "", calle)
         calle = re.sub(r"(?i)^(z[aá]rate|centro)\s+", "", calle).strip()
         if (len(calle) < 3 or not re.search(r"[A-Za-zÁÉÍÓÚáéíóúÑñ]{3,}", calle)
                 or re.search(r"(?i)u\$s|usd|m2|dorm|baño|amb|cochera|c[oó]digo|terminad", calle)):
