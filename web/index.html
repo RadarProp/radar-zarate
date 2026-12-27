@@ -22,7 +22,8 @@
   .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   select.chip{appearance:none;padding-right:12px}
   main{display:grid;grid-template-columns:1fr;grid-template-rows:42vh auto}
-  #map{height:42vh;z-index:0}
+  #map{height:55vh;z-index:0;background:#f4f1ea}
+  .lbl-barrio{font-weight:600}
   #lista{padding:8px 12px 40px}
   @media(min-width:900px){
     main{grid-template-columns:1fr 420px;grid-template-rows:none;height:calc(100vh - 150px)}
@@ -84,6 +85,7 @@
 <footer id="pie"></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="zarate-mapa.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const fmt = n => n == null ? "–" : Math.round(n).toLocaleString("es-AR");
@@ -91,9 +93,7 @@ const money = (m, n) => n == null ? "Consultar" : `${m === "USD" ? "USD" : "$"} 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const map = L.map("map", {zoomControl: true}).setView([-34.098, -59.028], 13);
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19, attribution: "&copy; OpenStreetMap"
-}).addTo(map);
+dibujarZarate(map);
 const capa = L.layerGroup().addTo(map);
 
 let datos = [], marcadores = {};
