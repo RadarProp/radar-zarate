@@ -162,8 +162,20 @@ def lista_fotos(foto, fotos_json, link):
         fotos = json.loads(fotos_json) if fotos_json else []
     except ValueError:
         fotos = []
-    todas = [f for f in [foto, *fotos] if f]
-    return list(dict.fromkeys(todas))[:15]
+    num = re.search(r"(\d{6,}|lp\d+|codigo=(\d+))", link or "")
+    num = (num.group(2) or num.group(1)) if num else None
+    vistas, salida = set(), []
+    for f in [foto, *fotos]:
+        if not f:
+            continue
+        clave = f.split("?")[0]          # la misma foto con otro "?v=..." es la misma
+        otra = re.search(r"/pictures/(\d+)_", f)
+        if num and otra and otra.group(1) != num:
+            continue                     # foto de un aviso "similar" de la misma página
+        if clave not in vistas:
+            vistas.add(clave)
+            salida.append(f)
+    return salida[:15]
 
 
 def datos_del_link(link):
