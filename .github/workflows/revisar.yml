@@ -22,14 +22,13 @@ jobs:
         run: |
           pip install playwright==1.49.1
           python -m playwright install --with-deps chromium
-      - name: Revisar el link de cada aviso
-        run: python verificar.py --informe
-      - name: Leer las webs de inmobiliarias
+      - name: Leer las webs de inmobiliarias (muestra cuántas traen foto y dormitorios)
         run: python webs.py
-      - name: Buscar ubicaciones en OpenStreetMap y armar el mapa (sin guardar)
+      # Corre el radar completo sobre la copia de este cambio: revisa links,
+      # suma las webs, ubica en OpenStreetMap y arma el mapa. No se guarda nada.
+      - name: Correr el radar completo sin guardar
         run: |
-          python geocodificar.py
-          python analizar.py
+          python recolectar.py
           python - <<'PY'
           import json
           d = json.load(open("web/data.json"))

@@ -78,12 +78,17 @@ def pendientes(db, datos):
     conocidos = {k.lower() for k in datos["lugares"]}
     hoy = date.today().toordinal()
     vistos, calles, barrios = set(), [], []
+    from analizar import zona_de, _norm
+    claves = [_norm(k) for k in datos["lugares"]]
     for direccion, barrio in db.execute(
             "SELECT direccion, barrio FROM propiedades WHERE activa=1 AND lat IS NULL"):
         b = limpiar_barrio(barrio)
-        if es_calle(direccion, barrio):
+        # En Lima, Escalada, barrios cerrados y chacras la calle confunde
+        # (OpenStreetMap la encuentra en la ciudad): ahí va el centro del barrio
+        if es_calle(direccion, barrio) and zona_de(barrio) == "Zárate urbano":
             calles.append((direccion.strip(), f"{direccion}, {config.CIUDAD}, Buenos Aires"))
-        if b and b.lower() not in ("zárate", "zarate", "sin barrio", "centro"):
+        ya = any(k and k in _norm(barrio) for k in claves)
+        if b and not ya and b.lower() not in ("zárate", "zarate", "sin barrio", "centro"):
             barrios.append((b, f"{b}, {config.CIUDAD}, Buenos Aires"))
     for clave, texto in calles + barrios:
         if clave.lower() in conocidos or clave in vistos:

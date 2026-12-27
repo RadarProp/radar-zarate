@@ -120,9 +120,22 @@ JS_TARJETAS = """(patron) => {
       txt = el.innerText || '';
       if (/(U\\$S|US\\$|USD|U\\$D|\\$)\\s*[\\d.]{3,}/.test(txt) && txt.length < 1500) break;
     }
-    const img = el ? el.querySelector('img') : null;
+    // Foto: la primera imagen de verdad de la tarjeta (las webs cargan las
+    // fotos de a poco y dejan un "data:" o un gif de relleno en src)
+    let foto = null;
+    for (const img of (el ? el.querySelectorAll('img') : [])) {
+      const cands = [img.currentSrc, img.dataset.src, img.dataset.lazySrc, img.dataset.original,
+                     (img.getAttribute('srcset') || '').split(' ')[0], img.src];
+      foto = cands.find(u => u && /^https?:/.test(u) && !/placeholder|loading|blank|spinner|\\.gif/i.test(u)) || null;
+      if (foto) break;
+    }
+    if (!foto && el) {
+      const bg = [el, ...el.querySelectorAll('*')].map(x => getComputedStyle(x).backgroundImage)
+                   .find(b => b && b.startsWith('url("http'));
+      if (bg) foto = bg.slice(5, -2);
+    }
     vistos.add(href);
-    out.push({href, texto: txt, foto: img ? (img.currentSrc || img.src) : null});
+    out.push({href, texto: txt, foto});
   }
   return out;
 }"""
@@ -227,5 +240,8 @@ def leer_todas(solo=None):
 if __name__ == "__main__":
     r = leer_todas(sys.argv[1] if len(sys.argv) > 1 else None)
     for nombre, props in r.items():
+        props = props or []
+        cuenta = {c: sum(1 for p in props if p.get(c)) for c in ("foto", "ambientes", "dormitorios", "banos")}
+        print(f"{nombre}: {len(props)} avisos | " + " | ".join(f"con {c}: {n}" for c, n in cuenta.items()))
         for p in (props or [])[:3]:
             print(" ", nombre, p["moneda"], p["precio"], p["direccion"], p["m2_cubiertos"], p["link"])
