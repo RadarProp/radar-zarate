@@ -44,7 +44,7 @@ def revisar(page, link, operacion="Venta"):
         resp = page.goto(link, wait_until="domcontentloaded", timeout=45000)
         page.wait_for_timeout(2500)
     except Exception as e:
-        return "sin verificar", f"no respondió ({type(e).__name__})", {}
+        return "sin verificar", f"no respondió ({type(e).__name__}: {str(e).splitlines()[0][:120]})", {}
     estado = resp.status if resp else 0
     texto = (page.title() + "\n" + page.inner_text("body"))[:LARGO_ENCABEZADO]
     if estado in (404, 410):
@@ -138,6 +138,14 @@ def verificar(db, guardar=True):
         page = ctx.new_page()
         for pid, fuente, link, operacion in filas:
             resultado, motivo, extra = revisar(page, link, operacion)
+            if motivo.startswith("no respondió"):
+                # Una pestaña que se trabó no sirve para las siguientes: se abre otra y se prueba una vez más
+                try:
+                    page.close()
+                except Exception:
+                    pass
+                page = ctx.new_page()
+                resultado, motivo, extra = revisar(page, link, operacion)
             if extra.get("descripcion"):
                 cuenta["con descripción"] = cuenta.get("con descripción", 0) + 1
             if extra.get("foto"):
