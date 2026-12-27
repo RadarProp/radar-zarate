@@ -41,6 +41,10 @@ jobs:
                 "| aproximados:", sum(1 for x in p if x.get("ubicacion_aprox")),
                 "| oportunidades:", sum(1 for x in p if x.get("oportunidad")))
           a = [x for x in p if x.get("operacion") == "Alquiler"]
+          print("alquileres | en el mapa:", sum(1 for x in a if x.get("lat") is not None),
+                "| exactos:", sum(1 for x in a if x.get("lat") is not None and not x.get("ubicacion_aprox")),
+                "| por la calle:", sum(1 for x in a if x.get("ubicacion_aprox") == "calle"),
+                "| por el barrio:", sum(1 for x in a if x.get("ubicacion_aprox") == "barrio"))
           print("alquileres | con m²:", sum(1 for x in a if x.get("m2")),
                 "| con barrio:", sum(1 for x in a if x.get("barrio") != "Sin barrio"),
                 "| con expensas:", sum(1 for x in a if x.get("expensas") is not None),

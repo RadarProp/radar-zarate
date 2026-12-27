@@ -91,7 +91,12 @@ def ficha(page):
             const t = n.textContent.trim();
             if (t) partes.push(t);
           }
+          // Punto del mapa de la ficha, si la web lo pone (Leaflet, Google Maps, data-lat)
+          const html = document.documentElement.innerHTML;
+          const c = html.match(/(-3[34]\.\d{4,})\s*[,&]\s*(?:lng=|lon=)?(-5[89]\.\d{4,})/) ||
+                    html.match(/lat["':=\s]+(-3[34]\.\d{4,})[\s\S]{0,40}?(?:lng|lon)["':=\s]+(-5[89]\.\d{4,})/i);
           return {foto: m('og:image') || m('twitter:image'), fotos: fotos.slice(0, 15),
+                  lat: c ? parseFloat(c[1]) : null, lng: c ? parseFloat(c[2]) : null,
                   texto: partes.join(' '),
                   descripcion: m('og:description') || m('description') || m('twitter:description')};
         }""")
@@ -112,7 +117,10 @@ def ficha(page):
         foto = fotos[0]
     import detalles
     datos_ficha = detalles.extraer(detalles.solo_del_aviso(datos.get("texto") or ""))
-    return {"foto": foto, "descripcion": desc, "fotos": fotos, **datos_ficha}
+    lat, lng = datos.get("lat"), datos.get("lng")
+    if not (lat and lng and -34.35 <= lat <= -33.85 and -59.35 <= lng <= -58.85):
+        lat = lng = None          # solo puntos dentro del partido de Zárate
+    return {"foto": foto, "descripcion": desc, "fotos": fotos, "lat": lat, "lng": lng, **datos_ficha}
 
 
 def verificar(db, guardar=True):
@@ -149,13 +157,15 @@ def verificar(db, guardar=True):
                               m2_cubiertos=COALESCE(m2_cubiertos, ?), m2_totales=COALESCE(m2_totales, ?),
                               expensas=COALESCE(?, expensas), cochera=COALESCE(?, cochera),
                               mascotas=COALESCE(?, mascotas), ambientes=COALESCE(ambientes, ?),
-                              dormitorios=COALESCE(dormitorios, ?), banos=COALESCE(banos, ?)
+                              dormitorios=COALESCE(dormitorios, ?), banos=COALESCE(banos, ?),
+                              lat=COALESCE(lat, ?), lng=COALESCE(lng, ?)
                               WHERE id=?""",
                            (hoy, extra.get("foto"), extra.get("descripcion"), fotos,
                             extra.get("m2_cubiertos"), extra.get("m2_totales"), extra.get("expensas"),
                             extra.get("cochera"), extra.get("mascotas"), extra.get("ambientes"),
-                            extra.get("dormitorios"), extra.get("banos"), pid))
-                for campo in ("m2_cubiertos", "expensas", "cochera", "mascotas"):
+                            extra.get("dormitorios"), extra.get("banos"),
+                            extra.get("lat"), extra.get("lng"), pid))
+                for campo in ("m2_cubiertos", "expensas", "cochera", "mascotas", "lat"):
                     if extra.get(campo) is not None:
                         cuenta[f"con {campo}"] = cuenta.get(f"con {campo}", 0) + 1
         nav.close()
@@ -168,7 +178,8 @@ def verificar(db, guardar=True):
           f"dados de baja: {cuenta['baja']} | sin verificar: {cuenta['sin verificar']} | "
           f"con foto: {cuenta.get('con foto', 0)} | con descripción: {cuenta.get('con descripción', 0)} | "
           f"con m²: {cuenta.get('con m2_cubiertos', 0)} | con expensas: {cuenta.get('con expensas', 0)} | "
-          f"con cochera: {cuenta.get('con cochera', 0)} | con mascotas: {cuenta.get('con mascotas', 0)}")
+          f"con cochera: {cuenta.get('con cochera', 0)} | con mascotas: {cuenta.get('con mascotas', 0)} | "
+          f"con punto en el mapa de la ficha: {cuenta.get('con lat', 0)}")
     return cuenta
 
 

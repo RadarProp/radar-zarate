@@ -245,6 +245,14 @@ MAL_LEIDA = re.compile(r"(?i)terreno|cubiert|\bnaves?\b|\blotes?\b|garage|cocher
 CENTRO = re.compile(r"zarate centro|centro \(zarate\)|centro, zarate|en centro\b")
 
 
+def direccion_limpia(fuente, titulo, direccion):
+    """La calle de un aviso de web de inmobiliaria, leída otra vez del título
+    con las reglas de hoy (la guardada puede ser 'Con garage Laprida 649')."""
+    if fuente not in WEBS_PROPIAS:
+        return direccion
+    return webs.direccion_de(titulo or "") or (None if MAL_LEIDA.search(direccion or "") else direccion)
+
+
 def barrios_del_mapa():
     """Polígonos de barrios de OpenStreetMap que usa el mapa (web/zarate-mapa.js)."""
     try:
@@ -304,8 +312,7 @@ def generar_datos_web(db=None):
             # Lo que se leyó de la tarjeta se vuelve a interpretar con las reglas
             # de hoy: así se corrigen tipos y calles mal leídos en días anteriores
             tipo = detalles.tipo_de(titulo) or tipo
-            direccion = webs.direccion_de(titulo or "") or (
-                None if MAL_LEIDA.search(direccion or "") else direccion)
+            direccion = direccion_limpia(fuente, titulo, direccion)
             barrio = webs.barrio_de(f"{titulo} {link}") or barrio
         if not barrio and CENTRO.search(_norm(titulo)):
             barrio = "Centro"
@@ -354,6 +361,17 @@ def generar_datos_web(db=None):
     for p in props:
         if p["descripcion"] and repetidas[(p["fuente"], p["descripcion"][:120])] >= 3:
             p["descripcion"] = None
+    # Si una web pone el mismo punto en 4 o más avisos, es el centro del mapa
+    # de la web (o la oficina), no la propiedad: esos van como aproximados
+    repetidos = {}
+    for p in props:
+        if p["lat"] is not None and p["fuente"] in WEBS_PROPIAS:
+            k = (p["fuente"], round(p["lat"], 4), round(p["lng"], 4))
+            repetidos[k] = repetidos.get(k, 0) + 1
+    for p in props:
+        if p["lat"] is not None and p["fuente"] in WEBS_PROPIAS and \
+                repetidos[(p["fuente"], round(p["lat"], 4), round(p["lng"], 4))] >= 4:
+            p["lat"] = p["lng"] = None
     props = unir_duplicados(props)
     ubicar_aproximado(props)
     poligonos = barrios_del_mapa()

@@ -22,7 +22,7 @@ import config
 ARCHIVO = "data/ubicaciones.json"
 URL = "https://nominatim.openstreetmap.org/search"
 AGENTE = "RadarZarate/1.0 (+https://github.com/RadarProp/radar-zarate)"
-MAX_CONSULTAS = 150         # por corrida (unos 3 minutos)
+MAX_CONSULTAS = 300         # por corrida (unos 6 minutos como mucho)
 REINTENTAR_DIAS = 30        # lo no encontrado se vuelve a buscar después de esto
 # Partido de Zárate (con margen): sur, norte, oeste, este
 CAJA = (-34.35, -33.85, -59.35, -58.85)
@@ -76,15 +76,31 @@ def consultar(texto):
     return {"lat": round(lat, 5), "lng": round(lng, 5), "fuente": "OpenStreetMap (Nominatim)"}
 
 
+def variantes(texto):
+    """'Av. Rafael Pividal al 600, Zárate' también se prueba como
+    'Avenida Rafael Pividal 600, Zárate'. Nunca se busca la calle sin altura:
+    un punto en la otra punta de la calle confundiría más que ayudaría."""
+    vistas = [texto]
+    t = re.sub(r"(?i)\s+al\s+(\d)", r" \1", texto)
+    t = re.sub(r"(?i)^av\.?\s+", "Avenida ", t)
+    t = re.sub(r"(?i)^(gral|gral\.)\s+", "General ", t)
+    t = re.sub(r"\s*-\s*\d+[°º]?\s*[a-z]?\b.*?(?=,)", "", t, flags=re.I)   # "Roca 71 - 1°D" -> "Roca 71"
+    if t not in vistas:
+        vistas.append(t)
+    return vistas
+
+
 def pendientes(db, datos):
     """Textos a buscar, en orden: direcciones primero, después barrios."""
     conocidos = {k.lower() for k in datos["lugares"]}
     hoy = date.today().toordinal()
     vistos, calles, barrios = set(), [], []
-    from analizar import zona_de, _norm
+    from analizar import zona_de, _norm, direccion_limpia
     claves = [_norm(k) for k in datos["lugares"]]
-    for direccion, barrio in db.execute(
-            "SELECT direccion, barrio FROM propiedades WHERE activa=1 AND lat IS NULL"):
+    for direccion, barrio, fuente, titulo in db.execute(
+            "SELECT direccion, barrio, fuente, titulo FROM propiedades WHERE activa=1 AND lat IS NULL"):
+        # La misma calle que va a usar el mapa (analizar.py)
+        direccion = direccion_limpia(fuente, titulo, direccion)
         b = limpiar_barrio(barrio)
         # En Lima, Escalada, barrios cerrados y chacras la calle confunde
         # (OpenStreetMap la encuentra en la ciudad): ahí va el centro del barrio
@@ -110,14 +126,21 @@ def geocodificar(db=None):
     for clave, texto in pendientes(db, datos):
         if hechas >= MAX_CONSULTAS:
             break
-        hechas += 1
+        lugar = None
         try:
-            lugar = consultar(texto)
+            for variante in variantes(texto):
+                if hechas >= MAX_CONSULTAS:
+                    break
+                hechas += 1
+                try:
+                    lugar = consultar(variante)
+                finally:
+                    time.sleep(1.1)
+                if lugar:
+                    break
         except Exception as e:  # sin red o Nominatim no responde: se sigue mañana
             print(f"  Nominatim no respondió ({e}); se reintenta en la próxima corrida")
             break
-        finally:
-            time.sleep(1.1)
         if lugar:
             datos["lugares"][clave] = lugar
             datos["no_encontrados"].pop(clave, None)
