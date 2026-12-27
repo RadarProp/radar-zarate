@@ -36,7 +36,10 @@ def numero_aviso(link):
     return m.group(1) if m else None
 
 
-def revisar(page, link):
+ALQUILADO = re.compile(r"\b(alquilad[oa]|ya (fue|est[aá]) alquilad)", re.I)
+
+
+def revisar(page, link, operacion="Venta"):
     try:
         resp = page.goto(link, wait_until="domcontentloaded", timeout=45000)
         page.wait_for_timeout(2500)
@@ -50,6 +53,8 @@ def revisar(page, link):
         return "sin verificar", f"la web bloqueó la visita ({estado})", {}
     if TERMINADO.search(texto):
         return "baja", TERMINADO.search(texto).group(0), {}
+    if operacion == "Alquiler" and ALQUILADO.search(texto):
+        return "baja", ALQUILADO.search(texto).group(0), {}
     num = numero_aviso(link)
     if num and num not in page.url:
         return "baja", "redirige a un listado", {}
@@ -100,7 +105,7 @@ def ficha(page):
 def verificar(db, guardar=True):
     from playwright.sync_api import sync_playwright
     hoy = datetime.now(timezone.utc).date().isoformat()
-    filas = db.execute("""SELECT id, fuente, link FROM propiedades
+    filas = db.execute("""SELECT id, fuente, link, COALESCE(operacion, 'Venta') FROM propiedades
                           WHERE activa=1 AND link IS NOT NULL""").fetchall()
     cuenta = {"ok": 0, "baja": 0, "sin verificar": 0}
     por_fuente = {}
@@ -110,8 +115,8 @@ def verificar(db, guardar=True):
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
             "Chrome/124.0 Safari/537.36 RadarZarate"))
         page = ctx.new_page()
-        for pid, fuente, link in filas:
-            resultado, motivo, extra = revisar(page, link)
+        for pid, fuente, link, operacion in filas:
+            resultado, motivo, extra = revisar(page, link, operacion)
             if extra.get("descripcion"):
                 cuenta["con descripción"] = cuenta.get("con descripción", 0) + 1
             if extra.get("foto"):
