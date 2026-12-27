@@ -1,0 +1,3621 @@
+{
+ "origen": "Radar Inmobiliario Zárate (Claude), relevamiento de Zonaprop, Argenprop y MercadoLibre del 12 al 27/12/2026, más la casa de Mattig en Máximo Paz y Dorrego",
+ "propiedades": [
+  {
+   "id": "Mattig:lp838820",
+   "fuente": "Mattig",
+   "inmobiliaria": "Mattig Negocios Inmobiliarios",
+   "titulo": "Casa en Zárate · Máximo Paz y Dorrego",
+   "link": "https://www.inmobiliariamattig.com.ar/inmueble/casa-venta-zarate-gba-zona-norte-argentina-lp838820",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Máximo Paz y Dorrego",
+   "lat": -34.1005,
+   "lng": -59.0395,
+   "m2": null,
+   "moneda": "USD",
+   "precio": 130000,
+   "historial": [
+    [
+     "2026-12-24",
+     130000
+    ]
+   ],
+   "ultima_vez": "2026-12-27"
+  },
+  {
+   "id": "ZP-60748183",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Yacoub",
+   "titulo": "Casa en Centro · Av. Rivadavia e/ 9 de Julio y Chacabuco",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-5-dorm.-3-banos-cochera-local-60748183.html",
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Av. Rivadavia e/ 9 de Julio y Chacabuco",
+   "lat": -34.09940933788133,
+   "lng": -59.028793206608604,
+   "m2": 400,
+   "moneda": "USD",
+   "precio": 170000,
+   "historial": [
+    [
+     "2026-12-12",
+     170000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F4",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Los Ceibos · Siete Criollos 1400",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Los Ceibos",
+   "direccion": "Siete Criollos 1400",
+   "lat": null,
+   "lng": null,
+   "m2": 215,
+   "moneda": "USD",
+   "precio": 115000,
+   "historial": [
+    [
+     "2026-12-12",
+     115000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-60716109",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Depto en Centro · Rómulo Noya al 700",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-r.-noya-venta-alquiler-3-ambiente-al-60716109.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Rómulo Noya al 700",
+   "lat": -34.09679252421568,
+   "lng": -59.02942050970666,
+   "m2": 70,
+   "moneda": "USD",
+   "precio": 75000,
+   "historial": [
+    [
+     "2026-12-12",
+     75000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ML-F6",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": "Susana Aravena Propiedades",
+   "titulo": "Casa en Zárate · Zárate 200",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Zárate 200",
+   "lat": -34.0994258879311,
+   "lng": -59.0361489773294,
+   "m2": 110,
+   "moneda": "USD",
+   "precio": 72000,
+   "historial": [
+    [
+     "2026-12-12",
+     78000
+    ],
+    [
+     "2026-12-13",
+     72000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F7",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Zárate · Castelli 1100",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Castelli 1100",
+   "lat": -34.107072017203606,
+   "lng": -59.033881028268965,
+   "m2": 137,
+   "moneda": "USD",
+   "precio": 78000,
+   "historial": [
+    [
+     "2026-12-12",
+     78000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-60604764",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Casa en Centro · Pellegrini y Alem",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-pellegrini-y-alem-60604764.html",
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Pellegrini y Alem",
+   "lat": -34.10170003473246,
+   "lng": -59.0265308345307,
+   "m2": 90,
+   "moneda": "USD",
+   "precio": 60000,
+   "historial": [
+    [
+     "2026-12-12",
+     60000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-60153569",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Toribio Achaval",
+   "titulo": "Casa en La Florida · La Florida",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-en-la-florida-zarate-apta-credito-60153569.html",
+   "tipo": "Casa",
+   "barrio": "La Florida",
+   "direccion": "La Florida",
+   "lat": null,
+   "lng": null,
+   "m2": 287,
+   "moneda": "USD",
+   "precio": 190000,
+   "historial": [
+    [
+     "2026-12-12",
+     190000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-19208090",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Lucila Tapia Propiedades",
+   "titulo": "Casa en Altos del Casco · —",
+   "link": "https://www.argenprop.com/casa-en-venta-en-altos-del-casco-4-ambientes--19208090",
+   "tipo": "Casa",
+   "barrio": "Altos del Casco",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 240,
+   "moneda": "USD",
+   "precio": 187000,
+   "historial": [
+    [
+     "2026-12-12",
+     198000
+    ],
+    [
+     "2026-12-26",
+     187000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60799133",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "RE/MAX Total Pilar",
+   "titulo": "Depto en Zárate · Berutti 600",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-dpto-4-amb-primer-piso-con-terraza-zarate-60799133.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Berutti 600",
+   "lat": -34.106882313222805,
+   "lng": -59.0405485917865,
+   "m2": 70,
+   "moneda": "USD",
+   "precio": 72000,
+   "historial": [
+    [
+     "2026-12-12",
+     72000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-20372064",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Crajevich Inmobiliaria",
+   "titulo": "Casa en Zárate · General Paz 915",
+   "link": "https://www.argenprop.com/casa-en-venta-en-zarate-3-ambientes--20372064",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "General Paz 915",
+   "lat": -34.10120769297372,
+   "lng": -59.02877036600525,
+   "m2": 170,
+   "moneda": "USD",
+   "precio": 105000,
+   "historial": [
+    [
+     "2026-12-12",
+     105000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ML-F14",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Centro · Independencia al 600",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Independencia al 600",
+   "lat": -34.1010095843108,
+   "lng": -59.02821408828315,
+   "m2": 344,
+   "moneda": "USD",
+   "precio": 215000,
+   "historial": [
+    [
+     "2026-12-12",
+     215000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-59291741",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Coldwell Banker Lion Team",
+   "titulo": "Casa en Centro · Independencia al 400",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-zarate-centro-super-oportunidad!-59291741.html",
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Independencia al 400",
+   "lat": -34.096980534220755,
+   "lng": -59.02241832846035,
+   "m2": 153,
+   "moneda": "USD",
+   "precio": 85000,
+   "historial": [
+    [
+     "2026-12-12",
+     85000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-60588963",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Yacoub",
+   "titulo": "Casa en Zárate · Laprida e/ Caseros y Roca",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-3-dorm.-3-banos-cochera-388-60588963.html",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Laprida e/ Caseros y Roca",
+   "lat": -34.098766352822125,
+   "lng": -59.03565311240558,
+   "m2": 200,
+   "moneda": "USD",
+   "precio": 150000,
+   "historial": [
+    [
+     "2026-12-12",
+     150000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60603743",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Centro · Pinto 832",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-zarate-60603743.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Pinto 832",
+   "lat": -34.096348186921574,
+   "lng": -59.024114691062465,
+   "m2": 45,
+   "moneda": "USD",
+   "precio": 65000,
+   "historial": [
+    [
+     "2026-12-12",
+     65000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60790332",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Red Suma",
+   "titulo": "Casa en Zárate · Pasaje Tucumán 1600",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-venta-casa-multifamiliar-6-ambientes-en-zarate-60790332.html",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Pasaje Tucumán 1600",
+   "lat": -34.09237991831051,
+   "lng": -59.04125467711012,
+   "m2": 548,
+   "moneda": "USD",
+   "precio": 158000,
+   "historial": [
+    [
+     "2026-12-12",
+     158000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-60940596",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Bartolomé De La Fuente",
+   "titulo": "Casa en Chacras del Paraná · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-chacras-del-parana-60940596.html",
+   "tipo": "Casa",
+   "barrio": "Chacras del Paraná",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 400,
+   "moneda": "USD",
+   "precio": 360000,
+   "historial": [
+    [
+     "2026-12-12",
+     360000
+    ]
+   ],
+   "ultima_vez": "2026-12-24"
+  },
+  {
+   "id": "ZP-58359060",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Dueño directo",
+   "titulo": "Casa en Puerto Panal (Farm Club) · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcapa-dueno-directo-vende-excelente-y-amplia-propiedad-en-58359060.html",
+   "tipo": "Casa",
+   "barrio": "Puerto Panal (Farm Club)",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 27800,
+   "moneda": "USD",
+   "precio": 790000,
+   "historial": [
+    [
+     "2026-12-12",
+     790000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-59039674",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cadema",
+   "titulo": "Depto en Centro · Rómulo Noya al 800",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-de-3-ambientes-balcon-y-59039674.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Rómulo Noya al 800",
+   "lat": -34.09513225232761,
+   "lng": -59.02768312570935,
+   "m2": 64,
+   "moneda": "USD",
+   "precio": 75000,
+   "historial": [
+    [
+     "2026-12-12",
+     75000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-59946737",
+   "fuente": "Zonaprop",
+   "inmobiliaria": null,
+   "titulo": "Depto en Centro · 25 de Mayo 560",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-en-zarate-centro-zarate-g.-b.-59946737.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "25 de Mayo 560",
+   "lat": -34.10084595933314,
+   "lng": -59.029057662095376,
+   "m2": 70,
+   "moneda": "USD",
+   "precio": 82000,
+   "historial": [
+    [
+     "2026-12-12",
+     82000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-58878459",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Susana Aravena Propiedades",
+   "titulo": "Depto en Centro · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-en-zarate-centro-zarate-g.-b.-58878459.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": null,
+   "lat": -34.09953214540718,
+   "lng": -59.02347098912704,
+   "m2": 68,
+   "moneda": "USD",
+   "precio": 81000,
+   "historial": [
+    [
+     "2026-12-12",
+     81000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-59469820",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Keller Williams Pilar",
+   "titulo": "Depto en Zárate · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-3-ambientes-en-zarate-59469820.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": null,
+   "lat": -34.10510837792122,
+   "lng": -59.0326943973814,
+   "m2": 68,
+   "moneda": "USD",
+   "precio": 82000,
+   "historial": [
+    [
+     "2026-12-12",
+     82000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-19724049",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Crajevich Inmobiliaria",
+   "titulo": "Casa en Centro · Alem 650",
+   "link": "https://www.argenprop.com/casa-en-venta-en-zarate-4-ambientes--19724049",
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Alem 650",
+   "lat": -34.09688869224859,
+   "lng": -59.0270208196582,
+   "m2": 220,
+   "moneda": "USD",
+   "precio": 160000,
+   "historial": [
+    [
+     "2026-12-12",
+     160000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60145634",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Yacoub",
+   "titulo": "Casa en Zárate · Máximo Paz e/ B. de Irigoyen y Alberti",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-3-dorm.-1-bano-cochera-330-m-sup2-60145634.html",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Máximo Paz e/ B. de Irigoyen y Alberti",
+   "lat": -34.09923608854865,
+   "lng": -59.040995376400424,
+   "m2": 150,
+   "moneda": "USD",
+   "precio": 110000,
+   "historial": [
+    [
+     "2026-12-12",
+     110000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60903885",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Yacoub",
+   "titulo": "Depto en Centro · General Paz e/ Chacabuco y Maipú",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-2-dorm.-1-bano-60-m-sup2--60903885.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "General Paz e/ Chacabuco y Maipú",
+   "lat": -34.10152319064027,
+   "lng": -59.02835233029745,
+   "m2": 60,
+   "moneda": "USD",
+   "precio": 75000,
+   "historial": [
+    [
+     "2026-12-12",
+     75000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ML-F33",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Aldea Suiza · —",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Aldea Suiza",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 800,
+   "moneda": "USD",
+   "precio": 68000,
+   "historial": [
+    [
+     "2026-12-12",
+     68000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-60777905",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "RE/MAX Total Pilar",
+   "titulo": "Casa quinta en Escalada (La Candelaria) · Av. Argentina",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-venta-casa-qta-2-amb.-600-m-pileta-escalada-zarate-60777905.html",
+   "tipo": "Casa quinta",
+   "barrio": "Escalada (La Candelaria)",
+   "direccion": "Av. Argentina",
+   "lat": null,
+   "lng": null,
+   "m2": 78,
+   "moneda": "USD",
+   "precio": 85000,
+   "historial": [
+    [
+     "2026-12-12",
+     85000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-58035213",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cadema",
+   "titulo": "Depto en Paseo Gallesio · Paseo Gallesio",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-2-dorm.-con-balcon.-a-estrenar.-edificio-58035213.html",
+   "tipo": "Departamento",
+   "barrio": "Paseo Gallesio",
+   "direccion": "Paseo Gallesio",
+   "lat": -34.10027840010727,
+   "lng": -59.03128963077732,
+   "m2": 68,
+   "moneda": "USD",
+   "precio": 119500,
+   "historial": [
+    [
+     "2026-12-12",
+     119500
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-19724380",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Crajevich Inmobiliaria",
+   "titulo": "Depto en Centro · Pinto 700",
+   "link": "https://www.argenprop.com/departamento-en-venta-en-zarate-3-ambientes--19724380",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Pinto 700",
+   "lat": -34.09948682263698,
+   "lng": -59.02531550509194,
+   "m2": null,
+   "moneda": "USD",
+   "precio": 139000,
+   "historial": [
+    [
+     "2026-12-12",
+     139000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-19724409",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Crajevich Inmobiliaria",
+   "titulo": "Casa en Zárate · French 651",
+   "link": "https://www.argenprop.com/casa-en-venta-en-zarate-4-ambientes--19724409",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "French 651",
+   "lat": -34.10074904997807,
+   "lng": -59.03720372805018,
+   "m2": 165,
+   "moneda": "USD",
+   "precio": 195000,
+   "historial": [
+    [
+     "2026-12-12",
+     195000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-58084585",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Bartolomé De La Fuente",
+   "titulo": "Casa en Estancia El Aduar (Atucha) · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-de-chacra-en-estancia-el-aduar-58084585.html",
+   "tipo": "Casa",
+   "barrio": "Estancia El Aduar (Atucha)",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 98,
+   "moneda": "USD",
+   "precio": 198000,
+   "historial": [
+    [
+     "2026-12-12",
+     198000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-59306419",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Piccioni Inmobiliaria",
+   "titulo": "Casa en Chacras del Paraná · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-chacras-del-parana-4-ambientes-lote-de-59306419.html",
+   "tipo": "Casa",
+   "barrio": "Chacras del Paraná",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 5000,
+   "moneda": "USD",
+   "precio": 250000,
+   "historial": [
+    [
+     "2026-12-12",
+     250000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ML-F40",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": "Remax Premium",
+   "titulo": "Casa en Centro · Leandro N. Alem 400",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Leandro N. Alem 400",
+   "lat": -34.095644964147816,
+   "lng": -59.02440804453017,
+   "m2": 205,
+   "moneda": "USD",
+   "precio": 280000,
+   "historial": [
+    [
+     "2026-12-12",
+     280000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-60794808",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Bartolomé De La Fuente",
+   "titulo": "Casa en Estancia El Aduar · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-el-aduar-60794808.html",
+   "tipo": "Casa",
+   "barrio": "Estancia El Aduar",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 250,
+   "moneda": "USD",
+   "precio": 340000,
+   "historial": [
+    [
+     "2026-12-12",
+     340000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-59073471",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Bartolomé De La Fuente",
+   "titulo": "Casa en Chacras del Paraná · Camino Baradero km 108",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-chacras-del-parana-59073471.html",
+   "tipo": "Casa",
+   "barrio": "Chacras del Paraná",
+   "direccion": "Camino Baradero km 108",
+   "lat": null,
+   "lng": null,
+   "m2": 500,
+   "moneda": "USD",
+   "precio": 410000,
+   "historial": [
+    [
+     "2026-12-12",
+     410000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-56536250",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Bartolomé De La Fuente",
+   "titulo": "Casa en Chacras del Paraná · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-hermosa-casa-en-chacras-del-parana-club-de-campo-56536250.html",
+   "tipo": "Casa",
+   "barrio": "Chacras del Paraná",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 310,
+   "moneda": "USD",
+   "precio": 430000,
+   "historial": [
+    [
+     "2026-12-12",
+     430000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-59152439",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cadema S.A.",
+   "titulo": "Casa en Villa Massoni · French al 800",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-de-3-dorm.-patio-con-parrilla.-cochera.-59152439.html",
+   "tipo": "Casa",
+   "barrio": "Villa Massoni",
+   "direccion": "French al 800",
+   "lat": -34.09153542093567,
+   "lng": -59.03655345773845,
+   "m2": 140,
+   "moneda": "USD",
+   "precio": 98000,
+   "historial": [
+    [
+     "2026-12-12",
+     98000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-19082906",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Cadema",
+   "titulo": "Casa en Villa Massoni · Güemes 1351",
+   "link": "https://www.argenprop.com/casa-en-venta-en-zarate-5-ambientes--19082906",
+   "tipo": "Casa",
+   "barrio": "Villa Massoni",
+   "direccion": "Güemes 1351",
+   "lat": -34.08984882097713,
+   "lng": -59.03474917502656,
+   "m2": 165,
+   "moneda": "USD",
+   "precio": 115000,
+   "historial": [
+    [
+     "2026-12-12",
+     115000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-54021053",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Mangiantini",
+   "titulo": "Casa en Solares del Carmen · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-solares-del-carmen-54021053.html",
+   "tipo": "Casa",
+   "barrio": "Solares del Carmen",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 153,
+   "moneda": "USD",
+   "precio": 158000,
+   "historial": [
+    [
+     "2026-12-12",
+     158000
+    ]
+   ],
+   "ultima_vez": "2026-12-23"
+  },
+  {
+   "id": "AP-19653046",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Lucila Tapia Propiedades",
+   "titulo": "Casa en Estancia Smithfield · —",
+   "link": "https://www.argenprop.com/casa-en-venta-en-smithfield-5-ambientes--19653046",
+   "tipo": "Casa",
+   "barrio": "Estancia Smithfield",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 275,
+   "moneda": "USD",
+   "precio": 295000,
+   "historial": [
+    [
+     "2026-12-12",
+     295000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-58621921",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cadema",
+   "titulo": "Depto en Centro · 19 de Marzo 877",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-en-zarate-calle-19-de-marzo-de-1-58621921.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "19 de Marzo 877",
+   "lat": -34.096164437684486,
+   "lng": -59.02769649788088,
+   "m2": 52,
+   "moneda": "USD",
+   "precio": 74900,
+   "historial": [
+    [
+     "2026-12-12",
+     74900
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-56822077",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Mangiantini",
+   "titulo": "Casa en Zárate residencial · Chacabuco 266",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-en-barrio-residencial-de-zarate-56822077.html",
+   "tipo": "Casa",
+   "barrio": "Zárate residencial",
+   "direccion": "Chacabuco 266",
+   "lat": -34.094118950915046,
+   "lng": -59.03229160533047,
+   "m2": 270,
+   "moneda": "USD",
+   "precio": null,
+   "historial": [
+    [
+     "2026-12-12",
+     null
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-59951307",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Yacoub",
+   "titulo": "Casa en Náutico Talavera · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-1-dormitorio-1-bano-1.000-m-sup2--59951307.html",
+   "tipo": "Casa",
+   "barrio": "Náutico Talavera",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 60,
+   "moneda": "USD",
+   "precio": 20000,
+   "historial": [
+    [
+     "2026-12-12",
+     20000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ML-F51",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Zárate · Marcos Sastre",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Marcos Sastre",
+   "lat": -34.10131003485144,
+   "lng": -59.029885745126954,
+   "m2": 195,
+   "moneda": "USD",
+   "precio": 48000,
+   "historial": [
+    [
+     "2026-12-12",
+     48000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-60604772",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Depto en Centro · San Martín al 400",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-san-martin-400-60604772.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "San Martín al 400",
+   "lat": -34.10078412372272,
+   "lng": -59.026088295196196,
+   "m2": 33,
+   "moneda": "USD",
+   "precio": 48000,
+   "historial": [
+    [
+     "2026-12-12",
+     48000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60001163",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Coldwell Banker Lion Team",
+   "titulo": "Depto en Centro · San Martín al 400",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-monoambiente-en-centro-zarate-60001163.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "San Martín al 400",
+   "lat": -34.10168634194362,
+   "lng": -59.024654273147725,
+   "m2": 30,
+   "moneda": "USD",
+   "precio": 48000,
+   "historial": [
+    [
+     "2026-12-12",
+     48000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60669750",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Casa en Centro · Avellaneda al 100",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-avellaneda-al-100-60669750.html",
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Avellaneda al 100",
+   "lat": -34.0958834330703,
+   "lng": -59.02541579247779,
+   "m2": 58,
+   "moneda": "USD",
+   "precio": 49800,
+   "historial": [
+    [
+     "2026-12-12",
+     49800
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-60908758",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "RE/MAX Origen",
+   "titulo": "Casa en Lima (B° Luz y Fuerza) · Cno. Provincial",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-barrio-luz-y-fuerza-lima-60908758.html",
+   "tipo": "Casa",
+   "barrio": "Lima (B° Luz y Fuerza)",
+   "direccion": "Cno. Provincial",
+   "lat": null,
+   "lng": null,
+   "m2": 63,
+   "moneda": "USD",
+   "precio": 60000,
+   "historial": [
+    [
+     "2026-12-12",
+     60000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-59792880",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Yacoub",
+   "titulo": "Casa en Lima · Diagonal Morgan y 50",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-3-dorm.-2-banos-lima-59792880.html",
+   "tipo": "Casa",
+   "barrio": "Lima",
+   "direccion": "Diagonal Morgan y 50",
+   "lat": null,
+   "lng": null,
+   "m2": 136,
+   "moneda": "USD",
+   "precio": 60000,
+   "historial": [
+    [
+     "2026-12-12",
+     60000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60151238",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Chambouleyron",
+   "titulo": "Depto en Zárate · Andrade 431",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-depto-2-amb.-andrade-431-60151238.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Andrade 431",
+   "lat": -34.104872344580215,
+   "lng": -59.02800733342128,
+   "m2": 38,
+   "moneda": "USD",
+   "precio": 60000,
+   "historial": [
+    [
+     "2026-12-12",
+     60000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-57892890",
+   "fuente": "Zonaprop",
+   "inmobiliaria": null,
+   "titulo": "Depto en Zárate Chico (río) · Costanera Luis Rocha 1800",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-monoambiente-en-venta-en-zarate-g.-b.-a.-57892890.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate Chico (río)",
+   "direccion": "Costanera Luis Rocha 1800",
+   "lat": -34.091218818534905,
+   "lng": -59.01762252049158,
+   "m2": 42,
+   "moneda": "USD",
+   "precio": 62000,
+   "historial": [
+    [
+     "2026-12-12",
+     62000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-19724182",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Crajevich Inmobiliaria",
+   "titulo": "Casa en Centro · Alem 445",
+   "link": "https://www.argenprop.com/casa-en-venta-en-zarate-2-ambientes--19724182",
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Alem 445",
+   "lat": -34.09736083836574,
+   "lng": -59.02635035734959,
+   "m2": null,
+   "moneda": "USD",
+   "precio": 65000,
+   "historial": [
+    [
+     "2026-12-12",
+     65000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-55695714",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cadema",
+   "titulo": "Depto en Zárate · Av. Gallesio 55",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-1-dormitorio.-a-estrenar.-edificio-55695714.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Av. Gallesio 55",
+   "lat": -34.0945605155118,
+   "lng": -59.026885102478275,
+   "m2": 48,
+   "moneda": "USD",
+   "precio": 70000,
+   "historial": [
+    [
+     "2026-12-12",
+     70000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60690325",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Keller Williams Pilar",
+   "titulo": "Casa en Villa Massoni · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-3-dorm.-con-cochera-y-parrilla-villa-60690325.html",
+   "tipo": "Casa",
+   "barrio": "Villa Massoni",
+   "direccion": null,
+   "lat": -34.09015540997549,
+   "lng": -59.03601508676715,
+   "m2": 83,
+   "moneda": "USD",
+   "precio": 79000,
+   "historial": [
+    [
+     "2026-12-12",
+     79000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-60917731",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "RE/MAX",
+   "titulo": "Depto en Centro · Leandro N. Alem 700",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-depto-2-amb-c-cochera-zarate-financiacion!-60917731.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Leandro N. Alem 700",
+   "lat": -34.096822969163775,
+   "lng": -59.02205523248427,
+   "m2": 41,
+   "moneda": "USD",
+   "precio": 80000,
+   "historial": [
+    [
+     "2026-12-12",
+     80000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60604778",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Casa en Zárate · Soler esq. V. Alsina",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-zarate-60604778.html",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Soler esq. V. Alsina",
+   "lat": -34.09484920341425,
+   "lng": -59.03744647148649,
+   "m2": 158,
+   "moneda": "USD",
+   "precio": 85000,
+   "historial": [
+    [
+     "2026-12-12",
+     85000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-52409531",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Zenthes S.A.",
+   "titulo": "Casa en Paseo Gallesio · Gallesio y Ameghino",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-esquina-gallesio-ameghino-52409531.html",
+   "tipo": "Casa",
+   "barrio": "Paseo Gallesio",
+   "direccion": "Gallesio y Ameghino",
+   "lat": -34.10145683423021,
+   "lng": -59.030325389136465,
+   "m2": 200,
+   "moneda": "USD",
+   "precio": 90000,
+   "historial": [
+    [
+     "2026-12-12",
+     90000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ML-F68",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Barrio Saavedra · —",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Barrio Saavedra",
+   "direccion": null,
+   "lat": -34.10313064656689,
+   "lng": -59.03860080527528,
+   "m2": 105,
+   "moneda": "USD",
+   "precio": 90000,
+   "historial": [
+    [
+     "2026-12-12",
+     90000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-54225420",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Mangiantini",
+   "titulo": "Casa en La Campiña 1 · De La Riestra 400",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-la-campina-1-zarate-54225420.html",
+   "tipo": "Casa",
+   "barrio": "La Campiña 1",
+   "direccion": "De La Riestra 400",
+   "lat": null,
+   "lng": null,
+   "m2": 120,
+   "moneda": "USD",
+   "precio": 105000,
+   "historial": [
+    [
+     "2026-12-12",
+     105000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ML-F71",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Centro · Leandro N. Alem 600",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Leandro N. Alem 600",
+   "lat": -34.100655612968744,
+   "lng": -59.02906323364415,
+   "m2": 121,
+   "moneda": "USD",
+   "precio": 109990,
+   "historial": [
+    [
+     "2026-12-12",
+     109990
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-60604724",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Casa en Zárate · Castelli al 1800",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-zarate-60604724.html",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Castelli al 1800",
+   "lat": -34.1070567292907,
+   "lng": -59.029708272184436,
+   "m2": 101,
+   "moneda": "USD",
+   "precio": 110000,
+   "historial": [
+    [
+     "2026-12-12",
+     110000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-59439917",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Keller Williams Pilar",
+   "titulo": "Casa en Los Ceibos · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-6-ambientes-con-pileta-en-barrio-los-59439917.html",
+   "tipo": "Casa",
+   "barrio": "Los Ceibos",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 115,
+   "moneda": "USD",
+   "precio": 110000,
+   "historial": [
+    [
+     "2026-12-12",
+     110000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-55244966",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Soldati",
+   "titulo": "Casa en Barrio San Jacinto · Av. Rafael Pividal al 600",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-barrio-san-jacinto-55244966.html",
+   "tipo": "Casa",
+   "barrio": "Barrio San Jacinto",
+   "direccion": "Av. Rafael Pividal al 600",
+   "lat": null,
+   "lng": null,
+   "m2": 327,
+   "moneda": "USD",
+   "precio": 120000,
+   "historial": [
+    [
+     "2026-12-12",
+     120000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-60719238",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Casa en Villa Massoni · Soler 450",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta.-3-dorm.-patio-y-garage-60719238.html",
+   "tipo": "Casa",
+   "barrio": "Villa Massoni",
+   "direccion": "Soler 450",
+   "lat": -34.092223958667894,
+   "lng": -59.03851431099782,
+   "m2": 147,
+   "moneda": "USD",
+   "precio": 130000,
+   "historial": [
+    [
+     "2026-12-12",
+     130000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ML-F77",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Zárate · Pellegrini al 1800",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Pellegrini al 1800",
+   "lat": -34.10174480474987,
+   "lng": -59.02805724841398,
+   "m2": null,
+   "moneda": "USD",
+   "precio": 135000,
+   "historial": [
+    [
+     "2026-12-12",
+     135000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-59679284",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "BBR",
+   "titulo": "Depto en Zárate · 19 de Marzo al 400",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-zarate-59679284.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "19 de Marzo al 400",
+   "lat": -34.1067106991808,
+   "lng": -59.03481300158481,
+   "m2": 75,
+   "moneda": "USD",
+   "precio": 135000,
+   "historial": [
+    [
+     "2026-12-12",
+     135000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60768256",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "RE/MAX Class II",
+   "titulo": "Casa en El Casco Country Club · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-venta-casa-3-amb-con-parque-cc-el-casco-zarate-60768256.html",
+   "tipo": "Casa",
+   "barrio": "El Casco Country Club",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 122,
+   "moneda": "USD",
+   "precio": 143000,
+   "historial": [
+    [
+     "2026-12-12",
+     143000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F80",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Zárate · Perú al 700",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Perú al 700",
+   "lat": -34.0992089614537,
+   "lng": -59.027865858776934,
+   "m2": 225,
+   "moneda": "USD",
+   "precio": 145000,
+   "historial": [
+    [
+     "2026-12-12",
+     145000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-59283919",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cadema S.A.",
+   "titulo": "Casa en Centro · San Martín al 800",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-gran-casa-en-venta-de-7-ambientes-patio-y-terraza.-59283919.html",
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "San Martín al 800",
+   "lat": -34.09544576129731,
+   "lng": -59.02308812424241,
+   "m2": 170,
+   "moneda": "USD",
+   "precio": 147000,
+   "historial": [
+    [
+     "2026-12-12",
+     147000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60121524",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Golden Haus",
+   "titulo": "Depto en Zárate Chico (río) · Costanera Luis Rocha 1800",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-zarate-con-cochera-full-amenities-60121524.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate Chico (río)",
+   "direccion": "Costanera Luis Rocha 1800",
+   "lat": -34.09288631574194,
+   "lng": -59.01833881393115,
+   "m2": 86,
+   "moneda": "USD",
+   "precio": 160000,
+   "historial": [
+    [
+     "2026-12-12",
+     160000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-59721503",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Zampone Propiedades",
+   "titulo": "Casa en El Aduar (Puerto Panal) · Ruta 9 km 115",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-venta-casa-en-estancia-el-aduar-puerto-panal-zarate-59721503.html",
+   "tipo": "Casa",
+   "barrio": "El Aduar (Puerto Panal)",
+   "direccion": "Ruta 9 km 115",
+   "lat": null,
+   "lng": null,
+   "m2": 177,
+   "moneda": "USD",
+   "precio": 170000,
+   "historial": [
+    [
+     "2026-12-12",
+     170000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-19723996",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Crajevich Inmobiliaria",
+   "titulo": "Casa en Zárate · French 600",
+   "link": "https://www.argenprop.com/casa-en-venta-en-zarate-3-ambientes--19723996",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "French 600",
+   "lat": -34.102259661354694,
+   "lng": -59.02785291476483,
+   "m2": 90,
+   "moneda": "USD",
+   "precio": 170000,
+   "historial": [
+    [
+     "2026-12-12",
+     170000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-58957546",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "García Matera",
+   "titulo": "Depto en Zárate Chico (río) · Costanera Luis Rocha 1800",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-al-rio-en-zarate-58957546.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate Chico (río)",
+   "direccion": "Costanera Luis Rocha 1800",
+   "lat": -34.09016907518414,
+   "lng": -59.019396316376834,
+   "m2": 65,
+   "moneda": "USD",
+   "precio": 178000,
+   "historial": [
+    [
+     "2026-12-12",
+     178000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-56614911",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Diego Pablo Novello",
+   "titulo": "Depto en Zárate Chico (río) · Costanera Luis Rocha 1859",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-zarate-venta-56614911.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate Chico (río)",
+   "direccion": "Costanera Luis Rocha 1859",
+   "lat": -34.09329512908604,
+   "lng": -59.019072172532724,
+   "m2": 86,
+   "moneda": "USD",
+   "precio": 178553,
+   "historial": [
+    [
+     "2026-12-12",
+     178553
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-17691914",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Keller Williams",
+   "titulo": "Casa en La Florida · —",
+   "link": "https://www.argenprop.com/casa-en-venta-en-la-florida-zarate-5-ambientes--17691914",
+   "tipo": "Casa",
+   "barrio": "La Florida",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 172,
+   "moneda": "USD",
+   "precio": 179000,
+   "historial": [
+    [
+     "2026-12-12",
+     179000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-20386322",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Mangiantini",
+   "titulo": "Casa en Centro · Suipacha 600",
+   "link": "https://www.argenprop.com/casa-en-venta-en-zarate-3-ambientes--20386322",
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Suipacha 600",
+   "lat": -34.10013331133055,
+   "lng": -59.026120298157274,
+   "m2": 262,
+   "moneda": "USD",
+   "precio": 180000,
+   "historial": [
+    [
+     "2026-12-12",
+     180000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-55714936",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Keller Williams San Isidro",
+   "titulo": "Casa en El Aduar · El Aduar 160",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-2-dorm.-en-el-aduar-55714936.html",
+   "tipo": "Casa",
+   "barrio": "El Aduar",
+   "direccion": "El Aduar 160",
+   "lat": null,
+   "lng": null,
+   "m2": 94,
+   "moneda": "USD",
+   "precio": 198000,
+   "historial": [
+    [
+     "2026-12-12",
+     198000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "AP-20855741",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Lucila Tapia Propiedades",
+   "titulo": "Casa en Zárate · Belgrano 1672",
+   "link": "https://www.argenprop.com/casa-en-venta-en-zarate-4-ambientes--20855741",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Belgrano 1672",
+   "lat": -34.09857402394029,
+   "lng": -59.037796054091224,
+   "m2": 200,
+   "moneda": "USD",
+   "precio": 198000,
+   "historial": [
+    [
+     "2026-12-12",
+     198000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60604735",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Casa en Estancia Smithfield · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-en-barrio-estancia-smithfield-sobre-60604735.html",
+   "tipo": "Casa",
+   "barrio": "Estancia Smithfield",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": null,
+   "moneda": "USD",
+   "precio": 230000,
+   "historial": [
+    [
+     "2026-12-12",
+     230000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60797356",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Casa en Altos del Casco · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-en-altos-del-casco-60797356.html",
+   "tipo": "Casa",
+   "barrio": "Altos del Casco",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 160,
+   "moneda": "USD",
+   "precio": 250000,
+   "historial": [
+    [
+     "2026-12-12",
+     250000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60914911",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Yacoub",
+   "titulo": "Casa en Zárate · Av. Gral. Lavalle y Larrea",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-3-dorm.-2-banos-393-m-sup2--zarate-60914911.html",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Av. Gral. Lavalle y Larrea",
+   "lat": -34.10793450234584,
+   "lng": -59.035296855982,
+   "m2": 207,
+   "moneda": "USD",
+   "precio": 250000,
+   "historial": [
+    [
+     "2026-12-12",
+     250000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-55835838",
+   "fuente": "Zonaprop",
+   "inmobiliaria": null,
+   "titulo": "Casa en Estancia Smithfield · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-estancia-smithfield-55835838.html",
+   "tipo": "Casa",
+   "barrio": "Estancia Smithfield",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 235,
+   "moneda": "USD",
+   "precio": 250000,
+   "historial": [
+    [
+     "2026-12-12",
+     250000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-58831040",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Bartolomé De La Fuente",
+   "titulo": "Casa en Chacras del Paraná · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-chacras-del-parana-58831040.html",
+   "tipo": "Casa",
+   "barrio": "Chacras del Paraná",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 250,
+   "moneda": "USD",
+   "precio": 260000,
+   "historial": [
+    [
+     "2026-12-12",
+     260000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-58390109",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Chambouleyron",
+   "titulo": "Depto en Centro · Belgrano 207",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-semipiso-en-belgrano-207-zarate-58390109.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Belgrano 207",
+   "lat": -34.09904597141684,
+   "lng": -59.02546927021035,
+   "m2": 126,
+   "moneda": "USD",
+   "precio": 284000,
+   "historial": [
+    [
+     "2026-12-12",
+     284000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-49250645",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Mangiantini",
+   "titulo": "Casa en Country El Casco · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-country-el-casco-zarate-49250645.html",
+   "tipo": "Casa",
+   "barrio": "Country El Casco",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 180,
+   "moneda": "USD",
+   "precio": 300000,
+   "historial": [
+    [
+     "2026-12-12",
+     300000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-57759814",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Mangiantini",
+   "titulo": "Casa en Estancia Smithfield · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-en-zarate-57759814.html",
+   "tipo": "Casa",
+   "barrio": "Estancia Smithfield",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 245,
+   "moneda": "USD",
+   "precio": 320000,
+   "historial": [
+    [
+     "2026-12-12",
+     320000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-60164750",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Pallarols Santander",
+   "titulo": "Casa en Estancia El Aduar · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-venta-casa-en-estancia-el-aduar-60164750.html",
+   "tipo": "Casa",
+   "barrio": "Estancia El Aduar",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 140,
+   "moneda": "USD",
+   "precio": 350000,
+   "historial": [
+    [
+     "2026-12-12",
+     350000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60697257",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "RE/MAX Encore",
+   "titulo": "Casa en El Aduar · Ruta 9",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-el-aduar-casa-4-amb-dep-pileta-zarate-60697257.html",
+   "tipo": "Casa",
+   "barrio": "El Aduar",
+   "direccion": "Ruta 9",
+   "lat": null,
+   "lng": null,
+   "m2": 325,
+   "moneda": "USD",
+   "precio": 350000,
+   "historial": [
+    [
+     "2026-12-12",
+     350000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-58909166",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Keller Williams San Isidro",
+   "titulo": "Casa en Estancia El Aduar · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-4-dorm.-en-el-aduar-con-balcon-58909166.html",
+   "tipo": "Casa",
+   "barrio": "Estancia El Aduar",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 252,
+   "moneda": "USD",
+   "precio": 385000,
+   "historial": [
+    [
+     "2026-12-12",
+     385000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ZP-58520411",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Toribio Achaval",
+   "titulo": "Casa en Puerto Panal · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-zarate-chacra-puerto-panal-4-dorm.-2-7-ha-excelente-58520411.html",
+   "tipo": "Casa",
+   "barrio": "Puerto Panal",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 314,
+   "moneda": "USD",
+   "precio": 600000,
+   "historial": [
+    [
+     "2026-12-12",
+     600000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60849407",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Coldwell Banker",
+   "titulo": "Casa en Chacras del Paraná · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-venta-chacra-barrio-chacras-del-parana-60849407.html",
+   "tipo": "Casa",
+   "barrio": "Chacras del Paraná",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 382,
+   "moneda": "USD",
+   "precio": 625000,
+   "historial": [
+    [
+     "2026-12-12",
+     625000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-58868886",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "L.M. Elizalde",
+   "titulo": "Casa en Puerto Panal · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-chacra-en-puerto-panal-con-establo-propio-y-amarra-58868886.html",
+   "tipo": "Casa",
+   "barrio": "Puerto Panal",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 405,
+   "moneda": "USD",
+   "precio": 630000,
+   "historial": [
+    [
+     "2026-12-12",
+     630000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-43894339",
+   "fuente": "Zonaprop",
+   "inmobiliaria": null,
+   "titulo": "Casa en Chacras del Paraná · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-barrio-cerrado-chacras-del-parana-casa-venta-usd-43894339.html",
+   "tipo": "Casa",
+   "barrio": "Chacras del Paraná",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 942,
+   "moneda": "USD",
+   "precio": 1180000,
+   "historial": [
+    [
+     "2026-12-12",
+     1180000
+    ]
+   ],
+   "ultima_vez": "2026-12-14"
+  },
+  {
+   "id": "ZP-60150011",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Pallarols Santander",
+   "titulo": "Casa en Estancia El Aduar · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-venta-casa-en-estancia-el-aduar-60150011.html",
+   "tipo": "Casa",
+   "barrio": "Estancia El Aduar",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 140,
+   "moneda": "USD",
+   "precio": 350000,
+   "historial": [
+    [
+     "2026-12-13",
+     350000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-59338717",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Migale Barre Propiedades",
+   "titulo": "Casa en Lima · Lima Zárate 111",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-oportunidad-lima-zarate-salon-de-eventos-restauran-59338717.html",
+   "tipo": "Casa",
+   "barrio": "Lima",
+   "direccion": "Lima Zárate 111",
+   "lat": null,
+   "lng": null,
+   "m2": 400,
+   "moneda": "USD",
+   "precio": 500000,
+   "historial": [
+    [
+     "2026-12-13",
+     500000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60428420",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Chambouleyron",
+   "titulo": "Casa en Estancia Smithfield · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-venta-casa-en-estancia-smithfield-zarate-60428420.html",
+   "tipo": "Casa",
+   "barrio": "Estancia Smithfield",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 354,
+   "moneda": "USD",
+   "precio": 438000,
+   "historial": [
+    [
+     "2026-12-13",
+     438000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-59922029",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Mariano Rapisardi (Soluciones Inmobiliarias)",
+   "titulo": "Casa en Estancia El Aduar · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-chacra-estancia-el-aduar-2-lotes-casa-sobre-barranca-59922029.html",
+   "tipo": "Casa",
+   "barrio": "Estancia El Aduar",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 300,
+   "moneda": "USD",
+   "precio": 640000,
+   "historial": [
+    [
+     "2026-12-13",
+     640000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-58273141",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cadema S.A.",
+   "titulo": "Casa en El Amparo (Escalada) · Barrio El Amparo, lote 77",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-de-2-dorm.-apta-credito.-700-m-sup2-.-58273141.html",
+   "tipo": "Casa",
+   "barrio": "El Amparo (Escalada)",
+   "direccion": "Barrio El Amparo, lote 77",
+   "lat": null,
+   "lng": null,
+   "m2": 91,
+   "moneda": "USD",
+   "precio": 105000,
+   "historial": [
+    [
+     "2026-12-13",
+     105000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-55386767",
+   "fuente": "Zonaprop",
+   "inmobiliaria": null,
+   "titulo": "Casa en Estancia Smithfield · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-alquiler-estancia-smithfield-zarate-55386767.html",
+   "tipo": "Casa",
+   "barrio": "Estancia Smithfield",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 267,
+   "moneda": "USD",
+   "precio": 350000,
+   "historial": [
+    [
+     "2026-12-13",
+     350000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "AP-18560550",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Mangiantini",
+   "titulo": "Casa en Zárate residencial · Chacabuco 200",
+   "link": "https://www.argenprop.com/casa-en-venta-en-zarate-4-ambientes--18560550",
+   "tipo": "Casa",
+   "barrio": "Zárate residencial",
+   "direccion": "Chacabuco 200",
+   "lat": -34.094281412446854,
+   "lng": -59.02885703805718,
+   "m2": 270,
+   "moneda": "USD",
+   "precio": null,
+   "historial": [
+    [
+     "2026-12-13",
+     null
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-19209790",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Vidaechea Propiedades",
+   "titulo": "Casa en Smithfield · Brown 2200",
+   "link": "https://www.argenprop.com/casa-en-venta-en-smithfield-1-ambiente--19209790",
+   "tipo": "Casa",
+   "barrio": "Smithfield",
+   "direccion": "Brown 2200",
+   "lat": null,
+   "lng": null,
+   "m2": null,
+   "moneda": "USD",
+   "precio": null,
+   "historial": [
+    [
+     "2026-12-13",
+     null
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ML-F117",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": "Dueño directo",
+   "titulo": "Casa en Zárate · C. España 5400-5700",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "C. España 5400-5700",
+   "lat": -34.09975213707087,
+   "lng": -59.032118516009454,
+   "m2": 110,
+   "moneda": "USD",
+   "precio": 100000,
+   "historial": [
+    [
+     "2026-12-13",
+     100000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F118",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Centro · Independencia 1350",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Independencia 1350",
+   "lat": -34.0965903993404,
+   "lng": -59.02956805685421,
+   "m2": 400,
+   "moneda": "USD",
+   "precio": 450000,
+   "historial": [
+    [
+     "2026-12-13",
+     450000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F119",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Centro · Pellegrini y San Martín",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Pellegrini y San Martín",
+   "lat": -34.094803735919534,
+   "lng": -59.02376024407435,
+   "m2": 415,
+   "moneda": "USD",
+   "precio": 92000,
+   "historial": [
+    [
+     "2026-12-13",
+     92000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F120",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Zárate · Quirno al 1300",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Quirno al 1300",
+   "lat": -34.09400778905385,
+   "lng": -59.029234030060856,
+   "m2": null,
+   "moneda": "USD",
+   "precio": 198500,
+   "historial": [
+    [
+     "2026-12-13",
+     198500
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F121",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Zárate · Gral. Pinto 1356",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Gral. Pinto 1356",
+   "lat": -34.10172193748974,
+   "lng": -59.03561633868287,
+   "m2": null,
+   "moneda": "USD",
+   "precio": 172000,
+   "historial": [
+    [
+     "2026-12-13",
+     172000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F122",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Zárate · Alberti 4900",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Alberti 4900",
+   "lat": -34.106343406500635,
+   "lng": -59.03185136694903,
+   "m2": 60,
+   "moneda": "USD",
+   "precio": 42000,
+   "historial": [
+    [
+     "2026-12-13",
+     42000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F123",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Zárate · Islas Malvinas al 1800",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Islas Malvinas al 1800",
+   "lat": -34.1070040348541,
+   "lng": -59.04092243814651,
+   "m2": 70,
+   "moneda": "USD",
+   "precio": 40000,
+   "historial": [
+    [
+     "2026-12-13",
+     40000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F124",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Zárate · Rawson al 400",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Rawson al 400",
+   "lat": -34.104659789032866,
+   "lng": -59.039403148995646,
+   "m2": 139,
+   "moneda": "USD",
+   "precio": 145000,
+   "historial": [
+    [
+     "2026-12-13",
+     145000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F125",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Zárate · Alem al 1900",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Alem al 1900",
+   "lat": -34.102559141564285,
+   "lng": -59.041158790337754,
+   "m2": 298,
+   "moneda": "USD",
+   "precio": 153000,
+   "historial": [
+    [
+     "2026-12-13",
+     153000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F126",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Zárate · Calle 86 600",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Calle 86 600",
+   "lat": -34.10799626748958,
+   "lng": -59.03957976108353,
+   "m2": 140,
+   "moneda": "USD",
+   "precio": 85000,
+   "historial": [
+    [
+     "2026-12-13",
+     85000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F127",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Centro · General Paz al 600",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "General Paz al 600",
+   "lat": -34.10118828505582,
+   "lng": -59.02709112062373,
+   "m2": 81,
+   "moneda": "USD",
+   "precio": 87500,
+   "historial": [
+    [
+     "2026-12-13",
+     87500
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F128",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Centro · 25 de Mayo e Independencia",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "25 de Mayo e Independencia",
+   "lat": -34.101795992906666,
+   "lng": -59.023005340981015,
+   "m2": 233,
+   "moneda": "USD",
+   "precio": 174000,
+   "historial": [
+    [
+     "2026-12-13",
+     174000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F129",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Centro · Alem al 200",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Alem al 200",
+   "lat": -34.09708744809769,
+   "lng": -59.02881159611736,
+   "m2": null,
+   "moneda": "USD",
+   "precio": 120000,
+   "historial": [
+    [
+     "2026-12-13",
+     120000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F130",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Los Ceibos · —",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Los Ceibos",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": null,
+   "moneda": "USD",
+   "precio": 125000,
+   "historial": [
+    [
+     "2026-12-13",
+     125000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F131",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Estancia El Aduar · —",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Estancia El Aduar",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 600,
+   "moneda": "USD",
+   "precio": 750000,
+   "historial": [
+    [
+     "2026-12-13",
+     750000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F132",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Puerto del Sol · Puerto del Sol",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Puerto del Sol",
+   "direccion": "Puerto del Sol",
+   "lat": null,
+   "lng": null,
+   "m2": null,
+   "moneda": "USD",
+   "precio": 60000,
+   "historial": [
+    [
+     "2026-12-13",
+     60000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F133",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Casa en Escalada · —",
+   "link": null,
+   "tipo": "Casa",
+   "barrio": "Escalada",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": null,
+   "moneda": "USD",
+   "precio": 95000,
+   "historial": [
+    [
+     "2026-12-13",
+     95000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F134",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Depto en Centro · Ituzaingó 665",
+   "link": null,
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Ituzaingó 665",
+   "lat": -34.098477564334864,
+   "lng": -59.02280923068173,
+   "m2": 48,
+   "moneda": "USD",
+   "precio": 105000,
+   "historial": [
+    [
+     "2026-12-13",
+     105000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F135",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Depto en Zárate · Justa Lima 1426",
+   "link": null,
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Justa Lima 1426",
+   "lat": -34.10577981361727,
+   "lng": -59.02973680101845,
+   "m2": 42,
+   "moneda": "USD",
+   "precio": 45000,
+   "historial": [
+    [
+     "2026-12-13",
+     45000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F136",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Depto en Centro · Ituzaingó 333",
+   "link": null,
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Ituzaingó 333",
+   "lat": -34.09648361263744,
+   "lng": -59.02924122309881,
+   "m2": 62,
+   "moneda": "USD",
+   "precio": 130000,
+   "historial": [
+    [
+     "2026-12-13",
+     130000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F137",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Depto en Centro · San Martín 458",
+   "link": null,
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "San Martín 458",
+   "lat": -34.09844799303069,
+   "lng": -59.023491805696175,
+   "m2": 45,
+   "moneda": "USD",
+   "precio": 70000,
+   "historial": [
+    [
+     "2026-12-13",
+     70000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F138",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Depto en Zárate · Conesa 715",
+   "link": null,
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Conesa 715",
+   "lat": -34.095290835843635,
+   "lng": -59.032572116348376,
+   "m2": 54,
+   "moneda": "USD",
+   "precio": 95000,
+   "historial": [
+    [
+     "2026-12-13",
+     95000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F139",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Depto en Zárate · Sargento Cabral y Ruta 9",
+   "link": null,
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Sargento Cabral y Ruta 9",
+   "lat": -34.10478887173563,
+   "lng": -59.03005056074011,
+   "m2": 70,
+   "moneda": "USD",
+   "precio": 69000,
+   "historial": [
+    [
+     "2026-12-13",
+     69000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "ML-F140",
+   "fuente": "MercadoLibre",
+   "inmobiliaria": null,
+   "titulo": "Depto en Centro · 19 de Marzo al 800",
+   "link": null,
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "19 de Marzo al 800",
+   "lat": -34.09978456979552,
+   "lng": -59.02250780583593,
+   "m2": 47,
+   "moneda": "USD",
+   "precio": 95000,
+   "historial": [
+    [
+     "2026-12-13",
+     95000
+    ]
+   ],
+   "ultima_vez": "2026-12-13"
+  },
+  {
+   "id": "AP-20863625",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Aitor Demarco Inmuebles",
+   "titulo": "Casa en Country El Casco · —",
+   "link": "https://www.argenprop.com/casa-en-venta-en-el-casco-country-4-ambientes--20863625",
+   "tipo": "Casa",
+   "barrio": "Country El Casco",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 300,
+   "moneda": "USD",
+   "precio": 205000,
+   "historial": [
+    [
+     "2026-12-14",
+     205000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-20459283",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Toribio Achaval",
+   "titulo": "Casa en La Florida · —",
+   "link": "https://www.argenprop.com/casa-en-venta-en-la-florida-zarate-7-ambientes--20459283",
+   "tipo": "Casa",
+   "barrio": "La Florida",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 287,
+   "moneda": "USD",
+   "precio": 190000,
+   "historial": [
+    [
+     "2026-12-14",
+     190000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-20072313",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Crajevich Inmobiliaria",
+   "titulo": "Casa en Centro · Suipacha 633",
+   "link": "https://www.argenprop.com/casa-en-venta-en-zarate-4-ambientes--20072313",
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Suipacha 633",
+   "lat": -34.10181523423164,
+   "lng": -59.022392115417006,
+   "m2": 145,
+   "moneda": "USD",
+   "precio": 124000,
+   "historial": [
+    [
+     "2026-12-14",
+     124000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-20755610",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Altiva Brokers",
+   "titulo": "Depto en Centro · Alem 100, piso 2",
+   "link": "https://www.argenprop.com/departamento-en-venta-en-zarate-2-ambientes--20755610",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Alem 100, piso 2",
+   "lat": -34.09777394083966,
+   "lng": -59.02882717968881,
+   "m2": 45,
+   "moneda": "USD",
+   "precio": 135000,
+   "historial": [
+    [
+     "2026-12-14",
+     135000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "AP-19724356",
+   "fuente": "Argenprop",
+   "inmobiliaria": "Crajevich Inmobiliaria",
+   "titulo": "Depto en Centro · R. Noya 878",
+   "link": "https://www.argenprop.com/departamento-en-venta-en-zarate-3-ambientes--19724356",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "R. Noya 878",
+   "lat": -34.09765462059294,
+   "lng": -59.029783660068624,
+   "m2": 67,
+   "moneda": "USD",
+   "precio": 75000,
+   "historial": [
+    [
+     "2026-12-14",
+     75000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60604677",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Casa en Zárate · Roca al 600",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-zarate-60604677.html",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Roca al 600",
+   "lat": -34.099550248944986,
+   "lng": -59.02634398011649,
+   "m2": 120,
+   "moneda": "USD",
+   "precio": 105000,
+   "historial": [
+    [
+     "2026-12-21",
+     105000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60759105",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Casa en Zárate · Pinto al 1800",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-duplex-en-calle-pinto-a-m-de-avda-gallesio-60759105.html",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Pinto al 1800",
+   "lat": -34.09418679951537,
+   "lng": -59.03086085142547,
+   "m2": 57,
+   "moneda": "USD",
+   "precio": 59700,
+   "historial": [
+    [
+     "2026-12-21",
+     59700
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-60538978",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Bruno Catardi (corredor)",
+   "titulo": "Depto en Centro · Rómulo Noya al 700",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-de-2-dorm.-con-patio-y-balcon.-60538978.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Rómulo Noya al 700",
+   "lat": -34.100135561157316,
+   "lng": -59.028933010196155,
+   "m2": 61,
+   "moneda": "USD",
+   "precio": 72000,
+   "historial": [
+    [
+     "2026-12-21",
+     72000
+    ]
+   ],
+   "ultima_vez": "2026-12-21"
+  },
+  {
+   "id": "ZP-60604694",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "María Florencia Iriarte",
+   "titulo": "Depto en Zárate · Teodoro Fels al 900",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-zarate-60604694.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Teodoro Fels al 900",
+   "lat": -34.10383463590111,
+   "lng": -59.028487605517256,
+   "m2": 53,
+   "moneda": "USD",
+   "precio": 55000,
+   "historial": [
+    [
+     "2026-12-21",
+     55000
+    ]
+   ],
+   "ultima_vez": "2026-12-21"
+  },
+  {
+   "id": "ZP-57719650",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Mangiantini",
+   "titulo": "Depto en Zárate · Suipacha 1072",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-zarate-57719650.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Suipacha 1072",
+   "lat": -34.09745557923,
+   "lng": -59.03288473546144,
+   "m2": 40,
+   "moneda": "USD",
+   "precio": 60000,
+   "historial": [
+    [
+     "2026-12-22",
+     60000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-60603730",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Zárate Chico (río) · Paseo de la Ribera",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-zarate-60603730.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate Chico (río)",
+   "direccion": "Paseo de la Ribera",
+   "lat": -34.09192406121776,
+   "lng": -59.016707454593615,
+   "m2": 42,
+   "moneda": "USD",
+   "precio": 75000,
+   "historial": [
+    [
+     "2026-12-22",
+     75000
+    ]
+   ],
+   "ultima_vez": "2026-12-22"
+  },
+  {
+   "id": "ZP-57528315",
+   "fuente": "Zonaprop",
+   "inmobiliaria": null,
+   "titulo": "Depto en Centro · Alem y Belgrano",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-en-zarate-centro-zarate-g.-b.-57528315.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Alem y Belgrano",
+   "lat": -34.09899484746078,
+   "lng": -59.02682446743385,
+   "m2": 30,
+   "moneda": "USD",
+   "precio": 42000,
+   "historial": [
+    [
+     "2026-12-22",
+     42000
+    ]
+   ],
+   "ultima_vez": "2026-12-22"
+  },
+  {
+   "id": "ZP-60603745",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Centro · San Martín 458",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-excelente-ubicacion-60603745.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "San Martín 458",
+   "lat": -34.09849485393832,
+   "lng": -59.02305525285157,
+   "m2": 50,
+   "moneda": "USD",
+   "precio": 67500,
+   "historial": [
+    [
+     "2026-12-22",
+     67500
+    ]
+   ],
+   "ultima_vez": "2026-12-22"
+  },
+  {
+   "id": "ZP-59339428",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Grupo AM Real Estate",
+   "titulo": "Depto en Zárate Chico (río) · Complejo Zárate Chico",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-duplex-de-un-1-dormitorio-premium-venta-seguridad-24hs-59339428.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate Chico (río)",
+   "direccion": "Complejo Zárate Chico",
+   "lat": -34.09104378609957,
+   "lng": -59.01642493345523,
+   "m2": 84,
+   "moneda": "USD",
+   "precio": 207500,
+   "historial": [
+    [
+     "2026-12-22",
+     207500
+    ]
+   ],
+   "ultima_vez": "2026-12-22"
+  },
+  {
+   "id": "ZP-60596650",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cafran",
+   "titulo": "Casa en Zárate · Fleming 2481",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-3-ambientes-con-jardin-patio-y-entrada-de-auto-a-60596650.html",
+   "tipo": "Casa",
+   "barrio": "Zárate",
+   "direccion": "Fleming 2481",
+   "lat": -34.097317146712626,
+   "lng": -59.03387653438277,
+   "m2": 95,
+   "moneda": "USD",
+   "precio": 70000,
+   "historial": [
+    [
+     "2026-12-23",
+     70000
+    ]
+   ],
+   "ultima_vez": "2026-12-24"
+  },
+  {
+   "id": "ZP-58107312",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cadema S.A.",
+   "titulo": "Casa en Centro · Gral. Paz al 600",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclcain-casa-en-venta-de-2-dorm.-con-patio.-centro-zarate-58107312.html",
+   "tipo": "Casa",
+   "barrio": "Centro",
+   "direccion": "Gral. Paz al 600",
+   "lat": -34.10145278814099,
+   "lng": -59.024147633505564,
+   "m2": 81,
+   "moneda": "USD",
+   "precio": 86000,
+   "historial": [
+    [
+     "2026-12-23",
+     86000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60603718",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Zárate · Ituzaingó 665",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-zarate-60603718.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Ituzaingó 665",
+   "lat": -34.10634788213951,
+   "lng": -59.04011802254114,
+   "m2": 47,
+   "moneda": "USD",
+   "precio": 101000,
+   "historial": [
+    [
+     "2026-12-23",
+     101000
+    ]
+   ],
+   "ultima_vez": "2026-12-23"
+  },
+  {
+   "id": "ZP-58966827",
+   "fuente": "Zonaprop",
+   "inmobiliaria": null,
+   "titulo": "Depto en Zárate · Hipólito Yrigoyen 800",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-en-zarate-g.-b.-a.-zona-norte-58966827.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Hipólito Yrigoyen 800",
+   "lat": -34.09978863715797,
+   "lng": -59.03067392027718,
+   "m2": 84,
+   "moneda": "USD",
+   "precio": 90000,
+   "historial": [
+    [
+     "2026-12-23",
+     90000
+    ]
+   ],
+   "ultima_vez": "2026-12-23"
+  },
+  {
+   "id": "ZP-60259458",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cadema S.A.",
+   "titulo": "Depto en Centro · Avellaneda al 300",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-de-2-dorm.-en-suite.-balcon-60259458.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Avellaneda al 300",
+   "lat": -34.09509125849512,
+   "lng": -59.025729941008585,
+   "m2": 71,
+   "moneda": "USD",
+   "precio": 118000,
+   "historial": [
+    [
+     "2026-12-23",
+     118000
+    ]
+   ],
+   "ultima_vez": "2026-12-23"
+  },
+  {
+   "id": "ZP-57719693",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Mangiantini Propiedades",
+   "titulo": "Depto en Zárate Chico (río) · Costanera Luis Rocha 1800",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-zarate-chico-57719693.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate Chico (río)",
+   "direccion": "Costanera Luis Rocha 1800",
+   "lat": -34.09299042097678,
+   "lng": -59.018308449408174,
+   "m2": 25,
+   "moneda": "USD",
+   "precio": 120000,
+   "historial": [
+    [
+     "2026-12-23",
+     120000
+    ]
+   ],
+   "ultima_vez": "2026-12-23"
+  },
+  {
+   "id": "ZP-60603742",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Centro · Av. Rivadavia 1659",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-zarate-60603742.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Av. Rivadavia 1659",
+   "lat": -34.098071595267236,
+   "lng": -59.02669759015527,
+   "m2": 62,
+   "moneda": "USD",
+   "precio": 54000,
+   "historial": [
+    [
+     "2026-12-24",
+     54000
+    ]
+   ],
+   "ultima_vez": "2026-12-24"
+  },
+  {
+   "id": "ZP-60603714",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Zárate · Córdoba 500",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-venta-departamento-en-zarate-60603714.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Córdoba 500",
+   "lat": -34.105358731646206,
+   "lng": -59.029670388074216,
+   "m2": 50,
+   "moneda": "USD",
+   "precio": 55000,
+   "historial": [
+    [
+     "2026-12-24",
+     55000
+    ]
+   ],
+   "ultima_vez": "2026-12-24"
+  },
+  {
+   "id": "ZP-60603738",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Zárate · Ituzaingó 202",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-penthouse-en-venta-torre-al-rio-60603738.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Ituzaingó 202",
+   "lat": -34.094749407256586,
+   "lng": -59.031101499749376,
+   "m2": 87,
+   "moneda": "USD",
+   "precio": 240000,
+   "historial": [
+    [
+     "2026-12-24",
+     240000
+    ]
+   ],
+   "ultima_vez": "2026-12-24"
+  },
+  {
+   "id": "ZP-60737300",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cadema S.A.",
+   "titulo": "Depto en Centro · Ameghino al 700",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-3-ambientes-en-venta-en-zarate-centro-60737300.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Ameghino al 700",
+   "lat": -34.097999893950856,
+   "lng": -59.024850774203834,
+   "m2": 55,
+   "moneda": "USD",
+   "precio": 60000,
+   "historial": [
+    [
+     "2026-12-24",
+     60000
+    ]
+   ],
+   "ultima_vez": "2026-12-24"
+  },
+  {
+   "id": "ZP-61009818",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Iriarte Inmobiliaria",
+   "titulo": "Depto en Zárate · Rivadavia y Justa Lima",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-3-ambientes-vista-a-la-plaza-61009818.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Rivadavia y Justa Lima",
+   "lat": -34.101062755483596,
+   "lng": -59.027287171589876,
+   "m2": 63,
+   "moneda": "USD",
+   "precio": 68000,
+   "historial": [
+    [
+     "2026-12-24",
+     68000
+    ]
+   ],
+   "ultima_vez": "2026-12-24"
+  },
+  {
+   "id": "ZP-60443083",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Mangiantini Propiedades",
+   "titulo": "Depto en Centro · Ituzaingó 665",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-zona-centro-zarate-60443083.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Ituzaingó 665",
+   "lat": -34.101610094567725,
+   "lng": -59.02719608956537,
+   "m2": 30,
+   "moneda": "USD",
+   "precio": 62000,
+   "historial": [
+    [
+     "2026-12-24",
+     62000
+    ]
+   ],
+   "ultima_vez": "2026-12-24"
+  },
+  {
+   "id": "ZP-60603763",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Zárate Chico (río) · Complejo Zárate Chico",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-zarate-chico-60603763.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate Chico (río)",
+   "direccion": "Complejo Zárate Chico",
+   "lat": -34.092038262546865,
+   "lng": -59.01996776587516,
+   "m2": 112,
+   "moneda": "USD",
+   "precio": 273000,
+   "historial": [
+    [
+     "2026-12-24",
+     273000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60667277",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Centro · Ituzaingó 665, piso 5 B",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-monoambiente-zarate-centro-a-estrenar-60667277.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Ituzaingó 665, piso 5 B",
+   "lat": -34.10098084213688,
+   "lng": -59.02850673789306,
+   "m2": 28,
+   "moneda": "USD",
+   "precio": 62000,
+   "historial": [
+    [
+     "2026-12-24",
+     62000
+    ]
+   ],
+   "ultima_vez": "2026-12-24"
+  },
+  {
+   "id": "ZP-60533782",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Cadema S.A.",
+   "titulo": "Depto en Centro · General Paz al 500",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-de-2-dorm.-balcon-al-frente.-con-60533782.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "General Paz al 500",
+   "lat": -34.098091562482495,
+   "lng": -59.02253918311516,
+   "m2": 58,
+   "moneda": "USD",
+   "precio": 60000,
+   "historial": [
+    [
+     "2026-12-25",
+     60000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-59340046",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Grupo AM Real Estate",
+   "titulo": "Depto en Zárate Chico (río) · Complejo Zárate Chico",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-de-2-dorm.-premium-venta-seguridad-24hs-59340046.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate Chico (río)",
+   "direccion": "Complejo Zárate Chico",
+   "lat": -34.09117526383823,
+   "lng": -59.01804530306936,
+   "m2": 99,
+   "moneda": "USD",
+   "precio": 325000,
+   "historial": [
+    [
+     "2026-12-25",
+     325000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-59337732",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Grupo AM Real Estate",
+   "titulo": "Depto en Zárate Chico (río) · Complejo Zárate Chico",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-loft-premium-venta-seguridad-24hs-zarate-buenos-aires-59337732.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate Chico (río)",
+   "direccion": "Complejo Zárate Chico",
+   "lat": -34.09150791727036,
+   "lng": -59.01772578227806,
+   "m2": 51,
+   "moneda": "USD",
+   "precio": 135000,
+   "historial": [
+    [
+     "2026-12-25",
+     135000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-60604645",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Iriarte Inmobiliaria",
+   "titulo": "Depto en Altos del Casco · —",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-zarate-60604645.html",
+   "tipo": "Departamento",
+   "barrio": "Altos del Casco",
+   "direccion": null,
+   "lat": null,
+   "lng": null,
+   "m2": 48,
+   "moneda": "USD",
+   "precio": 67500,
+   "historial": [
+    [
+     "2026-12-25",
+     67500
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-60604691",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Di Bello Propiedades",
+   "titulo": "Depto en Centro · Ameghino al 700",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-centro-zarate-60604691.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Ameghino al 700",
+   "lat": -34.09962451211348,
+   "lng": -59.028724269552995,
+   "m2": 52,
+   "moneda": "USD",
+   "precio": 108000,
+   "historial": [
+    [
+     "2026-12-25",
+     108000
+    ]
+   ],
+   "ultima_vez": "2026-12-25"
+  },
+  {
+   "id": "ZP-59808954",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Chambouleyron Gestión Inmobiliaria",
+   "titulo": "Depto en Zárate · Rómulo Noya 677",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-depto-en-venta-en-romulo-noya-677-59808954.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "Rómulo Noya 677",
+   "lat": -34.10173090752836,
+   "lng": -59.03957539349615,
+   "m2": 115,
+   "moneda": "USD",
+   "precio": 238000,
+   "historial": [
+    [
+     "2026-12-26",
+     238000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60603748",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Centro · Gral. Pinto 746",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-zarate-60603748.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Gral. Pinto 746",
+   "lat": -34.09882494375616,
+   "lng": -59.02983918032597,
+   "m2": 61,
+   "moneda": "USD",
+   "precio": 150000,
+   "historial": [
+    [
+     "2026-12-26",
+     150000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60603716",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Centro · Alem 742",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-zarate-60603716.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Alem 742",
+   "lat": -34.09881392955658,
+   "lng": -59.02246429063255,
+   "m2": 42,
+   "moneda": "USD",
+   "precio": 50000,
+   "historial": [
+    [
+     "2026-12-26",
+     50000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60604390",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Centro · Ameghino 1152",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-monoambiente-en-venta-60604390.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Ameghino 1152",
+   "lat": -34.099013604966544,
+   "lng": -59.027589383257805,
+   "m2": 38,
+   "moneda": "USD",
+   "precio": 45000,
+   "historial": [
+    [
+     "2026-12-26",
+     45000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60604682",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Iriarte Inmobiliaria",
+   "titulo": "Depto en Zárate · San Martín 368",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-san-martin-368-con-vista-al-rio-60604682.html",
+   "tipo": "Departamento",
+   "barrio": "Zárate",
+   "direccion": "San Martín 368",
+   "lat": -34.09702108887843,
+   "lng": -59.028119113296206,
+   "m2": 60,
+   "moneda": "USD",
+   "precio": 122460,
+   "historial": [
+    [
+     "2026-12-26",
+     122460
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  },
+  {
+   "id": "ZP-60603749",
+   "fuente": "Zonaprop",
+   "inmobiliaria": "Maya Propiedades",
+   "titulo": "Depto en Centro · Ameghino 710",
+   "link": "https://www.zonaprop.com.ar/propiedades/clasificado/veclapin-departamento-en-venta-zarate-60603749.html",
+   "tipo": "Departamento",
+   "barrio": "Centro",
+   "direccion": "Ameghino 710",
+   "lat": -34.0975727558947,
+   "lng": -59.02591901433355,
+   "m2": 51,
+   "moneda": "USD",
+   "precio": 70000,
+   "historial": [
+    [
+     "2026-12-26",
+     70000
+    ]
+   ],
+   "ultima_vez": "2026-12-26"
+  }
+ ]
+}

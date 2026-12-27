@@ -1,0 +1,224 @@
+"""Lee las propiedades en venta de las webs propias de inmobiliarias de Zárate.
+
+Cada web se abre con un navegador sin pantalla (Playwright), porque varias
+cargan los avisos con JavaScript. De cada aviso se toma: link, título,
+precio, moneda, dirección/zona y m² (cuando la web los muestra).
+
+Si una web falla o no devuelve nada, se informa en el registro y sus
+propiedades NO se marcan como retiradas ese día.
+
+Uso suelto (para probar):  python webs.py [nombre_de_web]
+"""
+import re
+import sys
+import unicodedata
+
+# --- Webs que se leen -------------------------------------------------------
+# url: listado de ventas. patron: cómo es el link de cada ficha.
+# paginar: "siguiente" (botón Siguiente/»), "scroll" (carga al bajar) o None.
+WEBS = {
+    "Mattig": dict(
+        url="https://www.inmobiliariamattig.com.ar/busqueda/todo/venta/",
+        patron=r"/inmueble/[^\"'?#]+-(lp\d+)", paginar="scroll"),
+    "Iriarte": dict(
+        url="https://dibellooperacionesinmobiliarias.tuinmobiliaria.com.ar/Venta",
+        patron=r"/p/(\d+)-", paginar="siguiente"),
+    "Cadema": dict(
+        url="https://cademaprop.com.ar/propiedades/?operation=sale",
+        patron=r"/propiedades/(\d+)-", paginar="siguiente"),
+    "Mangiantini": dict(
+        url=["https://www.mangiantini.com.ar/?tipo=venta&rubro=casas",
+             "https://www.mangiantini.com.ar/?tipo=venta&rubro=departamentos",
+             "https://www.mangiantini.com.ar/?tipo=venta&rubro=terrenos",
+             "https://www.mangiantini.com.ar/?tipo=venta&rubro=locales"],
+        patron=r"detalle\.php\?codigo=(\d+)&tipo=venta", paginar="siguiente"),
+    "Maya": dict(
+        url="https://www.mayaprop.com.ar/propiedades.php?operacion=1",
+        patron=r"detalle\.php\?id=([\w-]+)", paginar="siguiente"),
+    "Yacoub": dict(
+        url=["https://yacoub.com.ar/casas-en-venta-en-zarate/"],
+        patron=r"/propiedad/[^/]+/(\d+)/", paginar=None),
+    "Bartolomé De la Fuente": dict(
+        url="https://www.bartolomedelafuente.ar/Venta",
+        patron=r"/p/(\d+)-", paginar="siguiente"),
+}
+
+# Localidades y barrios del partido de Zárate: solo entran avisos que los nombren.
+ZONAS_ZARATE = ["zarate", "lima", "escalada", "atucha", "el aduar", "smithfield",
+                "el casco", "chacras del parana", "puerto panal", "villa massoni",
+                "solares del carmen", "talavera", "la florida", "los ceibos",
+                "campina", "altos del casco", "la carona", "el amparo"]
+# Si nombra una de estas y ninguna de las de arriba, queda afuera.
+NO_ZARATE = ["campana", "pilar", "escobar", "cardales", "exaltacion", "capilla",
+             "nordelta", "mar del plata", "entre rios", "lubo", "moreno"]
+
+PAGINAS_MAX = 15
+NO_DISPONIBLE = re.compile(r"\b(vendid[oa]|reservad[oa]|no disponible)\b", re.I)
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s or "")
+    return "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
+
+
+def es_de_zarate(texto):
+    t = norm(texto)
+    zarate = any(re.search(rf"\b{z}\b", t) for z in ZONAS_ZARATE)
+    otra = any(re.search(rf"\b{z}\b", t) for z in NO_ZARATE)
+    # "Centro (Campana)" con un título que dice "Zárate" pasa solo si dice Zárate explícito
+    return zarate and (not otra or re.search(r"\bzarate\b", t) is not None)
+
+
+def leer_precio(texto):
+    """Devuelve (moneda, precio) del primer precio que encuentre."""
+    m = re.search(r"(U\$S|US\$|USD|U\$D|\$)\s*([\d.]{3,}(?:,\d+)?)", texto)
+    if not m:
+        return None, None
+    moneda = "ARS" if m.group(1) == "$" else "USD"
+    numero = float(m.group(2).replace(".", "").replace(",", "."))
+    return moneda, numero
+
+
+def leer_m2(texto):
+    """Prefiere m² cubiertos; si no, el primer número seguido de m2/m²."""
+    t = texto.replace("²", "2")
+    m = re.search(r"cubiert[oa]s?\D{0,12}([\d.]+(?:,\d+)?)\s*m2", t, re.I) or \
+        re.search(r"([\d.]+(?:,\d+)?)\s*m2", t, re.I)
+    if not m:
+        return None
+    v = float(m.group(1).replace(".", "").replace(",", "."))
+    return v if v >= 15 else None      # descarta los "0,01 m2" de relleno
+
+
+def tipo_de(texto):
+    t = norm(texto)
+    for clave, nombre in (("departamento", "Departamento"), ("depto", "Departamento"),
+                          ("ph", "PH"), ("casa", "Casa"), ("chalet", "Casa"),
+                          ("terreno", "Terreno"), ("lote", "Terreno"), ("quinta", "Quinta"),
+                          ("local", "Local"), ("galpon", "Galpón"), ("deposito", "Galpón")):
+        if re.search(rf"\b{clave}", t):
+            return nombre
+    return None
+
+
+# JavaScript que corre en la página: para cada link de ficha, sube hasta la
+# "tarjeta" que también contiene un precio y devuelve su texto.
+JS_TARJETAS = """(patron) => {
+  const re = new RegExp(patron);
+  const vistos = new Set(), out = [];
+  for (const a of document.querySelectorAll('a[href]')) {
+    const href = a.href;
+    if (!re.test(href) || vistos.has(href)) continue;
+    let el = a, txt = '';
+    for (let i = 0; i < 8 && el; i++, el = el.parentElement) {
+      txt = el.innerText || '';
+      if (/(U\\$S|US\\$|USD|U\\$D|\\$)\\s*[\\d.]{3,}/.test(txt) && txt.length < 1500) break;
+    }
+    const img = el ? el.querySelector('img') : null;
+    vistos.add(href);
+    out.push({href, texto: txt, foto: img ? (img.currentSrc || img.src) : null});
+  }
+  return out;
+}"""
+
+
+def _paginas(page, conf):
+    """Recorre el listado y va devolviendo las tarjetas de cada página."""
+    yield page.evaluate(JS_TARJETAS, conf["patron"])
+    if conf["paginar"] == "scroll":
+        antes = -1
+        for _ in range(PAGINAS_MAX):
+            n = page.evaluate(f"document.querySelectorAll('a[href]').length")
+            if n == antes:
+                break
+            antes = n
+            page.mouse.wheel(0, 20000)
+            page.wait_for_timeout(2500)
+            yield page.evaluate(JS_TARJETAS, conf["patron"])
+    elif conf["paginar"] == "siguiente":
+        for _ in range(PAGINAS_MAX):
+            boton = page.locator("a:has-text('Siguiente'), button:has-text('Siguiente'), "
+                                 "a[rel=next], a:has-text('»'), li.next a").first
+            if not boton.count() or not boton.is_enabled():
+                break
+            try:
+                boton.click(timeout=5000)
+                page.wait_for_load_state("networkidle", timeout=20000)
+                page.wait_for_timeout(1500)
+            except Exception:
+                break
+            yield page.evaluate(JS_TARJETAS, conf["patron"])
+
+
+def leer_web(page, nombre, conf):
+    props = {}
+    urls = conf["url"] if isinstance(conf["url"], list) else [conf["url"]]
+    for url in urls:
+        page.goto(url, wait_until="networkidle", timeout=60000)
+        page.wait_for_timeout(2000)
+        for tarjetas in _paginas(page, conf):
+            for t in tarjetas:
+                m = re.search(conf["patron"], t["href"])
+                if not m or t["href"] in props:
+                    continue
+                texto = " ".join(t["texto"].split())
+                if NO_DISPONIBLE.search(texto) or not es_de_zarate(texto + " " + t["href"]):
+                    continue
+                moneda, precio = leer_precio(texto)
+                props[t["href"]] = {
+                    "id": f"{nombre}:{m.group(1)}", "fuente": nombre, "inmobiliaria": nombre,
+                    "titulo": texto[:140], "link": t["href"], "foto": t["foto"],
+                    "tipo": tipo_de(texto + " " + t["href"]), "operacion": "Venta",
+                    "barrio": None, "direccion": direccion_de(texto),
+                    "lat": None, "lng": None,
+                    "m2_cubiertos": leer_m2(texto), "m2_totales": None,
+                    "ambientes": None, "dormitorios": None,
+                    "moneda": moneda, "precio": precio,
+                }
+    return list(props.values())
+
+
+CALLE = re.compile(r"((?:Av\.?\s+|Avenida\s+)?[A-ZÁÉÍÓÚÑ0-9][\wÁÉÍÓÚÑáéíóúñ.\s]{2,30}?)\s+(?:al\s+)?(\d{2,5})\b")
+
+
+def direccion_de(texto):
+    """Primera 'Calle 1234' o 'Calle al 1200' que aparezca en la tarjeta."""
+    for m in CALLE.finditer(texto):
+        calle = m.group(1).strip()
+        if re.search(r"(?i)u\$s|usd|m2|dorm|baño|amb|cochera", calle):
+            continue
+        return f"{calle} {m.group(2)}"
+    return None
+
+
+def leer_todas(solo=None):
+    """Devuelve {nombre_web: [propiedades] o None si falló}."""
+    from playwright.sync_api import sync_playwright
+    resultado = {}
+    with sync_playwright() as pw:
+        nav = pw.chromium.launch()
+        ctx = nav.new_context(locale="es-AR", user_agent=(
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/124.0 Safari/537.36 RadarZarate"))
+        for nombre, conf in WEBS.items():
+            if solo and norm(solo) not in norm(nombre):
+                continue
+            page = ctx.new_page()
+            try:
+                props = leer_web(page, nombre, conf)
+                resultado[nombre] = props or None
+                print(f"{nombre}: {len(props)} propiedades en Zárate")
+            except Exception as e:
+                resultado[nombre] = None
+                print(f"{nombre}: no se pudo leer ({type(e).__name__}: {e})")
+            finally:
+                page.close()
+        nav.close()
+    return resultado
+
+
+if __name__ == "__main__":
+    r = leer_todas(sys.argv[1] if len(sys.argv) > 1 else None)
+    for nombre, props in r.items():
+        for p in (props or [])[:3]:
+            print(" ", nombre, p["moneda"], p["precio"], p["direccion"], p["m2_cubiertos"], p["link"])
