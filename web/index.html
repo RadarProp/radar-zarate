@@ -38,12 +38,23 @@
   #map{z-index:0;background:#f4f1ea;height:calc(100dvh - 210px);min-height:320px}
   .lbl-barrio{font-weight:600}
   #lista{padding:4px 12px calc(32px + env(safe-area-inset-bottom))}
-  body.ver-lista #map{display:none}
+  #caja-mapa{position:relative}
+  body.ver-lista #caja-mapa{display:none}
+  #ficha{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:500;
+         max-height:62%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+         background:var(--card);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);animation:sube .18s ease-out}
+  #ficha[hidden]{display:none}
+  #ficha .card{margin:0;border:0;cursor:default}
+  #cerrarFicha{position:sticky;top:6px;float:right;margin:6px 6px -50px 0;z-index:2;width:40px;height:40px;border-radius:50%;
+               border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:40px;padding:0}
+  @keyframes sube{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
   body.ver-mapa #lista{display:none}
   @media(max-width:380px){ .stats{grid-template-columns:repeat(2,1fr)} }
   @media(min-width:900px){
     .vistas{display:none}
-    body.ver-lista #map, body.ver-mapa #lista{display:block}
+    body.ver-lista #caja-mapa, body.ver-mapa #lista{display:block}
+    #caja-mapa{height:100%}
+    #ficha{left:auto;width:380px;right:12px;bottom:12px}
     main{display:grid;grid-template-columns:1fr 420px;height:calc(100vh - 170px)}
     #map{height:100%}
     #lista{overflow-y:auto;height:100%}
@@ -110,7 +121,13 @@
 </div>
 
 <main>
-  <div id="map" aria-label="Mapa de propiedades"></div>
+  <div id="caja-mapa">
+    <div id="map" aria-label="Mapa de propiedades"></div>
+    <div id="ficha" role="dialog" aria-label="Propiedad seleccionada" hidden>
+      <button id="cerrarFicha" aria-label="Cerrar">×</button>
+      <div id="fichaCuerpo"></div>
+    </div>
+  </div>
   <section id="lista" aria-live="polite"></section>
 </main>
 <footer id="pie"></footer>
@@ -157,7 +174,7 @@ function enlaces(p){
   return ls.map(l => `<a class="ver" href="${esc(l.link)}" target="_blank" rel="noopener">Ver en ${esc(l.fuente)} →</a>`).join("");
 }
 
-function tarjeta(p){
+function tarjeta(p, enFicha){
   const tags = [];
   if (p.oportunidad) tags.push('<span class="tag opp">Oportunidad</span>');
   else if (p.bajas) tags.push('<span class="tag down">Bajó</span>');
@@ -176,22 +193,21 @@ function tarjeta(p){
     ${p.motivos.length ? `<div class="motivos">${p.motivos.map(esc).join(" · ")}</div>` : ""}
     ${hist}
     ${p.inmobiliaria ? `<div class="meta">${esc(p.inmobiliaria)}</div>` : ""}
-    <div class="acciones">${enlaces(p)}${p.lat != null ? `<button class="ver mapa" data-mapa="${esc(p.id)}">Ver en el mapa</button>` : ""}</div>
+    <div class="acciones">${enlaces(p)}${p.lat != null && !enFicha ? `<button class="ver mapa" data-mapa="${esc(p.id)}">Ver en el mapa</button>` : ""}</div>
   </article>`;
 }
 
 function dibujar(){
   const r = filtrar();
-  capa.clearLayers(); marcadores = {};
+  capa.clearLayers(); marcadores = {}; cerrarFicha();
   const pts = [];
   r.forEach(p => {
     if (p.lat == null || p.lng == null) return;
     const m = L.circleMarker([p.lat, p.lng], {
-      radius: p.oportunidad ? 8 : 6, color: "#fff", weight: 1.5,
+      radius: (p.oportunidad ? 8 : 6) + (esCelular() ? 3 : 0), color: "#fff", weight: 1.5,
       fillColor: color(p), fillOpacity: .9
-    }).bindPopup(`<b>${money(p.moneda,p.precio)}</b><br>${esc(p.titulo)}<br>
-      ${enlaces(p)}`);
-    m.on("click", () => { if (!esCelular()) resaltar(p.id, false); });
+    });
+    m.on("click", ev => { L.DomEvent.stopPropagation(ev); abrirFicha(p.id); if (!esCelular()) resaltar(p.id, false); });
     m.addTo(capa); marcadores[p.id] = m; pts.push([p.lat, p.lng]);
   });
   puntos = pts; encuadrePendiente = true;
@@ -225,8 +241,28 @@ function resaltar(id, mover){
   const c = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
   if (c){ c.classList.add("sel"); if (!mover) c.scrollIntoView({behavior:"smooth", block:"nearest"}); }
   const m = marcadores[id];
-  if (m && mover){ map.setView(m.getLatLng(), 16); m.openPopup(); }
+  if (m && mover){ map.setView(m.getLatLng(), 16); abrirFicha(id); }
 }
+
+let marcaSel = null;
+function abrirFicha(id){
+  const p = datos.find(x => x.id === id);
+  if (!p) return;
+  $("fichaCuerpo").innerHTML = tarjeta(p, true);
+  $("ficha").hidden = false;
+  $("ficha").scrollTop = 0;
+  if (marcaSel) marcaSel.setStyle({weight: 1.5, color: "#fff"});
+  marcaSel = marcadores[id] || null;
+  if (marcaSel) { marcaSel.setStyle({weight: 3, color: "#1d1d1b"}); marcaSel.bringToFront(); }
+}
+function cerrarFicha(){
+  $("ficha").hidden = true;
+  if (marcaSel) marcaSel.setStyle({weight: 1.5, color: "#fff"});
+  marcaSel = null;
+}
+$("cerrarFicha").addEventListener("click", cerrarFicha);
+map.on("click", cerrarFicha);
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarFicha(); });
 
 function toggle(btn, key){
   btn.addEventListener("click", () => {
