@@ -240,6 +240,41 @@
    "lat": -34.10685,
    "lng": -59.04939,
    "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Chacras del Paraná": {
+   "lat": -33.96784,
+   "lng": -59.25633,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Escalada": {
+   "lat": -34.16098,
+   "lng": -59.11739,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Solares del Carmen": {
+   "lat": -34.13375,
+   "lng": -59.07152,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Estancia Smithfield": {
+   "lat": -34.12051,
+   "lng": -59.00901,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Lima": {
+   "lat": -34.04466,
+   "lng": -59.1961,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Smithfield": {
+   "lat": -34.12051,
+   "lng": -59.00901,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Villa Massoni": {
+   "lat": -34.09049,
+   "lng": -59.0342,
+   "fuente": "OpenStreetMap (Nominatim)"
   }
  },
  "no_encontrados": {
@@ -350,6 +385,16 @@
   "Sin garage Loteo calle 22": "2026-12-27",
   "Sin garage Bolivar 664": "2026-12-27",
   "Sin garage Hipólito Yrigoyen 902": "2026-12-27",
-  "Sin garage Rivadavia 882": "2026-12-27"
+  "Sin garage Rivadavia 882": "2026-12-27",
+  "Sin garage Felix Pagola 706": "2026-12-27",
+  "Sin garage Rómulo Noya 616": "2026-12-27",
+  "Puerto Panal": "2026-12-27",
+  "Estancia El Aduar": "2026-12-27",
+  "Náutico Talavera": "2026-12-27",
+  "La Campiña 1": "2026-12-27",
+  "San Jacinto": "2026-12-27",
+  "El Aduar": "2026-12-27",
+  "El Amparo": "2026-12-27",
+  "La Campiña": "2026-12-27"
  }
 }
