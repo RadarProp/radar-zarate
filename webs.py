@@ -221,6 +221,8 @@ def leer_web(page, nombre, conf, operacion="Venta"):
                 if operacion == "Alquiler" and YA_ALQUILADO.search(texto):
                     continue
                 moneda, precio = leer_precio(texto)
+                if operacion == "Alquiler" and moneda == "ARS" and precio and precio < 20000:
+                    precio = None       # "$ 700.0": precio mal cargado en la web, mejor "Consultar"
                 props[t["href"]] = {
                     # Los alquileres llevan "A:" en el id: la misma web puede usar el
                     # mismo número para una venta y un alquiler
