@@ -244,6 +244,16 @@ def generar_datos_web(db=None):
         for campo, valor in datos_del_link(p["link"]).items():
             if p.get(campo) is None:
                 p[campo] = valor
+    # La misma descripción en 3 o más avisos de una web es el texto general
+    # de la inmobiliaria, no del aviso
+    repetidas = {}
+    for p in props:
+        if p["descripcion"]:
+            k = (p["fuente"], p["descripcion"][:120])
+            repetidas[k] = repetidas.get(k, 0) + 1
+    for p in props:
+        if p["descripcion"] and repetidas[(p["fuente"], p["descripcion"][:120])] >= 3:
+            p["descripcion"] = None
     props = unir_duplicados(props)
     ubicar_aproximado(props)
     for p in props:
@@ -280,15 +290,19 @@ def generar_datos_web(db=None):
                                              / p["mediana_m2"], 1)
 
         motivos = []
-        if p["porc_vs_mediana"] is not None and p["porc_vs_mediana"] <= -config.PORC_DEBAJO_MEDIANA:
+        p["dato_dudoso"] = (p["porc_vs_mediana"] is not None
+                            and p["porc_vs_mediana"] < -config.MAX_PORC_DEBAJO_CREIBLE)
+        if p["dato_dudoso"]:
+            pass
+        elif p["porc_vs_mediana"] is not None and p["porc_vs_mediana"] <= -config.PORC_DEBAJO_MEDIANA:
             motivos.append(f"{abs(p['porc_vs_mediana']):.0f}% debajo de la mediana")
         if p["bajas"] >= config.MIN_BAJAS and p["baja_total_porc"] >= config.MIN_BAJA_TOTAL_PORC:
             motivos.append(f"bajó {p['bajas']} veces ({p['baja_total_porc']:.0f}%)")
         p["oportunidad"] = bool(motivos)
         p["motivos"] = motivos
         # Puntaje para ordenar: cuánto más barata y cuánto más bajó
-        p["puntaje"] = round(max(0, -(p["porc_vs_mediana"] or 0)) + p["baja_total_porc"]
-                             + 3 * p["bajas"], 1)
+        p["puntaje"] = 0 if p["dato_dudoso"] else round(
+            max(0, -(p["porc_vs_mediana"] or 0)) + p["baja_total_porc"] + 3 * p["bajas"], 1)
 
     ultima = db.execute("SELECT * FROM corridas ORDER BY fecha DESC LIMIT 1").fetchone()
     salida = {

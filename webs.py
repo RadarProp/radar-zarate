@@ -98,7 +98,11 @@ def leer_m2(texto):
         re.search(r"([\d.]+(?:,\d+)?)\s*m2", t, re.I)
     if not m:
         return None
-    v = float(m.group(1).replace(".", "").replace(",", "."))
+    n = m.group(1)
+    if re.fullmatch(r"\d+\.\d{1,2}", n):      # "685.0" o "52.5": el punto es decimal
+        v = float(n)
+    else:                                       # "1.250" o "52,5"
+        v = float(n.replace(".", "").replace(",", "."))
     return v if v >= 15 else None      # descarta los "0,01 m2" de relleno
 
 
@@ -124,6 +128,7 @@ def tipo_de(texto):
 JS_TARJETAS = """(patron) => {
   const re = new RegExp(patron);
   const vistos = new Set(), out = [];
+  const FALSAS = /placeholder|loading|blank|spinner|\\.gif|icon|logo|nodisponible|no-disponible|sin-foto|\\.svg/i;
   for (const a of document.querySelectorAll('a[href]')) {
     const href = a.href;
     if (!re.test(href) || vistos.has(href)) continue;
@@ -138,7 +143,9 @@ JS_TARJETAS = """(patron) => {
     for (const img of (el ? el.querySelectorAll('img') : [])) {
       const cands = [img.currentSrc, img.dataset.src, img.dataset.lazySrc, img.dataset.original,
                      (img.getAttribute('srcset') || '').split(' ')[0], img.src];
-      foto = cands.find(u => u && /^https?:/.test(u) && !/placeholder|loading|blank|spinner|\\.gif/i.test(u)) || null;
+      // Íconos de superficie, logos y "foto no disponible" no son fotos
+      if (img.naturalWidth && img.naturalWidth < 150) continue;
+      foto = cands.find(u => u && /^https?:/.test(u) && !FALSAS.test(u)) || null;
       if (foto) break;
     }
     if (!foto && el) {

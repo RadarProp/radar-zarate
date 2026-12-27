@@ -238,6 +238,7 @@ function tarjeta(p, enFicha){
     ${detalles(p)}
     ${p.descripcion ? `<div class="desc">${esc(p.descripcion)}</div>` : ""}
     <div class="meta">${p.precio_m2 ? `${p.moneda === "USD" ? "USD" : "$"} ${fmt(p.precio_m2)}/m²` : "Sin m²"}${vs}</div>
+    ${p.dato_dudoso ? `<div class="aprox">Precio por m² muy bajo: revisar m² o precio en el aviso</div>` : ""}
     ${p.motivos.length ? `<div class="motivos">${p.motivos.map(esc).join(" · ")}</div>` : ""}
     ${hist}
     ${p.inmobiliaria ? `<div class="meta">${esc(p.inmobiliaria)}</div>` : ""}

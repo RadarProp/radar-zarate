@@ -27,6 +27,9 @@ MIN_COMPARABLES_BARRIO = 5
 # Casas o deptos con más m² cubiertos que esto se toman como dato dudoso
 # (suele ser el terreno cargado como cubierto) y no se comparan por m²
 MAX_M2_CUBIERTOS = 600
+# Más barato que esto por debajo de la mediana casi siempre es un dato mal
+# cargado (m² o precio): no se marca como oportunidad, se avisa "revisar datos"
+MAX_PORC_DEBAJO_CREIBLE = 70
 
 # --- Vigencia y duplicados ----------------------------------------------------
 # Una propiedad que ninguna fuente volvió a ver (ni su link se pudo revisar)
