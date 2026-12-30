@@ -1175,6 +1175,226 @@
    "lat": -34.10157,
    "lng": -59.02035,
    "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Camino de la Costa Brava al 2000": {
+   "lat": -34.08245,
+   "lng": -59.05683,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Av. Antártida Argentina al 3100": {
+   "lat": -34.12505,
+   "lng": -59.08427,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Hipólito Yrigoyen 848": {
+   "lat": -34.10206,
+   "lng": -59.02072,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Brown 897": {
+   "lat": -34.10299,
+   "lng": -59.02079,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Martín 132": {
+   "lat": -34.09569,
+   "lng": -59.02228,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Brown 477": {
+   "lat": -34.0998,
+   "lng": -59.02321,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Maipú 984": {
+   "lat": -34.08712,
+   "lng": -59.02906,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Brown 1185": {
+   "lat": -34.11161,
+   "lng": -59.0141,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Justa Lima 951": {
+   "lat": -34.10304,
+   "lng": -59.01941,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ubaldo Fernández 745": {
+   "lat": -34.10432,
+   "lng": -59.02621,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "19 de Marzo al 400": {
+   "lat": -34.09864,
+   "lng": -59.0214,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Máximo Paz al 500": {
+   "lat": -34.10993,
+   "lng": -59.0227,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "19 de Marzo 200": {
+   "lat": -34.09656,
+   "lng": -59.02288,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Av. Gallesio 55": {
+   "lat": -34.10103,
+   "lng": -59.03414,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rómulo Noya al 700": {
+   "lat": -34.10754,
+   "lng": -59.03942,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Justa Lima 1000": {
+   "lat": -34.10157,
+   "lng": -59.02035,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Independencia al 600": {
+   "lat": -34.09819,
+   "lng": -59.02367,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Roca 100": {
+   "lat": -34.09482,
+   "lng": -59.02165,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Camino de la Costa Brava 125": {
+   "lat": -34.06014,
+   "lng": -59.0949,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ituzaingó 600": {
+   "lat": -34.09619,
+   "lng": -59.02182,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Antártida Argentina 2400": {
+   "lat": -34.09958,
+   "lng": -59.0358,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "López y Planes 1200": {
+   "lat": -34.10645,
+   "lng": -59.01102,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Independencia 1000": {
+   "lat": -34.09889,
+   "lng": -59.02493,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "H. Yrigoyen 1700": {
+   "lat": -34.10353,
+   "lng": -59.02362,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Suipacha 700": {
+   "lat": -34.09282,
+   "lng": -59.02573,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Justa Lima 400": {
+   "lat": -34.09862,
+   "lng": -59.02262,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Moreno 2000": {
+   "lat": -34.10056,
+   "lng": -59.02512,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Hipólito Yrigoyen 800": {
+   "lat": -34.10177,
+   "lng": -59.02015,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "19 de Marzo 500": {
+   "lat": -34.09886,
+   "lng": -59.02116,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Hipólito Yrigoyen 900": {
+   "lat": -34.10225,
+   "lng": -59.02109,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "19 de Marzo 300": {
+   "lat": -34.09735,
+   "lng": -59.02231,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Independencia 700": {
+   "lat": -34.09745,
+   "lng": -59.02216,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ameghino 1600": {
+   "lat": -34.10335,
+   "lng": -59.02927,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Máximo Paz 1300": {
+   "lat": -34.10893,
+   "lng": -59.02336,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Bernardo de Irigoyen 1300": {
+   "lat": -34.11828,
+   "lng": -59.04203,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Ubaldo Fernández 500": {
+   "lat": -34.1023,
+   "lng": -59.02762,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "19 de Marzo 1600": {
+   "lat": -34.11168,
+   "lng": -59.01067,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Rivadavia 1700": {
+   "lat": -34.1,
+   "lng": -59.03318,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Brown 2200": {
+   "lat": -34.1019,
+   "lng": -59.02151,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Castelli 400": {
+   "lat": -34.11105,
+   "lng": -59.04195,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "25 de Mayo 782": {
+   "lat": -34.09715,
+   "lng": -59.01866,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "San Martín al 800": {
+   "lat": -34.10605,
+   "lng": -59.01446,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Alem 1711": {
+   "lat": -34.10854,
+   "lng": -59.01789,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Parque Industrial": {
+   "lat": -34.08371,
+   "lng": -59.05715,
+   "fuente": "OpenStreetMap (Nominatim)"
   }
  },
  "no_encontrados": {
@@ -1371,6 +1591,24 @@
   "LOCALES Sin garage Justa Lima 1598": "2026-12-27",
   "Tres de Febrero 81": "2026-12-27",
   "Loteo calle 22": "2026-12-27",
-  "Marzo y Pinto 701": "2026-12-27"
+  "Marzo y Pinto 701": "2026-12-27",
+  "Pinto 746 2º B": "2026-12-30",
+  "Av. Antártida Argentina y Lintridis 100": "2026-12-30",
+  "Av. Gallesio 100, piso 2": "2026-12-30",
+  "Antártida y calle 100": "2026-12-30",
+  "Ituzaingó 600, piso 3": "2026-12-30",
+  "Ameghino 1100, piso 2": "2026-12-30",
+  "De la Torre 1300, piso 1": "2026-12-30",
+  "Pinto 700, piso 3": "2026-12-30",
+  "Florestano Andrade 37": "2026-12-30",
+  "Ituzaingó 665, 3º contrafrente": "2026-12-30",
+  "Bernardo de Irigoyen 1033 (interna)": "2026-12-30",
+  "Ituzaingó 665, 3º al frente": "2026-12-30",
+  "Ituzaingó 665, 2º al frente": "2026-12-30",
+  "Panamericana Colectora Oeste al 90000": "2026-12-30",
+  "Estancia Las Palmas": "2026-12-30",
+  "CAP": "2026-12-30",
+  "Paseo Gallesio": "2026-12-30",
+  "Zárate Chico": "2026-12-30"
  }
 }
