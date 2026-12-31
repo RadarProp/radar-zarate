@@ -1395,6 +1395,11 @@
    "lat": -34.08371,
    "lng": -59.05715,
    "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Alem 2048": {
+   "lat": -34.10854,
+   "lng": -59.01789,
+   "fuente": "OpenStreetMap (Nominatim)"
   }
  },
  "no_encontrados": {
