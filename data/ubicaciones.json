@@ -1400,6 +1400,26 @@
    "lat": -34.10854,
    "lng": -59.01789,
    "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Brown 1250": {
+   "lat": -34.11161,
+   "lng": -59.0141,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Gral. Paz 1300": {
+   "lat": -34.09529,
+   "lng": -59.02356,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Almirante Brown 848": {
+   "lat": -34.1026,
+   "lng": -59.02092,
+   "fuente": "OpenStreetMap (Nominatim)"
+  },
+  "Villa Fox": {
+   "lat": -34.10754,
+   "lng": -59.01601,
+   "fuente": "OpenStreetMap (Nominatim)"
   }
  },
  "no_encontrados": {
@@ -1614,6 +1634,12 @@
   "Estancia Las Palmas": "2026-12-30",
   "CAP": "2026-12-30",
   "Paseo Gallesio": "2026-12-30",
-  "Zárate Chico": "2026-12-30"
+  "Zárate Chico": "2026-12-30",
+  "De La Torre 1382 (planta alta)": "2027-01-02",
+  "Mitre 471 (dúplex)": "2027-01-02",
+  "Chacras de Olivia 500": "2027-01-02",
+  "25 de Mayo 500 (dúplex)": "2027-01-02",
+  "San Martín 458 (monoambiente)": "2027-01-02",
+  "Chacras de Olivia": "2027-01-02"
  }
 }
